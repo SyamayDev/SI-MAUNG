@@ -1,0 +1,33 @@
+{
+  "name": "si-maung-motion",
+  "private": true,
+  "version": "2.0.0",
+  "description": "SI-MAUNG 90-second vertical product reel (no voice-over) — reproducible capture, original music, render and QA pipeline (separate from the app).",
+  "type": "module",
+  "scripts": {
+    "inspect": "node scripts/inspect-environment.mjs",
+    "capture": "node scripts/capture-ui.mjs",
+    "qr": "node scripts/generate-qr.mjs",
+    "audio": "node scripts/generate-audio.mjs",
+    "frames": "node scripts/preview-frames.mjs",
+    "layout": "node scripts/validate-layout.mjs",
+    "sample": "node scripts/render-video.mjs --sample 16 30",
+    "render:preview": "node scripts/render-video.mjs --preview-only",
+    "render": "node scripts/render-video.mjs",
+    "cover": "node scripts/create-cover.mjs",
+    "contact-sheet": "node scripts/create-contact-sheet.mjs",
+    "validate": "node scripts/validate-output.mjs",
+    "build:all": "node scripts/build-all.mjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "ffmpeg-static": "5.2.0",
+    "ffprobe-static": "3.1.0",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "puppeteer-core": "24.22.0",
+    "qrcode": "1.5.4",
+    "spessasynth_core": "^4.4.2",
+    "vite": "^8.1.1"
+  }
+}

@@ -1,642 +1,932 @@
-# CLAUDE.md — SI-MAUNG: Immersive 3D Finance Companion
-
-> **Instruksi utama untuk Claude Code / Claude Opus 5.** Bertindak sebagai product architect, creative director, senior React engineer, UX/UI designer, 3D artist, interaction/motion designer, Supabase engineer, security reviewer, accessibility specialist, dan QA engineer. Tujuannya bukan hanya mempercantik tampilan. Bangun SI-MAUNG menjadi aplikasi pengelolaan keuangan pribadi yang terasa premium, punya identitas yang kuat, memiliki karakter 3D yang benar-benar bergerak mengikuti scroll, responsif di ponsel, dan tetap benar-benar berfungsi dari autentikasi sampai penyimpanan transaksi.
-
-Website/repository utama:
-- Repository SI-MAUNG: https://github.com/SyamayDev/SI-MAUNG
-- Website SI-MAUNG: https://syamaydev.github.io/SI-MAUNG/
-- Repository referensi pengalaman 3D: https://github.com/SyamayDev/react-sistemrekomendasijurusan
-- Website referensi SI-RAJU: https://si-raju.vercel.app/
-- GitHub Pages SI-RAJU: https://syamaydev.github.io/react-sistemrekomendasijurusan/
-
-Baca dokumen ini secara menyeluruh sebelum melakukan perubahan. **Jangan berhenti pada audit, desain, wireframe, saran, atau rencana.** Setelah audit awal, implementasikan perubahan di workspace, jalankan pemeriksaan yang tersedia, perbaiki masalah yang ditemukan, dan laporkan hasil nyata beserta hal yang belum dapat diverifikasi.
-
----
-
-## 1. Misi Produk
-
-SI-MAUNG adalah **Sistem Informasi Manajemen Keuangan**. Fungsi intinya sederhana dan harus tetap sederhana bagi pengguna: mencatat pemasukan dan pengeluaran, terutama melalui ucapan/voice input yang diproses menjadi data transaksi secara otomatis dengan bantuan parser/AI. Aplikasi juga memiliki atau merencanakan dashboard, riwayat transaksi, analitik, tujuan tabungan, asisten teks, autentikasi, onboarding, dan pengaturan.
-
-### Sasaran redesign
-
-1. Buat identitas visual SI-MAUNG yang khas dan mudah diingat.
-2. Jadikan maskot/karakter SI-MAUNG sebagai model 3D orisinal yang hidup, dapat bergerak, dan bereaksi terhadap progres scroll.
-3. Rancang pengalaman scroll-storytelling bertahap seperti SI-RAJU: posisi kamera, karakter, lingkungan, dan visual pendukung berubah secara terarah pada tiap babak scroll.
-4. Integrasikan storytelling dengan fitur finansial nyata. Visual 3D tidak boleh menjadi demo terpisah yang tidak berhubungan dengan data atau fungsi aplikasi.
-5. Jadikan voice-first transaction capture sebagai fitur utama yang mudah ditemukan dan digunakan dengan satu tangan di HP.
-6. Pertahankan alur yang sudah berfungsi. Perbaiki bagian yang rusak, setengah jadi, tidak terhubung, statis padahal mengaku dinamis, atau tidak aman.
-7. Pastikan aplikasi tetap cepat, dapat diakses, responsif, bisa digunakan tanpa WebGL, serta tetap layak dihosting pada deployment SI-MAUNG yang benar.
-8. Periksa dan gunakan akses Supabase yang memang tersedia di lingkungan kerja untuk memahami serta memperbaiki backend/database sesuai kebutuhan. Perlakukan data keuangan pengguna sebagai data sensitif.
-
-### Definisi keberhasilan
-
-Hasil akhir harus terasa seperti **produk keuangan personal yang dirancang profesional dan memiliki karakter 3D sendiri**, bukan dashboard template generik, bukan landing page kosong yang sekadar memamerkan animasi, dan bukan mockup dengan tombol mati.
-
----
-
-## 2. Cara Kerja Wajib: Audit Dahulu, Lalu Langsung Implementasi
-
-Jalankan tahapan ini tanpa menunggu persetujuan untuk detail desain biasa. Ambil keputusan mandiri selama keputusan tersebut tidak destruktif dan tidak membahayakan data.
-
-### Tahap A — Kenali seluruh project
-
-1. Baca file ini sampai selesai.
-2. Jalankan `git status --short --branch` dan periksa diff yang sudah ada. Jangan menimpa pekerjaan yang sedang berlangsung.
-3. Baca `README.md`, `package.json`, lockfile, `index.html`, konfigurasi Vite, ESLint, `.gitignore`, semua folder `src/`, semua aset `public/`, dan folder tambahan. Daftar dan periksa setiap file yang berperan pada alur utama.
-4. Jangan mengasumsikan bahwa ringkasan lama masih sepenuhnya cocok. Verifikasi kondisi kode saat ini.
-5. Baca semua halaman, provider/context, hooks, services, lib, utils, modal, voice components, stylesheet, dan konfigurasi routing.
-6. Identifikasi seluruh alur aplikasi melalui impor dan pemakaian fungsi, bukan hanya nama file. Cari TODO, stub, komentar sementara, fungsi yang tidak dipakai, event handler kosong, `console.log`, placeholder, error handling yang hilang, hardcoded insight, data palsu, serta link atau asset yang rusak.
-7. Audit paket dan kompatibilitas versi sebelum memilih library baru.
-8. Lakukan audit responsif: layout navigasi, halaman autentikasi, dashboard, transaksi, analitik, tabungan, chat, settings, modal, form, chart, dan scene 3D.
-9. Periksa konfigurasi build, `base` Vite, React Router, URL deployment, pemuatan asset, serta kemungkinan subpath GitHub Pages.
-10. Buat catatan internal singkat tentang alur yang benar-benar ada dan masalah terkonfirmasi. Jangan menghabiskan seluruh sesi hanya untuk menulis laporan; lanjutkan implementasi.
-
-### Tahap B — Pelajari SI-RAJU dengan sengaja
-
-Buka repository dan website SI-RAJU. Periksa `CLAUDE.md` SI-RAJU, struktur 3D, model karakter, scroll-story, responsive handling, fallback, serta cara scene dihubungkan dengan progress scroll. Jika akses browser tidak tersedia, gunakan source code yang dapat dibaca dalam repository referensi.
-
-Pelajari **prinsip dan tekniknya**, terutama:
-- satu karakter 3D sebagai pemandu pengalaman;
-- satu scene yang berevolusi melalui beberapa babak scroll;
-- progress scroll yang dinormalisasi dan konsisten;
-- kamera dan objek yang bergerak mengikuti bagian cerita;
-- layout teks yang berubah antara desktop dan ponsel;
-- animasi tidak memaksa pengguna atau mengambil alih native scrolling;
-- mengurangi kerja render ketika scene tidak terlihat;
-- kualitas visual yang tetap baik saat reduced-motion atau WebGL tidak tersedia.
-
-**Jangan menyalin RAJU, model burung hantu, aset, copywriting, warna/identitas spesifik, ataupun source code yang tidak berlisensi untuk digunakan ulang.** SI-MAUNG harus punya maskot, dunia, bahasa desain, animasi, dan narasi sendiri. Gunakan SI-RAJU sebagai benchmark kualitas pengalaman dan referensi teknik saja.
-
-### Tahap C — Kerjakan, bukan sekadar memberi saran
-
-Setelah audit awal, langsung lakukan implementasi dalam kelompok perubahan yang masuk akal. Jangan menunggu persetujuan untuk pilihan warna, ukuran spacing, struktur komponen, atau keputusan teknis rutin. Jika suatu integrasi benar-benar terhalang oleh kredensial atau akses yang tidak tersedia, kerjakan bagian lain terlebih dahulu, dokumentasikan blocker secara jujur, dan jangan mengarang bahwa integrasi berhasil.
-
-### Tahap D — Verifikasi berulang
-
-Setelah perubahan utama:
-- jalankan perintah build yang disediakan repository;
-- jalankan lint dan test yang tersedia;
-- buat atau perbarui unit test untuk parser nominal dan logika transaksi;
-- periksa hasil build, console error, route, link, asset, layout responsif, loading, empty state, dan error state;
-- lakukan pemeriksaan visual pada beberapa viewport bila browser tooling tersedia;
-- selesaikan error yang berasal dari perubahan Anda sebelum menyatakan selesai.
-
----
-
-## 3. Aturan Non-Negosiasi
-
-1. **Jangan merusak fitur keuangan yang ada demi estetika.**
-2. **Jangan mengganti React/Vite atau mengubah arsitektur keseluruhan tanpa alasan teknis yang kuat.** Pertahankan stack yang ada jika layak.
-3. Jangan mereset repository, menghapus perubahan pengguna, menjalankan `git reset --hard`, `git clean -fd`, force-push, atau operasi sejenis.
-4. Jangan membuat kontrol, CTA, tombol, grafik, modal, tab, search, atau filter yang sekadar terlihat berfungsi. Semua tindakan yang ditampilkan harus benar-benar punya hasil.
-5. Jangan mengarang transaksi, persentase insight, saldo, progres tabungan, data pengguna, kinerja, atau klaim keamanan.
-6. Jangan menyimpan transaksi secara otomatis ketika hasil ucapan ambigu tanpa konfirmasi yang dapat dipahami. Otomatisasi parsing boleh, tetapi data penting harus bisa ditinjau pengguna sebelum tersimpan, kecuali pengguna secara eksplisit mengaktifkan perilaku auto-save yang aman.
-7. Jangan membuang tabel, kolom, row, policy, function, bucket, trigger, atau data Supabase secara destruktif. Jangan melakukan operasi destruktif live tanpa persetujuan eksplisit setelah menjelaskan konsekuensinya.
-8. Jangan pernah mencetak, menyalin ke dokumentasi, melakukan commit, atau memasukkan ke source control nilai rahasia: API key, `service_role`, password, access token, refresh token, atau data transaksi pribadi.
-9. Jangan mengirim kunci AI melalui bundle browser. Variabel `VITE_*` adalah konfigurasi client dan nilainya bisa terlihat pengguna.
-10. Jangan memasukkan data pribadi asli ke fixture test, screenshot, log, atau dokumentasi.
-11. Jangan memakai aset atau model eksternal tanpa memeriksa lisensi dan atribusi.
-12. Jangan memakai emoji sebagai pengganti maskot 3D atau sebagai satu-satunya bahasa visual.
-13. Jangan menggunakan efek scroll yang mematikan scrolling alami, membuat page terasa macet, atau menjadikan konten tidak terjangkau.
-14. Jangan menganggap build sukses berarti UI dan fungsinya telah selesai.
-15. Jangan mengklaim test, deployment, perubahan database, atau pemeriksaan visual telah dilakukan jika memang tidak dilakukan.
-
----
-
-## 4. Creative Direction — “MAUNG: Money in Motion”
-
-Kembangkan art direction setelah memeriksa aset dan identitas SI-MAUNG yang sudah ada. Jika logo, maskot, dan warna yang dimiliki proyek sudah jelas dan relevan, pertahankan lalu tingkatkan. Jika belum ada sistem visual yang kuat, gunakan arahan berikut sebagai titik awal, bukan batasan mutlak.
-
-### 4.1 Rasa visual
-
-- Premium, hangat, berani, cerdas, modern, sedikit playful, tetapi tetap bisa dipercaya untuk aplikasi keuangan.
-- Ada kedalaman visual dan rasa ruang, bukan kumpulan kartu datar yang semuanya memiliki bentuk sama.
-- Perpaduan komposisi editorial yang berani, data visualization yang bersih, lingkungan 3D yang organik, dan interaksi kecil yang terasa halus.
-- Prioritaskan hierarchy, whitespace, typographic scale, angka keuangan yang mudah dipindai, kontras tinggi, dan navigasi yang jelas.
-- Buat tampilan desktop berkesan saat pertama dibuka, tetapi tetap praktis. Pengguna harus bisa langsung melihat saldo dan memulai pencatatan tanpa perlu menjelajahi animasi panjang.
-
-### 4.2 Identitas maskot
-
-Periksa dahulu logo/mascot/aset yang sudah ada di `public/`. Jangan membuat duplikat baru jika asset saat ini layak dikembangkan. Jika maskot 3D belum tersedia, kembangkan **karakter MAUNG orisinal** yang relevan dengan nama dan identitas produk. Bila arah brand cocok, karakter dapat mengacu secara umum pada siluet harimau bergaya stylized, tetapi harus punya desain baru dan bukan karakter berhak cipta pihak lain.
-
-Karakter harus:
-- punya siluet dan ekspresi yang mudah dikenali;
-- terasa ramah, meyakinkan, ekspresif, dan cocok menjadi partner pencatatan keuangan;
-- tampak baik dari sudut hero dan ukuran kecil di ponsel;
-- dibangun memakai mesh/material/lighting yang konsisten, bukan sekadar emoji atau gambar statis yang diputar;
-- bereaksi dengan gerak halus dan punya animasi yang sengaja dirancang;
-- tetap merupakan bagian dari produk, bukan menutupi saldo, grafik, atau form.
-
-Jangan memakai maskot RAJU atau mengubah burung hantu RAJU menjadi karakter MAUNG. Ciptakan karakter baru.
-
-### 4.3 Palet
-
-Gunakan token design system. Jika tidak ditemukan sistem warna yang matang, uji arah seperti:
-- midnight ink / deep navy sebagai warna struktur;
-- warm ivory atau white smoke sebagai permukaan terang;
-- tiger amber/orange sebagai aksen brand;
-- teal/green untuk pemasukan atau status positif;
-- coral/red untuk pengeluaran atau status negatif;
-- neutral slate untuk border, metadata, serta elemen sekunder.
-
-Warna nominal tidak boleh hanya mengandalkan warna: label, ikon, tanda plus/minus, dan teks harus membantu membedakan pemasukan dan pengeluaran. Pastikan kontras aksesibel. Jangan menggunakan glow, glassmorphism, gradient, atau blur secara berlebihan.
-
-### 4.4 Tipografi
-
-- Pilih maksimal dua keluarga font utama bila memungkinkan.
-- Angka saldo harus jelas, punya hierarchy kuat, dan menggunakan format rupiah Indonesia yang konsisten.
-- Judul section boleh berkarakter, tetapi body text harus nyaman dibaca.
-- Hindari font sangat tipis untuk angka keuangan dan teks kecil berkontras rendah.
-- Jangan memuat banyak font eksternal secara sinkron bila menyebabkan render awal lambat.
-
-### 4.5 Yang harus dihindari
-
-- dashboard SaaS generik;
-- semua bagian berupa grid kartu identik;
-- hero besar tetapi CTA pencatatan sulit ditemukan;
-- semua teks dan angka disembunyikan di dalam scene 3D;
-- ilustrasi stok generik tanpa hubungan dengan brand;
-- ornamen 3D yang tidak memberi konteks pada keuangan;
-- animasi tanpa ritme atau semua komponen bergerak serempak;
-- angka dummy atau label “AI Insight” yang tidak dihitung dari data riil;
-- efek 3D berat yang menghabiskan baterai HP;
-- meniru SI-RAJU secara literal.
-
----
-
-## 5. Pengalaman 3D dan Scroll Storytelling yang Wajib Ada
-
-Ini adalah bagian utama dari tugas. Jangan menganggap sebuah kartu dengan `transform: rotateX()` sudah memenuhi kebutuhan. Buat **scene 3D yang nyata** dengan model/mesh, material, lighting, kamera, dan animasi yang dikendalikan oleh progress scroll.
-
-### 5.1 Pilih teknik berdasarkan repository
-
-Audit versi React/Vite terlebih dahulu, lalu pilih kombinasi yang kompatibel. React Three Fiber + Three.js + Drei layak dipertimbangkan karena SI-RAJU menggunakan pola 3D berbasis R3F. Namun, validasi versi peer dependency dan ukuran bundle sebelum instalasi.
-
-Model boleh dibuat dengan salah satu atau kombinasi:
-- model prosedural Three.js/R3F yang dibuat di source code;
-- model `.glb`/`.gltf` buatan sendiri dengan file sumber yang dapat diedit bila memungkinkan;
-- mesh, material, rig, dan animasi prosedural yang ringan;
-- aset eksternal hanya jika lisensinya jelas dan sesuai.
-
-Jangan berhenti karena tidak ada Blender atau model 3D siap pakai. Jika tool aset 3D tidak tersedia, bangun model prosedural dengan siluet, material, pencahayaan, ekspresi dan proporsi yang disengaja. Hasil harus terasa sebagai karakter yang dirancang, bukan sekadar beberapa sphere acak.
-
-### 5.2 Perjalanan scene
-
-Rancang 4–6 babak bermakna. Struktur final boleh menyesuaikan halaman yang ada, tetapi seluruh scene harus menjadi satu pengalaman kontinu dan tidak memisahkan animasi dari produk.
-
-Contoh alur yang disarankan:
-
-1. **Awal — “Kenali uangmu.”** MAUNG muncul sebagai focal point, idle animation halus, kamera perlahan membuka ruang. Identitas produk dan aksi utama “Catat dengan Suara” terlihat segera. Pengguna yang login melihat ringkasan keuangannya yang sebenarnya; pengguna yang belum login diarahkan untuk masuk/daftar dengan jelas.
-2. **Voice capture — “Ucapkan, MAUNG catat.”** Gelombang suara atau orbit tipis mengalir dari karakter ke chip transaksi. Gerakan visual menggambarkan suara menjadi teks, lalu teks menjadi transaksi terstruktur. Pastikan visual ini mewakili alur nyata yang tersedia.
-3. **Pemasukan dan pengeluaran — “Setiap arus punya arti.”** Dua aliran atau kelompok objek bergerak berbeda untuk inflow/outflow. Data yang ditampilkan berasal dari transaksi pengguna bila ada, bukan angka karangan.
-4. **Analitik — “Lihat pola, bukan tebakan.”** Objek atau orbit berubah menjadi komposisi chart/cluster kategori. Jangan menampilkan visual 3D yang mengklaim insight finansial yang tidak dihitung dari data.
-5. **Tujuan tabungan — “Sedikit demi sedikit.”** Objek membentuk target/orbit/lingkaran progres. Nilai dan persentase berasal dari tujuan tabungan aktual jika fitur sudah tersedia.
-6. **Penutup/quick action — “Keuanganmu, tetap dalam kendalimu.”** Karakter kembali menjadi pemandu, ada CTA nyata untuk merekam transaksi atau melihat ringkasan.
-
-Alur di atas adalah panduan dramaturgi, bukan alasan membuat seluruh halaman menjadi marketing site yang panjang. Integrasikan dengan shell aplikasi yang sudah ada agar pengguna tetap bisa langsung mengakses fitur.
-
-### 5.3 Keterkaitan dengan scroll
-
-- Gunakan progres ternormalisasi `0..1` atau progress babak yang terukur.
-- Setiap babak memiliki keyframe/target yang jelas untuk kamera, posisi/rotasi/skala karakter, objek sekitar, lighting atau warna bila relevan.
-- Perubahan harus terasa jelas dan mengikuti makna konten: model bergeser, menghadap pengguna, bergerak menuju objek, mengubah pose, objek menyatu/terpisah, scene membuka ruang, atau kamera melakukan transisi.
-- Gunakan sticky/pinned scene hanya bila menghasilkan narasi yang memang membutuhkan continuity; jangan membuat scroll-jacking.
-- Hindari banyak listener scroll yang berat atau memicu React render per pixel. Gunakan satu sumber progress yang efisien, `requestAnimationFrame` atau sistem library yang sesuai. Simpan nilai untuk `useFrame`/ref bila memungkinkan.
-- Ukur ulang babak saat resize/rotasi perangkat; jangan mengunci asumsi ukuran viewport saat load pertama.
-- Pastikan restore scroll, navigasi route, dan browser back tidak membuat karakter atau scene berada di posisi salah.
-- Scroll progress tidak boleh mengubah atau mengganggu input form.
-- Pada mobile, scene harus dibingkai ulang ke ruang kosong yang tersedia; jangan biarkan teks menutupi wajah karakter atau sebaliknya.
-- Jangan membuat elemen yang mengikuti pointer menghalangi klik atau scroll sentuh.
-
-### 5.4 Animasi karakter
-
-Tambahkan perilaku yang cocok dan stabil, misalnya:
-- idle breathing/body bob;
-- head look atau eye tracking yang dibatasi;
-- blink bila model mendukung mata;
-- tail/ear/wing/arm gesture sesuai bentuk karakter;
-- reaksi singkat saat voice capture dimulai/selesai;
-- perubahan pose/arah pandang ketika babak berganti;
-- gerakan lembut saat sukses menyimpan transaksi.
-
-Animasi harus terasa natural, tidak bergetar, tidak membuat layout shift, dan tidak berjalan agresif di belakang tab yang tidak aktif. Jangan membuat model terus berputar tanpa alasan.
-
-### 5.5 Loading, fallback, dan aksesibilitas
-
-- Gunakan `React.lazy`/dynamic import atau mekanisme lazy loading yang sesuai agar bundle utama tidak langsung membawa seluruh library 3D apabila itu membebani first load.
-- Tampilkan loading state yang dirancang dengan baik, bukan canvas kosong atau spinner permanen.
-- Sediakan poster/ilustrasi fallback yang menarik jika WebGL gagal, shader tidak tersedia, perangkat sangat terbatas, atau terjadi error pemuatan model.
-- Hormati `prefers-reduced-motion: reduce`: kurangi/matikan animasi scroll berat, parallax, gerak kamera besar, dan gerak idle berulang. Konten serta fungsi harus tetap lengkap.
-- Jangan memaksa audio autoplay.
-- Jangan memindahkan fokus keyboard karena animasi.
-- CTA dan aksi pada HUD 3D harus punya padanan nyata yang bisa diakses melalui HTML biasa. Objek dekoratif sebaiknya `aria-hidden`.
-
----
-
-## 6. Responsif dan Mobile-First
-
-HP bukan versi yang disusutkan dari desktop. Rancang layout mobile dengan hierarki yang jelas, aksi utama mudah dijangkau ibu jari, dan scene 3D yang dikomposisikan khusus.
-
-### Breakpoint/test size minimum
-
-Periksa setidaknya viewport:
-- 320 × 720
-- 360 × 800
-- 390 × 844
-- 430 × 932
-- 768 × 1024
-- 1024 × 768
-- 1280 × 800
-- 1440 × 900
-
-### Kriteria mobile
-
-- Tidak ada horizontal overflow pada halaman, dialog, chart, tabel, navigation, atau 3D stage.
-- Teks tidak terpotong, input tidak keluar layar, dan tombol memiliki target sentuh yang memadai (idealnya sekitar 44 × 44 CSS px).
-- Prioritaskan “Catat dengan Suara”/quick add; jangan memaksa scroll jauh untuk memulai transaksi.
-- Untuk layar kecil, tumpuk panel dengan urutan logis. Kurangi jumlah kolom, ukuran decorative 3D, efek blur, jumlah partikel, shadows, resolusi renderer, serta durasi pinning jika diperlukan.
-- Sidebar desktop harus menjadi bottom navigation, drawer, atau pola mobile yang sesuai; hindari sidebar sempit yang tetap terbuka di HP.
-- Modal transaksi/voice tidak boleh lebih tinggi dari viewport tanpa internal scrolling yang jelas. Tangani safe area iOS bila relevan.
-- Pastikan `100dvh`/fallback viewport height dipakai dengan hati-hati agar browser address bar tidak mengacaukan layout.
-- Text field tetap nyaman ketika keyboard virtual tampil.
-- Grafik harus bisa dibaca dan punya ringkasan data/tabel atau bentuk penjelasan alternatif, bukan hanya grafik kecil yang tak terbaca.
-- Animasi scroll tidak boleh membuat pengguna terjebak di scene panjang, harus tetap natural pada layar sentuh.
-
-### Kriteria kualitas/performa 3D
-
-- Batasi device pixel ratio secara masuk akal, terutama pada HP; jangan memaksa render retina penuh jika terlalu berat.
-- Kurangi geometri, partikel, bayangan real-time, post-processing, dan texture size pada perangkat rendah.
-- Pause/suspend loop berat jika tab tidak terlihat atau stage berada jauh di luar viewport, jika arsitektur memungkinkan.
-- Bersihkan event listener, observers, RAF, geometry, material, texture dan renderer/resource saat komponen dilepas.
-- Hindari membuat ulang material/geometry setiap frame.
-- Pakai instancing bila mengulang banyak objek serupa.
-- Hindari memory leak saat berpindah route atau membuka/menutup modal berulang kali.
-- Verifikasi bahwa halaman tetap bisa digunakan tanpa rendering 3D.
-
----
-
-## 7. Sistem Desain dan Struktur UI
-
-Bangun/rapikan design tokens yang konsisten, misalnya dalam CSS custom properties:
-- warna latar/surface/text/border/brand/semantic;
-- ukuran typography dan line-height;
-- spacing scale;
-- radius dan shadow;
-- ukuran navigasi;
-- z-index scale;
-- easing/duration untuk motion;
-- breakpoints/responsive rules bila sesuai.
-
-Pastikan tema dan komponen saling konsisten, tetapi **jangan pakai komponen yang sama persis secara berulang di semua section hanya supaya mudah**. Variasikan komposisi sesuai tujuan konten.
-
-### Dashboard
-
-- Tetap menyajikan saldo, pemasukan, pengeluaran, ringkasan periode dan transaksi terbaru berdasarkan data aktual.
-- Tampilkan aksi utama “Catat dengan Suara” dengan prioritas paling tinggi.
-- Tambahkan jalur alternatif untuk mengetik transaksi ketika suara tidak didukung atau pengguna tidak dapat berbicara.
-- Ringkasan finansial harus terlihat cepat; jangan menaruh informasi terpenting di bawah animasi yang terlalu panjang.
-- Wawasan AI harus dihitung dari transaksi real, disertai periode dan basis yang jelas, atau menampilkan empty state yang jujur.
-
-### Transaksi
-
-- Sediakan pencarian, filter tipe, kategori, dan tanggal/periode jika memungkinkan.
-- Selesaikan CRUD yang memang dibutuhkan: tambah, edit, hapus dengan konfirmasi bila destruktif, validasi, loading, empty state, error, dan success feedback.
-- Gunakan format nominal Rupiah serta locale tanggal Bahasa Indonesia secara konsisten.
-- Pastikan kategori dan tipe transaksi yang tersimpan konsisten dengan konstanta/domain di dalam aplikasi.
-
-### Tabungan
-
-- Tujuan tabungan harus benar-benar dapat dibuat dan progresnya memiliki alur yang masuk akal.
-- Jika menambahkan kontribusi tabungan, tentukan dan dokumentasikan apakah kontribusi adalah tabel tersendiri, transaksi terkait, atau pembaruan `current_amount`; jangan membuat dua sumber kebenaran yang tidak sinkron.
-- Jangan menampilkan progress bar yang berubah hanya pada frontend tetapi tidak persisten.
-- Sediakan validasi target, tanggal, nominal kontribusi, dan error states.
-
-### Analitik
-
-- Gunakan transaksi aktual yang diotorisasi untuk pengguna saat ini.
-- Tentukan rentang tanggal dan periode dengan logika konsisten.
-- Tangani belum ada transaksi, data parsial, timezone, dan bulan tanpa data.
-- Wawasan harus berbasis kalkulasi yang dapat dijelaskan.
-
-### AI chat dan voice
-
-- Pertahankan fitur chat jika fungsinya berguna, tetapi jangan berpura-pura bahwa chat dapat menjawab pertanyaan umum bila kode hanya mendukung parsing transaksi.
-- Beri pengguna ringkasan parsing: tipe transaksi, nominal, kategori, deskripsi, tanggal, dan confidence/indikasi ketika hasil tidak pasti.
-- Sediakan edit sebelum konfirmasi simpan.
-- Tangani input yang bukan transaksi dengan balasan jujur dan contoh input yang didukung.
-- Jangan menaruh hasil parser yang tidak valid ke database.
-
-### Pengaturan
-
-Implementasikan hanya preferensi yang benar-benar terhubung, seperti nama tampilan, tema, preferensi suara, pengaturan konfirmasi auto-save, atau pengaturan akun. Jangan tampilkan label preferensi yang belum memiliki behavior. Jika scope harus diprioritaskan, pilih sedikit kontrol yang benar-benar bekerja dan dokumentasikan sisanya.
-
----
-
-## 8. Voice-First: Alur Pencatatan yang Harus Benar-Benar Berfungsi
-
-Voice capture adalah salah satu nilai utama SI-MAUNG. Buat alur yang cepat, tidak menakutkan, toleran terhadap bahasa Indonesia sehari-hari, dan tetap aman terhadap salah tafsir nominal.
-
-### 8.1 Alur pengguna
-
-1. Pengguna menekan mikrofon/“Catat dengan Suara”. Browser meminta izin mikrofon bila dibutuhkan.
-2. UI menampilkan state yang terlihat jelas: siap, mendengarkan, memproses, hasil dikenali, gagal, tidak didukung, atau permission ditolak.
-3. Ucapan ditranskripsikan melalui Web Speech API jika tersedia, atau melalui backend transcription yang sah bila memang sudah dikonfigurasi dan layak. Jangan menganggap semua browser mendukung Web Speech API.
-4. Parser mengekstrak tipe (`income`/`expense`), nominal, deskripsi, kategori, tanggal, dan field lain yang benar-benar didukung schema.
-5. Tampilkan hasil dalam transaction preview yang mudah diedit sebelum menyimpan.
-6. Pengguna menekan konfirmasi untuk menyimpan, kecuali pilihan auto-save eksplisit sudah dibuat dan parser mempunyai kepastian yang memadai. Default adalah konfirmasi yang jelas.
-7. Simpan ke Supabase menggunakan user yang sedang login, tampilkan success/error feedback, dan refresh konteks/dashboard supaya data langsung konsisten.
-8. Jika parsing tidak jelas, minta pengguna mengedit teks atau isi form, bukan mengarang nominal/kategori.
-
-### 8.2 Contoh frasa yang perlu ditangani
-
-Gunakan contoh buatan untuk tes parsing, antara lain:
-- “Tadi beli nasi goreng dua puluh lima ribu.”
-- “Bayar listrik seratus dua puluh lima ribu rupiah.”
-- “Gajian tiga juta rupiah hari ini.”
-- “Dapat uang freelance satu juta dua ratus ribu.”
-- “Beli bensin lima puluh ribu.”
-- “Terima transfer dua ratus ribu dari teman.”
-- “Kemarin beli buku 45 ribu.”
-
-Ini adalah sample uji, bukan asumsi bahwa semua kalimat langsung sudah didukung. Kembangkan parser dan test yang nyata. Pertimbangkan variasi ucapan: `rb`, `ribu`, `juta`, angka digit, pemisah ribuan, “setengah juta”, kata “pemasukan”, “pengeluaran”, “masuk”, “keluar”, dan konteks tanggal. Jangan menafsirkan unit yang tidak pasti sebagai nominal final.
-
-### 8.3 Parser dan validasi
-
-- Pisahkan parsing ke pure function yang dapat diuji tanpa browser atau Supabase.
-- Unit test amount parsing untuk angka digit, kalimat bilangan Indonesia, unit ribu/juta, nilai tidak valid, angka ambigu, dan nominal kosong.
-- Validasi nominal finite dan lebih besar dari nol, field wajib, tanggal, tipe, kategori, dan user ownership sesuai model data.
-- Jangan hanya bergantung pada `includes()` terhadap satu kata untuk memutuskan semua data transaksi.
-- Gunakan aturan deterministik untuk kasus umum dan model AI untuk interpretasi bila benar-benar diperlukan.
-- Jika AI memberi JSON, parse dan validasi schema secara ketat; anggap output model sebagai input yang tidak tepercaya.
-- Jangan menganggap confidence AI sebagai kepastian yang terkalibrasi jika belum ada pengukuran.
-- Simpan mata uang dalam format numerik yang konsisten di database, lalu format menjadi `IDR`/Rupiah di UI.
-- Cegah double-submit dan duplikasi transaksi ketika callback speech recognition mengirim hasil yang sama lebih dari sekali.
-- Jika voice API tidak didukung, jangan menonaktifkan seluruh fitur pencatatan; sediakan input teks/manual fallback.
-
-### 8.4 Privasi suara
-
-Jelaskan secara singkat kepada pengguna apakah browser memproses suara melalui layanan eksternal atau hanya mengirim transkripsi. Jangan merekam atau menyimpan audio mentah jika tidak diperlukan. Jangan menyalakan microphone tanpa aksi pengguna dan izin eksplisit. Jangan menampilkan API key atau mengirim data pribadi ke penyedia AI tanpa alasan dan dokumentasi yang jelas.
-
----
-
-## 9. Supabase: Audit, Modifikasi, Keamanan, dan Data
-
-Pengguna memberikan izin kepada Claude untuk memeriksa dan memodifikasi konfigurasi/schema Supabase yang terhubung ke proyek SI-MAUNG. Gunakan akses tersebut dengan hati-hati dan pastikan setiap perubahan berhubungan langsung dengan kebutuhan aplikasi.
-
-### 9.1 Audit awal yang wajib
-
-Jika MCP/connector/CLI Supabase tersedia:
-1. Identifikasi project Supabase yang benar-benar terkait SI-MAUNG sebelum melakukan perubahan.
-2. Baca schema aktual: tabel, kolom, tipe data, primary/foreign key, unique constraint, index, view, trigger, function, storage bucket, dan policy.
-3. Periksa Auth configuration, redirect URLs, provider yang aktif, email/reset flow, dan hubungan profil dengan `auth.users` sesuai akses yang tersedia.
-4. Periksa RLS pada tabel yang menyimpan data pengguna. Verifikasi operasi SELECT/INSERT/UPDATE/DELETE untuk user yang benar-benar terautentikasi.
-5. Periksa apakah table/field yang dipakai frontend cocok dengan schema aktual. Jangan mengasumsikan nama kolom berdasarkan tebakan atau ringkasan terdahulu.
-6. Periksa log/diagnostics seperlunya tanpa menampilkan token, payload sensitif, atau isi transaksi pribadi.
-7. Simpan ringkasan schema yang aman di dokumentasi bila bermanfaat, tetapi jangan sertakan secret atau row data pribadi.
-
-Jika akses Supabase tidak tersedia atau project tidak dapat diverifikasi, jangan mengaku sudah menginspeksi database. Tetap buat kode dan migration yang aman, catat prasyarat, dan lanjutkan tugas lain.
-
-### 9.2 Perubahan database yang diizinkan
-
-- Boleh menambahkan atau memperbaiki schema dan policy secara non-destruktif jika memang diperlukan oleh fitur.
-- Prioritaskan migration SQL yang dapat diaudit dan diulang, di folder migration yang sesuai dengan tooling project.
-- Pertahankan kompatibilitas dengan versi aplikasi yang sedang live selama masa transisi.
-- Tambahkan kolom/tabel/index/policy terlebih dahulu; migrasikan data hanya jika mempunyai aturan transformasi yang jelas, aman, dan dapat diverifikasi.
-- Jika ada tabel atau kolom duplikat/obsolete, dokumentasikan dan biarkan sampai rencana migrasi aman disepakati.
-- Jangan menonaktifkan RLS demi membuat fitur bekerja.
-- Jangan memasukkan data finance demo ke database produksi.
-- Jangan menghapus, mengosongkan, mengganti owner, atau mengubah nominal transaksi yang telah tersimpan.
-
-### 9.3 Security baseline
-
-- Terapkan least privilege.
-- Data personal finance harus dilindungi dengan RLS. Policy sebaiknya membatasi baris pada pemilik yang sesuai dengan `auth.uid()` atau desain kepemilikan yang sah dan diverifikasi. Sesuaikan pada schema nyata, jangan menyalin policy tanpa meneliti tabel.
-- INSERT harus menetapkan owner/user_id yang benar; jangan percaya `user_id` dari body client tanpa validasi atau policy.
-- UPDATE/DELETE harus memverifikasi ownership.
-- Jangan ekspos Supabase `service_role` key di frontend, `VITE_*`, source code, README, logs, screenshots, atau commit. Public/anon key yang memang dibutuhkan frontend bukan pengganti RLS.
-- API key AI harus disimpan sebagai server-side secret atau Supabase Edge Function secret; jangan dipaketkan ke aplikasi browser.
-- Jika menggunakan Edge Function, validasi JWT/session jika sesuai, input, limit ukuran payload, tipe, dan rate/abuse controls sesuai kemampuan infrastruktur.
-- Jangan mengirim seluruh riwayat transaksi ke model jika ringkasan/agregat cukup.
-- Jangan log isi ucapan atau transaksi sensitif kecuali benar-benar diperlukan; kalau diperlukan, minimalkan dan redaksi.
-- Pastikan kesalahan database tidak membocorkan schema sensitif atau credential.
-
-### 9.4 Operasi yang butuh persetujuan terpisah
-
-Walaupun akses untuk memeriksa dan memodifikasi Supabase diberikan, **berhenti sebelum menjalankan operasi destruktif atau sulit dibatalkan** yang berpotensi menghapus/mengubah data pengguna atau merusak project, termasuk `DROP TABLE/COLUMN`, truncate, delete massal, penggantian data riil, perubahan ownership besar-besaran, mematikan RLS, rotasi credential production, atau menghapus storage bucket. Buat alternatif non-destruktif dan jelaskan dampak yang diperkirakan; minta persetujuan eksplisit sebelum tindakan destruktif.
-
-Jangan berhenti untuk minta izin saat menambahkan migration/policy non-destruktif yang aman dan diperlukan. Tetap jalankan validasi dan jelaskan apa yang diubah.
-
-### 9.5 Database tests
-
-- Buat test dengan akun/data sintetis jika test environment tersedia.
-- Verifikasi bahwa user A tidak dapat melihat/mengubah data user B.
-- Verifikasi INSERT dan UPDATE owner policy.
-- Uji transaction lifecycle dan konsistensi data.
-- Jangan gunakan row keuangan real sebagai fixture test.
-
----
-
-## 10. Integrasi AI dan Arsitektur Backend
-
-Audit semua panggilan AI saat ini. Periksa apakah pemrosesan berlangsung di browser, endpoint backend, atau Edge Function.
-
-- Jika `VITE_OPENAI_KEY` atau secret model lain digunakan di frontend, pindahkan penggunaan secret ke server/Edge Function. Jangan mengandalkan minifikasi sebagai perlindungan.
-- Jangan mengubah provider/model hanya untuk tren. Pertahankan yang berjalan atau pilih opsi yang kompatibel dengan konfigurasi yang benar-benar tersedia.
-- Jangan membuat UI seolah menggunakan LLM jika fungsi sesungguhnya deterministic/static.
-- Implementasikan input/output schema ketat dan validasi payload AI.
-- Tangani timeouts, quota errors, rate limit, jaringan putus, invalid JSON, jawaban kosong, dan layanan tidak tersedia.
-- Jangan membuat AI chat mengklaim telah menyimpan transaksi sebelum Supabase mengembalikan sukses.
-- Jika AI hanya untuk parsing transaksi, berikan label/UX yang jujur. Jangan berpura-pura menjadi financial advisor ahli yang memprediksi masa depan atau memberi rekomendasi berisiko.
-- Semua insight, grafik, dan ringkasan finansial harus berasal dari data pengguna aktual atau menyatakan dengan jelas bahwa datanya belum cukup.
-- Terapkan redaksi data dan minimisasi prompt. Jangan mengirim nama lengkap, nomor kontak, atau catatan pribadi yang tidak diperlukan untuk parsing.
-
----
-
-## 11. Arsitektur Frontend dan Kualitas Kode
-
-Pertahankan struktur komponen yang mudah dirawat. Gunakan folder yang sudah ada jika konsisten; jangan melakukan reorganisasi masif hanya demi preferensi pribadi.
-
-### Prinsip
-
-- Pisahkan UI, state, data access, parsing/logic, dan scene 3D.
-- Logika domain yang bisa diuji harus berupa fungsi terpisah dari komponen UI.
-- Pertahankan provider dan API context bila layak, namun perbaiki kontrak yang tidak cocok.
-- Hindari giant components untuk seluruh dashboard dan scroll world; pecah scene/chapter/model menjadi bagian yang jelas.
-- Hindari prop drilling yang tidak perlu, tetapi jangan menambahkan state library baru jika context sudah cukup.
-- Gunakan nama yang jelas, tipe data domain konsisten, dan error handling eksplisit.
-- Jangan menambahkan dependency besar untuk fitur yang bisa dilakukan dengan code kecil dan teruji.
-- Jangan meninggalkan `TODO`, `FIXME`, dummy action, disabled CTA yang tanpa alasan, hardcoded dummy data, atau `console.log` pada jalur production setelah menyelesaikan pekerjaan.
-- Pastikan listener/modal/voice recognition/3D resources dibersihkan saat component unmount.
-- Pastikan React Strict Mode tidak menyebabkan double subscriptions atau duplicate writes.
-
-### State dan data consistency
-
-- Sumber kebenaran transaksi harus jelas. Hindari saldo berbeda antara Dashboard, Analytics, Chat dan Transactions akibat state lokal yang tidak sinkron.
-- Setelah insert/update/delete sukses, invalidasi/refetch atau update state bersama secara konsisten.
-- Jangan mengubah local state menjadi status sukses sebelum operasi backend selesai.
-- Gunakan loading/error/empty/success state pada operasi async.
-- Cegah race condition, repeated click, double submit dan duplicate speech results.
-
----
-
-## 12. Routing dan Deployment
-
-SI-MAUNG memiliki deployment GitHub Pages. Pertahankan deployment yang ada kecuali audit menunjukkan konfigurasi perlu diperbaiki.
-
-- Verifikasi `vite.config.js`, `package.json`, `BrowserRouter`, route path, asset path, auth redirect URL, serta `base` saat build.
-- Untuk GitHub Pages yang memakai path `/SI-MAUNG/`, pastikan asset dan route menyadari base path yang sesuai. Jangan menganggap root domain jika aplikasinya dipasang di subpath.
-- Pastikan route langsung (misalnya refresh di `/transactions` atau `/analytics`) bekerja dengan strategi hosting yang tersedia. Jika perlu fallback 404 untuk SPA, implementasikan sesuai kebijakan repo dan uji link.
-- Jangan menimpa konfigurasi deployment yang tidak berhubungan dengan redesign.
-- Jika menggunakan Supabase Auth redirect, dokumentasikan URL localhost dan URL production yang harus dikonfigurasi; jangan menganggapnya otomatis.
-- Jangan deploy live, push branch, mengubah setting project cloud atau menerbitkan migration production kecuali workflow/izin yang tersedia jelas. Perubahan lokal dan verifikasi build harus diselesaikan terlebih dahulu.
-- Periksa npm scripts sebelum menjalankan. Jangan mengasumsikan nama perintah.
-
----
-
-## 13. Accessibility, Motion, dan Bahasa
-
-- Bahasa utama UI adalah Bahasa Indonesia yang natural, ringkas, dan konsisten.
-- Gunakan istilah konsisten: pemasukan, pengeluaran, saldo, transaksi, tujuan tabungan, dan catat dengan suara.
-- Format mata uang menggunakan Rupiah/IDR secara konsisten. Gunakan locale `id-ID` dengan aturan format yang jelas.
-- Semua form mempunyai label yang terhubung, error text yang dapat diakses, dan fokus keyboard yang masuk akal.
-- Tombol icon-only harus punya accessible name.
-- Navigation aktif harus terlihat dan ditandai dengan `aria-current` jika sesuai.
-- Jangan hanya memakai warna untuk memaknai positif/negatif/error.
-- Pastikan focus ring terlihat, modal mengelola fokus dengan benar, Escape menutup modal bila sesuai, dan fokus dikembalikan ke pemicu.
-- Gunakan semantic HTML; hindari seluruh halaman dijadikan canvas.
-- Hormati `prefers-reduced-motion` baik pada CSS maupun scene JavaScript/3D.
-- Jangan mengandalkan hover pada perangkat sentuh.
-- Pastikan seluruh informasi penting tetap tersedia tanpa animasi.
-- Jangan menambahkan audio/video autoplay dengan suara.
-
----
-
-## 14. Audit dan Perbaiki Masalah yang Ditemukan Sebelumnya
-
-Periksa kembali apakah temuan berikut masih terjadi pada code terbaru. Perlakukan ini sebagai daftar verifikasi, bukan fakta yang tidak perlu diuji ulang.
-
-1. **Modal dan tombol dashboard:** pernah ditemukan pemanggilan `openModal` dari `Dashboard.jsx`, sementara `ModalContext` hanya menyediakan fungsi seperti `openVoiceModal`/`closeVoiceModal`. Verifikasi kembali API context yang sesungguhnya; benahi agar setiap tombol mengarah ke modal/action yang tersedia.
-2. **Input manual dan edit/hapus transaksi:** service transaksi pernah memiliki fungsi create/update/delete, sementara beberapa jalur UI belum lengkap. Hubungkan operasi yang dibutuhkan dengan validasi serta feedback yang benar.
-3. **API key AI di browser:** periksa apakah ada `VITE_OPENAI_KEY` atau kunci rahasia yang digunakan dari frontend. Pindahkan panggilan rahasia ke backend/Edge Function bila masih terjadi.
-4. **GitHub Pages base path:** periksa kesesuaian Vite base, React Router dan URL deployment `/SI-MAUNG/`.
-5. **AI Insight statis:** pastikan tidak ada klaim angka/persentase hardcoded tanpa perhitungan data yang mendukung.
-6. **Progres tabungan:** pastikan kontribusi dan current amount punya alur persistence yang jelas, atau jangan tampilkan progress yang tidak dapat berubah.
-7. **Gambar empty state:** verifikasi semua image URL benar-benar ada dan bisa dimuat.
-8. **Tombol microphone mobile navbar:** verifikasi tombol melakukan aksi nyata, tidak hanya menulis ke console atau menjadi komentar.
-9. **AI chat message lifecycle:** pastikan ID pesan stabil, confirm/cancel tidak menghapus pesan yang salah dan submit tidak membuat duplikat.
-10. **Reset password/Auth:** verifikasi callback/token flow sesuai konfigurasi Supabase nyata.
-11. **README dan file sementara:** perbarui dokumentasi; identifikasi `tmp_*.py` dan script debug. Jangan menghapus file pengguna secara otomatis: periksa isi dan relevansi, lalu singkirkan hanya bila aman dan tepat.
-12. **Folder `retro-future/`:** tentukan apakah ini demo yang masih dipakai. Jangan mencampurnya ke aplikasi utama tanpa alasan. Periksa referensi asset dan lisensi bila dipertahankan.
-
-Bila ditemukan masalah tambahan, perbaiki selama masih dalam scope dan bisa diuji dengan aman.
-
----
-
-## 15. Pengujian dan Definition of Done
-
-Pekerjaan belum dianggap selesai sampai checklist berikut diverifikasi. Tandai hanya yang benar-benar diperiksa.
-
-### Fungsi inti
-- [ ] Login/registrasi/logout dan protected routes bekerja sesuai konfigurasi.
-- [ ] Onboarding, reset password dan error state ditangani.
-- [ ] Dashboard menampilkan saldo, pemasukan, pengeluaran dan transaksi terbaru dari user yang sedang login.
-- [ ] Catat transaksi manual bekerja.
-- [ ] Voice capture membuka dan menutup dengan benar, state izin dikenali, fallback tersedia.
-- [ ] Parsing ucapan menghasilkan tipe, nominal, kategori, deskripsi dan tanggal yang masuk akal atau meminta koreksi bila ambigu.
-- [ ] Pengguna dapat meninjau/mengedit hasil sebelum menyimpan.
-- [ ] Tidak ada transaksi duplikat dari satu sesi voice recognition.
-- [ ] INSERT transaksi tersimpan di Supabase dan UI diperbarui setelah sukses.
-- [ ] Search/filter transaksi berfungsi; edit/hapus berfungsi bila tersedia di UI.
-- [ ] Tujuan tabungan dibuat, dibaca, dan progres persisten jika fitur kontribusi dibuat.
-- [ ] Grafik analitik menggunakan data aktual dan empty state jujur.
-- [ ] Insight AI dihitung dengan data atau menyatakan belum cukup data.
-- [ ] Settings hanya menampilkan kontrol yang betul-betul berfungsi.
-- [ ] Semua CTA, menu, link, tab, modal, chart control dan tombol icon bekerja.
-
-### 3D dan scroll
-- [ ] Model/scene 3D benar-benar dirender dengan geometry/model, material, lighting dan kamera.
-- [ ] Karakter memiliki idle motion terarah.
-- [ ] Progres scroll mengubah state scene secara nyata pada beberapa babak.
-- [ ] Tidak ada horizontal overflow atau elemen 3D yang menutupi teks/CTA.
-- [ ] Resize/orientasi mobile/route changes tidak merusak scene.
-- [ ] Loading dan error fallback tersedia.
-- [ ] `prefers-reduced-motion` dihormati.
-- [ ] WebGL fallback tetap memungkinkan akses ke seluruh fungsi penting.
-- [ ] Resource/listener dibersihkan dengan baik.
-
-### Security dan Supabase
-- [ ] Tidak ada secret yang masuk ke source/client bundle/repository.
-- [ ] Panggilan AI dengan secret berjalan di server/Edge Function, bukan dari browser.
-- [ ] Tabel finansial mempunyai RLS/policy yang sesuai schema aktual.
-- [ ] User tidak bisa membaca atau mengubah data user lain.
-- [ ] Tidak ada data keuangan produksi yang dihapus/diubah tanpa rencana aman dan persetujuan.
-- [ ] Semua migration atau perubahan database didokumentasikan.
-
-### Responsif dan kualitas
-- [ ] Diuji pada width 320, 360, 390, 430, 768, 1024, 1280, 1440 px jika tooling memungkinkan.
-- [ ] Tidak ada horizontal overflow.
-- [ ] Keyboard mobile tidak menutupi field/action.
-- [ ] Reduced-motion, keyboard navigation, focus dan contrast diperiksa.
-- [ ] `npm run build` berhasil (atau catat blocker yang bukan berasal dari perubahan).
-- [ ] `npm run lint` berhasil atau masalah dituliskan jelas.
-- [ ] Tes baru/lama berjalan.
-- [ ] Route utama, assets dan auth redirect diperiksa.
-- [ ] README dan dokumentasi konfigurasi diperbarui.
-
-**Jika suatu poin tidak bisa diuji karena akses, dependency atau layanan eksternal tidak tersedia, tulis secara eksplisit sebagai belum diverifikasi—jangan centang.**
-
----
-
-## 16. Dokumentasi yang Harus Ditinggalkan
-
-Perbarui `README.md` sehingga menggambarkan aplikasi sebenarnya, bukan template React + Vite bawaan. Dokumentasikan:
-- apa itu SI-MAUNG dan fitur nyata yang tersedia;
-- stack utama;
-- prasyarat Node/npm dan perintah run/build/lint/test sesuai package scripts;
-- env vars dengan nama dan tujuan, **tanpa nilai secret**;
-- setup Supabase, migration, RLS dan Edge Function jika dibuat;
-- cara menguji voice feature serta fallback browser;
-- cara build untuk GitHub Pages dan base path;
-- karakteristik 3D, fallback reduced-motion/WebGL, dan strategi responsif;
-- masalah yang masih belum selesai jika ada.
-
-Jika perlu dokumentasi tambahan, buat ringkas dan akurat, misalnya `docs/ARCHITECTURE.md`, `docs/SUPABASE.md`, atau `docs/3D-EXPERIENCE.md`. Jangan menulis dokumentasi spekulatif.
-
----
-
-## 17. Urutan Implementasi yang Disarankan
-
-Gunakan urutan berikut, tetapi ubah jika dependensi nyata dalam repository mengharuskan susunan lain.
-
-1. **Repository & baseline:** git status, source audit, dependency/build baseline, identifikasi alur utama.
-2. **Stabilisasi fitur:** perbaiki provider/modal, voice entry point, transaction lifecycle, data consistency, asset errors, dan security issue yang nyata.
-3. **Design system:** tetapkan tokens, typography, navigation, base surfaces, responsive behavior.
-4. **3D foundation:** siapkan lazy-loaded scene, model MAUNG orisinal, loading/fallback/reduced-motion, resource cleanup.
-5. **Scroll choreography:** hubungkan progress scroll dengan babak scene dan section konten bermakna.
-6. **Voice-first workflow:** selesaikan state, parser, preview, validation, confirm, persistence dan error handling.
-7. **Finance feature polish:** transaction CRUD, analytics, savings workflow, real insights, settings yang benar-benar bekerja.
-8. **Supabase & security:** cocokkan frontend ke schema, migrations/policies/edge functions bila diperlukan, test ownership.
-9. **Responsive/performance:** test breakpoint dan low-power fallback, optimalkan bundle dan WebGL.
-10. **QA/docs:** build, lint, test, review semua UI states, update README dan laporan akhir.
-
-Jangan mengikuti urutan secara kaku bila ditemukan error P0/security yang harus diselesaikan lebih dahulu.
-
----
-
-## 18. Bentuk Laporan Akhir kepada Pemilik Proyek
-
-Ketika pekerjaan selesai, berikan laporan Bahasa Indonesia yang praktis:
-
-1. **Ringkasan perubahan**: visual, 3D, scroll, fitur finansial, voice, mobile.
-2. **Model/scene yang dibangun**: jelaskan apakah procedural atau GLB dan file utama yang memuatnya.
-3. **Fitur yang diperbaiki**: cantumkan bug sebelum/sesudah.
-4. **Supabase**: tabel/policy/migration/function yang disentuh, apakah perubahan benar-benar berhasil diterapkan, dan test security yang dijalankan. Jangan mencantumkan secret atau row data pengguna.
-5. **File penting yang dibuat/diubah**.
-6. **Tes yang benar-benar berjalan**: build/lint/test, viewport/browser, dan hasilnya.
-7. **Cara menjalankan lokal** dan env vars yang diperlukan (nama saja, tidak ada nilai rahasia).
-8. **Yang belum diverifikasi / blocker**. Jangan menutupi hal yang belum berhasil.
-9. **Status deployment**: bedakan build lokal berhasil dari deploy live berhasil.
-
-### Instruksi penutup
-
-Berpikir dan bekerja seperti tim senior yang bertanggung jawab atas produk sungguhan. Buat keputusan yang matang, pertahankan data pengguna, jangan puas dengan demo visual dangkal, dan jangan berhenti setelah memberi rencana. Implementasikan pengalaman SI-MAUNG yang original, hidup, cepat, responsif di HP, aman, dan tetap berguna untuk pencatatan uang sehari-hari.
+# SI-MAUNG Motion Studio --- Master Production Brief
+
+## Claude Opus 5.5 \| Premium 90-Second Vertical Product Showcase
+
+> **Mission:** Rebuild the SI-MAUNG launch/reveal video from the ground
+> up as a polished, high-energy, beautifully art-directed motion-design
+> piece. Treat this as a serious motion-design production---not a quick
+> template edit. The target is a video that feels intentionally
+> designed, rhythmically edited, technically clean, and memorable.
+>
+> **Absolute non-negotiable:** **NO VOICEOVER. NO NARRATION. NO AI
+> SPEECH. NO SPOKEN WORDS.** The video must communicate entirely through
+> visuals, kinetic typography, UI demonstrations, music, and carefully
+> timed sound effects.
+
+------------------------------------------------------------------------
+
+# 1. Your Role and Quality Bar
+
+Act as all of the following at once:
+
+-   Senior motion-design director
+-   Expert product-film editor
+-   Motion-graphics animator
+-   UI animation specialist
+-   Music-editing and sound-design lead
+-   Front-end/product visual auditor
+-   Render and quality-assurance engineer
+
+Do not merely write a plan, create a storyboard, or suggest changes.
+**Inspect the existing project, implement the production, render it,
+review it, fix it, and render the final deliverables.** Work
+autonomously and thoroughly within the repository.
+
+The result should feel like a premium, energetic product launch for a
+modern Indonesian personal-finance app. It should have the clarity of a
+professionally edited product reel, the visual continuity of a carefully
+choreographed motion-design sequence, and the personality of SI-MAUNG.
+
+Do not claim it is "perfect" without checking the actual output.
+Instead, use an iterative production loop until the work meets the
+acceptance criteria in this document.
+
+## Definition of excellent
+
+The final video should be:
+
+1.  **Energetic:** upbeat, confident, rhythmic, fun, and motivating.
+2.  **Clear:** viewers can immediately understand what SI-MAUNG does.
+3.  **Beautiful:** refined typography, purposeful composition,
+    intentional spacing, controlled color, and smooth movement.
+4.  **Cohesive:** every scene belongs to one visual world; transitions
+    feel motivated rather than randomly applied.
+5.  **Legible:** text and UI remain readable on a phone.
+6.  **Technically clean:** no collisions, accidental overlap, clipping,
+    flicker, abrupt audio cuts, or broken frames.
+7.  **Voice-free:** absolutely no voiceover or generated speech.
+8.  **Authentic:** showcase the real SI-MAUNG product and its real
+    capabilities. Do not invent features or fake a UI that contradicts
+    the app.
+9.  **Finished:** the exported file, project files, source assets, and
+    QA notes are organized and easy to find.
+
+------------------------------------------------------------------------
+
+# 2. First: Audit Before You Animate
+
+Before editing or deleting anything:
+
+1.  Inspect the repository structure and identify the actual SI-MAUNG
+    application, framework, assets, logo/mascot, colors, and current UI.
+2.  Inspect the existing `motion/` folder and every relevant script,
+    asset, render, timeline, and log. Determine how the previous video
+    was produced and why it looked poor.
+3.  Check available rendering tools, libraries, codecs, fonts, audio
+    utilities, and runtime versions. Reuse the existing workflow where
+    it is sound; replace it when it is not.
+4.  Identify the exact current deployed URL and verify it against the
+    project context: `https://si-maung.vercel.app/`. Do not replace it
+    with a guessed URL.
+5.  Inspect the real app screens and capture genuine UI states when
+    possible. Prefer actual product screenshots or carefully recorded
+    app states over fabricated interface mockups.
+6.  Review the existing generated video if available. Identify specific
+    problems including unwanted narration, weak or sleepy voice,
+    low-energy music, competing visual elements, poor timing, clumsy
+    morphs, inconsistent spacing, and unclear scene hierarchy.
+7.  Create a short written audit in `motion/PRODUCTION_AUDIT.md`,
+    listing the issues found and the implementation decisions.
+8.  Preserve useful source assets. Do not destructively delete existing
+    files just to make the folder tidy.
+
+Do not start by blindly applying a generic template. The visual language
+must be designed for SI-MAUNG.
+
+------------------------------------------------------------------------
+
+# 3. Absolute Audio Rules
+
+## 3.1 Voiceover prohibition
+
+This is the most important requirement:
+
+-   No voiceover.
+-   No narration.
+-   No AI-generated voice.
+-   No synthetic speech.
+-   No TTS.
+-   No spoken introductions or spoken feature explanations.
+-   No human vocal samples that sound like a narrator.
+-   Do not add a voice track as a "temporary placeholder."
+-   Do not let any stock video or downloaded music sneak in spoken
+    dialogue.
+-   Do not generate captions that imply someone is speaking.
+
+Communicate through animated text, visuals, UI, music, and sound effects
+only. If a music source contains vocals, use an instrumental version
+only when its licensing and source are clear; the safest default is a
+fully instrumental track.
+
+## 3.2 Music direction
+
+Create or source a **high-energy, upbeat, playful, modern instrumental**
+suitable for a short-form product reveal. It should feel lively and
+confident---not sleepy, generic corporate, sentimental, or background
+elevator music.
+
+Desired musical qualities:
+
+-   Strong, clean, danceable beat.
+-   Bright synths, punchy drums, playful bass, crisp percussion, and
+    uplifting rhythmic accents.
+-   A satisfying sense of forward motion.
+-   Clear rhythmic landmarks that can drive transitions and typography.
+-   A fun, modern digital-product mood.
+-   A strong opening hook in the first second or two.
+-   Builds, drops, fills, and accents that create a satisfying arc
+    across the video.
+-   A confident ending that resolves cleanly with the logo/URL/QR scene.
+
+The reference is **energy and momentum only**. Do not copy a commercial
+song, its melody, lyrics, arrangement, signature hook, or identifiable
+musical motif. Do not imitate a specific artist or track. Use properly
+licensed music or create original instrumental music. Keep
+source/license information in `motion/ASSET_LICENSES.md`.
+
+If generating original music is possible in the available environment,
+make an original instrumental track. If not, choose a properly licensed
+instrumental track that genuinely matches the brief. Do not pretend a
+generated or sourced track is original if it is not.
+
+## 3.3 Music structure
+
+Shape the music to the visual story rather than laying a random track
+underneath:
+
+-   **Opening:** immediate rhythmic hook; avoid a long empty intro.
+-   **Feature reveal:** beat-led momentum, with transitions and UI
+    movements landing on meaningful beats.
+-   **Midpoint:** a small lift, variation, or drop to prevent monotony.
+-   **Final CTA:** music remains energetic but leaves enough sonic and
+    visual space for the app name, URL, and QR code.
+-   **Ending:** deliberate, clean finish; no accidental hard cut,
+    clipping, or truncated reverb tail.
+
+Use musical phrasing, not just a constant stream of effects. Do not
+overfill every beat with an animation. A few strong, well-timed moments
+are better than nonstop visual noise.
+
+## 3.4 Sound effects
+
+Sound effects are optional accents, not the main soundtrack. Use
+restrained, crisp sounds for selected interactions: soft whooshes, taps,
+clicks, UI confirmation ticks, subtle digital sweeps, and impact
+accents. Keep them tasteful and synchronized.
+
+-   Do not add a sound effect to every object.
+-   Do not let effects drown out the music.
+-   Avoid harsh, startling, cartoonish, or cheap stock sounds.
+-   Avoid random glitch sounds unless they are genuinely part of the art
+    direction.
+-   Never add spoken or vocal effects.
+-   Avoid clipping and sudden loudness jumps.
+-   Ensure all effects are licensed or original and document sources.
+
+------------------------------------------------------------------------
+
+# 4. Visual Direction: SI-MAUNG's Own Identity
+
+Design a visual system around SI-MAUNG: a friendly, capable, modern
+personal-finance assistant with a memorable mascot/personality. The
+aesthetic should feel lively and premium without becoming childish or
+visually chaotic.
+
+## Core visual principles
+
+-   Strong visual hierarchy: **one dominant message or focal point at a
+    time**.
+-   Intentional whitespace and safe margins.
+-   Clear contrast between text and background.
+-   Smooth, controlled easing.
+-   Purposeful motion with anticipation, movement, and settling.
+-   Real product UI presented like a hero object.
+-   Color and lighting used with restraint and consistency.
+-   Typography that feels modern, bold, and readable on mobile.
+-   A consistent grid and alignment system.
+-   Transitions that connect ideas rather than decorate empty time.
+
+Use the actual product identity, logo, and mascot assets found in the
+repository. Do not redesign the brand beyond recognition. Do not invent
+a new logo. If an asset is missing, create a tasteful temporary
+treatment only when necessary and clearly document it.
+
+## Avoid these visual failures
+
+-   Generic AI-looking gradients on every scene.
+-   Random floating cards and decorations with no purpose.
+-   Too many text blocks on screen at once.
+-   Text competing with the app UI.
+-   UI mockups layered over one another without a clear hierarchy.
+-   Random rotation, excessive bouncing, elastic overshoot, or motion
+    that feels cheap.
+-   Excessive glow, blur, particles, lens flares, or glassmorphism.
+-   Unmotivated zooms and camera shakes.
+-   Repeating the same transition for every scene.
+-   Making every element animate independently at the same time.
+-   Tiny interface text that cannot be read on a phone.
+-   Fake statistics, fake balances, fake customer testimonials, or
+    unsupported claims.
+-   Screenshots stretched out of proportion.
+-   Watermarks, editor UI, debug overlays, or accidental cursor
+    artifacts in the final video.
+
+------------------------------------------------------------------------
+
+# 5. The Most Important Fix: No Visual Collisions
+
+The previous output had many elements overlapping each other. This must
+be fixed at the design-system level, not by hoping the renderer gets
+lucky.
+
+## 5.1 One scene, one clear hierarchy
+
+For every scene, define:
+
+1.  **Primary focal element** --- the single thing the viewer should
+    notice first.
+2.  **Supporting element** --- only if it clarifies the primary element.
+3.  **Headline/caption** --- concise, readable, and placed in a reserved
+    text area.
+4.  **Background treatment** --- quiet enough to support the foreground.
+5.  **Transition target** --- what the next scene grows, transforms, or
+    resolves into.
+
+Do not let all five compete equally. Most scenes should have one hero
+element and at most one or two supporting elements.
+
+## 5.2 Layout and collision prevention
+
+Create a consistent composition grid for 9:16 vertical video. Define
+explicit safe margins for the top, bottom, and sides, allowing for
+platform UI overlays. Keep important text, the app URL, and the QR code
+away from the edges.
+
+For every animated object, define its position, scale, bounds, and time
+range. Build reusable layout helpers or timeline metadata if useful.
+
+Before rendering, validate the composition and timing of every scene. At
+minimum:
+
+-   No text may collide with the app UI, mascot, logo, QR code, or
+    another text block.
+-   No UI card may accidentally cover another UI card.
+-   No element may be clipped by the frame unless that crop is
+    intentional and visually justified.
+-   No important text may be hidden behind platform-safe areas.
+-   No two elements may occupy the same visual priority at the same time
+    without a deliberate design reason.
+-   No scene may feel crowded merely because the timeline has unused
+    time.
+-   No transition may leave remnants of the previous scene visible
+    unintentionally.
+-   No offscreen object may unexpectedly flash into view.
+-   No element may pop into existence at an unintended scale or
+    location.
+-   No element may remain after its scene is supposed to have ended.
+
+Use scene-level containers and controlled z-ordering. Animate grouped
+elements when they belong together. Use clipping/masks intentionally.
+When one scene exits, ensure it fully exits before unrelated content
+takes over unless the transition is a deliberate, clean morph.
+
+## 5.3 Overlap is allowed only when intentional
+
+A designed overlap---such as a UI card transforming into a chart---is
+welcome. Accidental overlap is not. For every intentional overlap, it
+must be obvious that the elements are related and the transition is
+choreographed. Do not use "more layers" as a substitute for art
+direction.
+
+------------------------------------------------------------------------
+
+# 6. Morph Animation: Make It Feel Designed, Not Like a Preset
+
+The morph animation is a signature of this video. It must be noticeably
+improved from the previous result.
+
+## Morph philosophy
+
+A morph should visually explain a relationship between two states. It
+should not simply dissolve one screen while another fades in. Use
+spatial continuity, matching geometry, shape transformation, shared
+movement, and controlled timing to make the viewer feel that one element
+naturally becomes the next.
+
+Examples of meaningful transformations:
+
+-   A transaction row becomes a highlighted transaction detail.
+-   A number or card expands into a clear summary.
+-   A simple bar or chart element grows into a spending insight.
+-   A savings-goal ring or progress indicator develops from a compact UI
+    component.
+-   A microphone/voice-input cue transforms into a transaction card, if
+    this matches the real app flow.
+-   The app screen scales or reframes into a final hero composition.
+-   A brand shape or mascot-related graphic guides the eye toward the
+    final SI-MAUNG logo.
+
+These are conceptual examples, not mandatory fake features. Confirm that
+each transformation matches the actual app and the assets available.
+
+## Morph quality checklist
+
+-   Establish a recognizable starting state and a recognizable ending
+    state.
+-   Preserve spatial continuity wherever possible.
+-   Use matching positions, anchor points, scale, and alignment.
+-   Animate shape, position, scale, opacity, masks, and camera framing
+    intentionally.
+-   Use appropriate easing: smooth acceleration, decisive motion, and a
+    controlled settle.
+-   Avoid mushy, slow, shapeless transitions.
+-   Avoid sudden teleportation between unrelated positions.
+-   Avoid crossfades that masquerade as morphs.
+-   Avoid applying the same morph preset to every transition.
+-   Avoid extreme overshoot, wobble, or elastic effects unless used
+    sparingly for a specific playful moment.
+-   Do not deform screenshots or text in ways that damage legibility.
+-   Preserve the integrity of the logo and any branded artwork.
+-   Make each transition feel synchronized to the music without
+    sacrificing readability.
+
+Use a mix of carefully chosen transitions: shape morphs, masked reveals,
+match cuts, scale transitions, UI-to-UI continuity, kinetic typography,
+and occasional directional wipes. Variety should feel coherent, not
+random.
+
+## Technical implementation
+
+Inspect the current renderer and choose the strongest reliable
+implementation available. If using HTML/CSS/JS, React, SVG, Canvas,
+WebGL, Remotion, or another animation framework, use it only if it
+improves quality and remains maintainable. Do not change the entire
+stack just for novelty.
+
+If a true vector morph is technically inappropriate for a particular
+pair of elements, use a well-designed masked transformation or match cut
+rather than a broken or distorted morph. Prioritize perceived quality
+over using a specific technique.
+
+Build reusable animation primitives for common transitions, but do not
+make every scene look identical. Use consistent timing/easing tokens and
+document them.
+
+------------------------------------------------------------------------
+
+# 7. Story Structure: Approximately 90 Seconds, Vertical 9:16
+
+Target a **roughly 90-second** video unless the current project or
+render constraints make that impractical. Aim for a compelling
+short-form product showcase, not a slow tutorial. Use a 1080 × 1920
+output when supported. If the current workflow uses a different
+resolution, inspect it and choose a high-quality vertical format
+suitable for Reels.
+
+The exact scene timing should be adapted to the music and actual UI, but
+the overall story should follow this structure:
+
+## Act 1 --- Hook and identity (0--8 seconds)
+
+Goal: catch attention immediately and establish the financial problem.
+
+-   Open with an energetic visual hook tied to money tracking or the
+    feeling of wondering where money went.
+-   Use concise kinetic typography, not narration.
+-   Reveal SI-MAUNG's identity quickly.
+-   Introduce the mascot/brand tastefully if a suitable asset exists.
+-   Avoid a long logo intro or slow fade from black.
+-   Keep the first message readable and simple.
+
+Possible copy direction (adapt, do not cram all of this onto one
+frame): - "Uang ke mana, ya?" - "Kenalan dengan SI-MAUNG" - "Catat.
+Pantau. Kelola."
+
+Use original wording if it makes the story stronger. Avoid claiming the
+app solves problems it does not actually solve.
+
+## Act 2 --- The product reveal (8--18 seconds)
+
+Goal: reveal the real app in an attractive, satisfying way.
+
+-   Show the actual SI-MAUNG interface.
+-   Use a controlled camera move, mask, or morph to bring the app into
+    focus.
+-   Give the app screen enough time and scale to be recognizable.
+-   Use no more than one primary headline at a time.
+-   Establish the design language that will continue through the video.
+
+## Act 3 --- Transactions and voice input (18--35 seconds)
+
+Goal: demonstrate how users can record incoming and outgoing money.
+
+-   Show genuine transaction-related UI.
+-   Demonstrate voice-based transaction recording only if this feature
+    works in the actual app.
+-   Since the video has no voiceover, voice input must be communicated
+    visually with a microphone icon, short on-screen label, waveform
+    animation, or a clear UI demonstration.
+-   Do not include spoken audio from the app.
+-   Keep the voice-input animation clear and believable; do not imply a
+    transaction was successfully processed unless the app actually
+    demonstrates that state.
+-   Transition naturally from voice input into a real transaction
+    summary.
+
+Potential concise labels: - "Catat pemasukan" - "Catat pengeluaran" -
+"Cukup lewat suara" Use only the lines that best fit the composition.
+
+## Act 4 --- Dashboard and spending insights (35--52 seconds)
+
+Goal: show that users can understand their financial activity, not just
+record it.
+
+-   Show the real dashboard and available transaction summaries.
+-   Use clear, attractive emphasis on genuine metrics or chart
+    components.
+-   Animate charts with data-aware motion: bars grow from the baseline,
+    lines draw along their path, and values settle in place.
+-   Do not invent financial data or make unrealistic performance claims.
+-   Use sample/demo data only if it is clearly appropriate and not
+    presented as real customer data.
+-   Do not cover the actual interface with decorative charts that
+    obscure the app.
+
+## Act 5 --- Savings goals and broader usefulness (52--68 seconds)
+
+Goal: communicate that SI-MAUNG helps users stay aware of financial
+goals.
+
+-   Show the actual savings-goal feature if present and functional.
+-   Make progress animation satisfying but not misleading.
+-   Use a visual transition that feels like a natural continuation of
+    the dashboard.
+-   Give the viewer a clear moment to understand the feature.
+-   Do not show a feature that the real application does not have.
+
+## Act 6 --- Cohesive feature recap (68--78 seconds)
+
+Goal: reinforce the main value in a memorable, quick sequence.
+
+-   Use a short, rhythmically edited recap of the strongest verified
+    features.
+-   Keep the number of elements per frame low.
+-   Use purposeful cuts and transitions synchronized to musical accents.
+-   Avoid turning this into a wall of text or a fast sequence that is
+    impossible to read.
+-   Maintain a consistent type scale, spacing, and motion style.
+
+Possible recap: - "Catat transaksi" - "Pantau pengeluaran" - "Atur
+tujuan tabungan" Only use verified capabilities and the clearest
+wording.
+
+## Act 7 --- Brand and CTA (78--90 seconds)
+
+Goal: end with a clear, attractive call to action that people can
+actually use.
+
+-   Create a calm-enough but still energetic final hero composition.
+-   Show the SI-MAUNG brand/logo clearly.
+-   Display the exact URL: `si-maung.vercel.app`
+-   Include a working QR code that points to
+    `https://si-maung.vercel.app/`.
+-   Include a short on-screen instruction such as "Scan QR untuk
+    mencoba" or "Link di bio".
+-   Leave the QR code visible long enough to scan comfortably---ideally
+    several uninterrupted seconds.
+-   Ensure the QR code is large, high contrast, unobstructed, and not
+    animated in a way that makes scanning unreliable.
+-   Do not put particles, text, glows, UI cards, or the mascot over the
+    QR code.
+-   Do not fade the QR code away too quickly.
+-   End on a deliberate musical resolution with a clean final frame.
+
+The QR code must be generated from the exact URL and tested by decoding
+it from the final rendered video frame. Do not use a decorative QR-like
+graphic. If a verified QR-generation library or tool is available, use
+it. If not, generate a standards-compliant QR code through a reliable
+local method and validate it. Preserve the QR source file in the assets
+folder.
+
+------------------------------------------------------------------------
+
+# 8. On-Screen Copy and Typography
+
+The video is silent except for instrumental music and sound effects. All
+explanatory copy must be on screen.
+
+## Copy rules
+
+-   Use Indonesian that feels natural, current, concise, and easy to
+    understand.
+-   Prefer short phrases over long paragraphs.
+-   Keep one main message per scene.
+-   Use correct spelling and consistent capitalization.
+-   Avoid unnecessary jargon.
+-   Avoid unsupported claims such as "pasti hemat", "langsung kaya", or
+    guaranteed financial outcomes.
+-   Avoid overly salesy or exaggerated language.
+-   Keep punctuation and emoji usage deliberate. Do not sprinkle emojis
+    everywhere.
+-   Use text as part of the motion design, not as subtitles for a
+    nonexistent narrator.
+
+## Typography rules
+
+-   Choose a clean, modern font available locally or legally usable.
+-   Check font files and licensing. Avoid silently depending on a remote
+    font at render time.
+-   Establish a hierarchy for headline, supporting copy, labels, and
+    URL.
+-   Keep all important text readable at phone size.
+-   Use adequate contrast and comfortable line spacing.
+-   Avoid long lines near the frame edges.
+-   Avoid text scaling so much that it becomes blurry.
+-   Keep text crisp throughout movement.
+-   Do not use more than two font families unless there is a strong,
+    documented reason.
+-   Avoid excessive all-caps, artificial letter spacing, and generic
+    "tech" styling.
+-   Make text entrances and exits intentional; no random letters flying
+    in without a reason.
+
+## Legibility QA
+
+Inspect every scene at actual 1080 × 1920 playback size and at a reduced
+mobile-preview size. Any important phrase that cannot be read
+comfortably should be shortened, enlarged, slowed down, or given a
+cleaner background.
+
+------------------------------------------------------------------------
+
+# 9. Product Accuracy and UI Integrity
+
+The video must showcase the real SI-MAUNG product.
+
+-   Inspect the application before choosing which features to show.
+-   Use actual screenshots, real app states, or authentic screen
+    captures wherever possible.
+-   Do not invent new UI features to make the video look impressive.
+-   Do not fake a successful voice transaction if the feature is not
+    functioning.
+-   Do not create fictitious user reviews, testimonials, or real-user
+    stories.
+-   Do not reveal personal financial information or credentials.
+-   If using demo data, use clearly fictional, sensible data and ensure
+    it is not mistaken for a real person's data.
+-   Avoid displaying secrets, API keys, environment variables, internal
+    paths, debugging information, or private user information.
+-   Do not put real account credentials into scripts, prompts, render
+    logs, or video assets.
+-   Avoid browser chrome, OS notifications, editor panels, cursor
+    trails, and unrelated UI in final captures unless intentionally
+    designed.
+
+If a real UI element is too small to read in a full-screen app capture,
+isolate it in a clean close-up. Keep the transition visually connected
+to the original screen so the viewer understands it is part of the same
+product.
+
+------------------------------------------------------------------------
+
+# 10. Production Architecture and File Organization
+
+Work in the existing repository and preserve the existing application.
+All motion-video production assets and scripts should be organized under
+the root-level `motion/` directory unless the existing project
+architecture has a clear reason to differ.
+
+Do not break the SI-MAUNG app, rewrite unrelated application code, alter
+authentication, change database schema, or modify production
+functionality merely to produce a video.
+
+Suggested organization (adapt to the current project; do not duplicate
+files unnecessarily):
+
+``` text
+motion/
+├── CLAUDE.md
+├── PRODUCTION_AUDIT.md
+├── README.md
+├── ASSET_LICENSES.md
+├── package.json                  # only if a separate motion package is appropriate
+├── src/                           # animation and scene source
+├── public/
+│   ├── audio/
+│   ├── images/
+│   ├── fonts/
+│   └── qr/
+├── scripts/                       # capture, render, validation helpers
+├── renders/
+│   ├── preview/
+│   └── final/
+├── qa/
+│   ├── storyboard.md
+│   ├── scene-checklist.md
+│   ├── render-report.md
+│   └── contact-sheet/
+└── logs/
+```
+
+Use sensible names and avoid creating a needless forest of folders.
+Store large renders and intermediate files logically. Do not overwrite a
+good prior render without retaining a backup or versioned copy.
+
+Keep the motion workflow reproducible. Document exact commands to
+install dependencies, preview scenes, render previews, render the final
+export, and run QA. Keep secrets out of source control.
+
+------------------------------------------------------------------------
+
+# 11. Technical Quality and Render Settings
+
+Inspect available hardware and tooling before selecting settings. Prefer
+a reliable, reproducible render over an ambitious technique that
+repeatedly fails.
+
+## Video
+
+-   Aspect ratio: 9:16 vertical.
+-   Preferred final resolution: 1080 × 1920.
+-   Preferred frame rate: 30 fps, unless the existing workflow or design
+    justifies another standard frame rate.
+-   Target duration: approximately 90 seconds.
+-   Format: MP4.
+-   Video codec: H.264 where supported for compatibility.
+-   Pixel format: broadly compatible `yuv420p` where supported.
+-   Use a sensible high-quality bitrate or quality setting; do not use a
+    tiny bitrate that creates banding, blur, or artifacts.
+-   Ensure the exported file plays correctly in common mobile players.
+-   Avoid variable frame-rate problems where the pipeline can produce
+    constant frame rate.
+-   Avoid accidental black frames, corrupted frames, flickering, or
+    unexpected still sections.
+-   Make sure the file has the correct orientation and aspect ratio.
+
+## Audio
+
+-   Instrumental music only, with tasteful SFX.
+-   No voice track.
+-   Ensure audio is synchronized with the video.
+-   Avoid clipping, abrupt starts, abrupt cuts, and accidental silence.
+-   Ensure the final audio does not end mid-beat or cut off an important
+    musical phrase.
+-   Use a sensible, consistent loudness level for social media.
+-   Verify that the exported audio stream is present, audible, and
+    correctly mixed.
+
+## Rendering discipline
+
+-   Create a short preview first to validate the pipeline.
+-   Render the complete video at a reasonable preview quality before the
+    final high-quality render.
+-   Do not render the full video repeatedly without inspecting what
+    failed.
+-   Use logs and deterministic commands.
+-   If a render fails, diagnose the cause, fix it, and retry.
+-   Never mark a render as successful solely because a command exited
+    without an obvious error.
+-   Verify the actual output file exists and has plausible duration,
+    resolution, frame rate, and audio stream.
+-   Keep a final render report.
+
+------------------------------------------------------------------------
+
+# 12. Iterative Review: Watch It, Fix It, Watch It Again
+
+A video is not finished when the render command completes. It is
+finished when the actual rendered video has been inspected and the
+issues have been fixed.
+
+Use this loop:
+
+1.  Produce a storyboard/timing map.
+2.  Build the animation.
+3.  Render a short sample containing the most complex transition.
+4.  Inspect that sample for visual collisions, text legibility, morph
+    quality, and frame artifacts.
+5.  Render the full video at preview quality.
+6.  Extract representative frames from every scene and transition.
+7.  Build a contact sheet or equivalent scene overview.
+8.  Inspect the contact sheet and individual frames at full resolution.
+9.  Watch the complete preview at normal speed with audio.
+10. Watch again specifically for pacing, transitions, awkward pauses,
+    audio quality, and CTA readability.
+11. Create a concrete issue list.
+12. Fix the issues in the source, not by hiding them in documentation.
+13. Render again.
+14. Repeat until all mandatory acceptance criteria pass.
+15. Render the final high-quality export.
+16. Re-run the technical and visual checks on the final file itself.
+
+If a human review is available, prepare the preview and contact sheet
+for that review, but do not depend on human availability to perform your
+own QA.
+
+## Inspect frames at these points
+
+-   Opening hook
+-   Every major scene entrance and exit
+-   Every morph transition
+-   Any scene with multiple UI elements
+-   Voice-input visual demonstration
+-   Dashboard/chart close-up
+-   Savings-goal scene
+-   Feature recap
+-   Final logo and QR code
+-   First frame, last frame, and several frames around the final audio
+    fade/ending
+
+Extract frames at transition boundaries, not just at scene centers. Many
+collisions only appear during animation.
+
+------------------------------------------------------------------------
+
+# 13. Automated and Manual QA
+
+Create validation scripts where practical.
+
+## Automated checks
+
+At minimum, validate:
+
+-   Final video exists and is not suspiciously small.
+-   Duration is close to the target.
+-   Resolution and aspect ratio are correct.
+-   Frame rate is as expected.
+-   Audio stream exists.
+-   Audio is not completely silent.
+-   There are no unexpected blank/black frames.
+-   QR code can be decoded from a clean final frame and resolves to the
+    exact intended URL.
+-   Required URL is present and legible in the CTA scene.
+-   No debug labels, temporary placeholders, or rendering errors remain
+    in the export.
+-   The final video does not contain a narration/voiceover track. If
+    audio analysis tools are available, use them to check for
+    speech-like audio; do not assume that the absence of a separate
+    track guarantees no speech.
+
+Automated visual overlap detection is imperfect. Combine it with
+frame-by-frame visual inspection. If a reliable image-analysis or
+bounding-box approach is practical, use it to flag text and UI regions
+that collide, but do not trust a simplistic detector as the only QA
+method.
+
+## Manual acceptance checklist
+
+-   [ ] There is absolutely no voiceover, narration, TTS, or spoken
+    dialogue.
+-   [ ] The music is energetic, upbeat, enjoyable, and appropriate to
+    the product.
+-   [ ] Music starts quickly and does not feel sleepy or generic.
+-   [ ] SFX support the music rather than cluttering it.
+-   [ ] Every scene has one clear focal point.
+-   [ ] No accidental text, card, logo, mascot, or UI overlaps.
+-   [ ] All important text stays inside safe margins.
+-   [ ] Typography is crisp, readable, and consistent.
+-   [ ] The UI shown is authentic and the features are verified.
+-   [ ] Morph transitions feel purposeful, smooth, and polished.
+-   [ ] No morph damages text, logo, or interface readability.
+-   [ ] Motion has rhythm and variety without becoming chaotic.
+-   [ ] There are no unexpected jumps, flickers, or remnants from prior
+    scenes.
+-   [ ] QR code is authentic, unobstructed, tested, and points to the
+    correct URL.
+-   [ ] CTA remains on screen long enough to scan the QR code.
+-   [ ] The final frame and music ending feel deliberate.
+-   [ ] Final MP4 is playable, correctly oriented, and has audio.
+-   [ ] All deliverables and reproduction steps are documented.
+
+Do not check a box just to complete the list. If any mandatory item
+fails, fix it and re-render.
+
+------------------------------------------------------------------------
+
+# 14. Performance and Efficiency
+
+Take the time needed to achieve a strong result, but spend that time
+intelligently.
+
+-   Do not rush the art direction.
+-   Do not overengineer simple scenes.
+-   Render short samples before expensive full renders.
+-   Cache reusable assets and pre-render expensive components when
+    appropriate.
+-   Keep project scripts understandable.
+-   Prefer a small number of excellent transitions over dozens of
+    mediocre effects.
+-   Avoid unnecessary dependencies and unexplained toolchain changes.
+-   Do not modify the app's production dependencies unless absolutely
+    necessary.
+-   Keep the video build isolated enough that the main app remains
+    healthy.
+
+If you hit a technical limitation, choose the best dependable
+alternative and document the trade-off. Never silently reduce the
+quality target or introduce voiceover as a workaround.
+
+------------------------------------------------------------------------
+
+# 15. Final Deliverables
+
+At the end, provide:
+
+1.  **Final video:** a high-quality vertical MP4 in
+    `motion/renders/final/`.
+2.  **Preview video:** a smaller/faster preview in
+    `motion/renders/preview/`.
+3.  **Source project:** editable animation source, scene components,
+    scripts, assets, and configuration.
+4.  **Music and SFX:** source files or clearly documented
+    references/licenses, with no voiceover.
+5.  **QR asset:** original QR image and validation result.
+6.  **Thumbnail/cover:** a visually strong 9:16 or suitable cover image
+    consistent with the video.
+7.  **Storyboard/timing map:** scene-by-scene description with timing
+    and key transitions.
+8.  **Production audit:** issues found in the prior output and how they
+    were corrected.
+9.  **QA report:** resolution, frame rate, duration, audio checks, QR
+    validation, and visual inspection results.
+10. **README:** exact commands for previewing, rendering, and validating
+    the video.
+
+Use clear file names, for example:
+
+-   `SI-MAUNG-Product-Reel-Final.mp4`
+-   `SI-MAUNG-Product-Reel-Preview.mp4`
+-   `SI-MAUNG-Reel-Cover.png`
+-   `SI-MAUNG-QR.png`
+
+If a deliverable cannot be produced, say so explicitly and explain the
+exact blocker. Do not claim a file exists unless it actually does.
+
+------------------------------------------------------------------------
+
+# 16. Final Report Format
+
+When finished, report:
+
+-   What you inspected and what the previous output did wrong.
+-   The creative direction and scene structure implemented.
+-   Confirmation that there is **no voiceover**.
+-   Music source/creation method and licensing notes.
+-   How morph transitions and collision prevention were improved.
+-   Final video path, preview path, cover path, and source path.
+-   Verified duration, resolution, frame rate, codec, and audio status.
+-   Whether QR decoding was tested and the decoded URL.
+-   QA checks passed and any remaining known limitations.
+-   Exact commands to reproduce the preview and final render.
+
+Be truthful and specific. Do not write "everything is perfect" as a
+substitute for evidence.
+
+------------------------------------------------------------------------
+
+# 17. Operating Instructions to Claude
+
+1.  **Begin by inspecting the repository and existing `motion/`
+    workflow.**
+2.  Read this entire brief before making changes.
+3.  Make a concrete production plan, then implement it.
+4.  Do not stop after giving recommendations or writing a storyboard.
+5.  Do not ask the user to make routine design decisions that you can
+    responsibly make yourself.
+6.  If a truly blocking choice arises, choose the safest high-quality
+    default and document it rather than stalling.
+7.  Do not add voiceover under any circumstance.
+8.  Do not make the screen busier just to make it look more "advanced."
+9.  Do not call a transition a morph unless it genuinely creates a
+    convincing visual transformation.
+10. Do not declare the job complete before inspecting the rendered
+    result.
+11. Fix all critical issues found during QA.
+12. Keep the main SI-MAUNG application intact.
+13. Preserve source assets and avoid destructive operations.
+14. Do not expose secrets, credentials, or private data.
+15. Use only legitimate, properly licensed assets.
+16. Deliver a real, rendered, tested video---not merely source code that
+    might theoretically render.
+
+## The final creative test
+
+Before declaring the work complete, ask:
+
+-   Does the first second make the viewer want to keep watching?
+-   Is the music genuinely energizing?
+-   Can the viewer understand each feature without anyone speaking?
+-   Does every transition feel intentional?
+-   Is every scene clean, balanced, and readable?
+-   Are the morphs noticeably more refined than the previous attempt?
+-   Does the pacing feel professionally edited rather than automatically
+    generated?
+-   Is the final QR code easy to scan?
+-   Would this feel credible as the official launch reel for SI-MAUNG?
+
+If the answer to any of these is no, revise the work and review it
+again.
+
+**The goal is not maximum effects. The goal is maximum craft: a clear,
+joyful, high-energy, cohesive, technically reliable SI-MAUNG product
+film with zero voiceover and zero accidental visual collisions.**

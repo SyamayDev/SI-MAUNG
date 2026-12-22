@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "crons": [
+    {
+      "path": "/api/heartbeat",
+      "schedule": "0 3 * * *"
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "gh-pages": false
@@ -9,7 +15,7 @@
   },
   "rewrites": [
     {
-      "source": "/((?!.*\\.).*)",
+      "source": "/((?!api/)(?!.*\\.).*)",
       "destination": "/index.html"
     }
   ],

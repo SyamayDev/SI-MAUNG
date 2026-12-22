@@ -1,0 +1,23 @@
+{
+  "url": "https://si-maung.vercel.app/",
+  "version": 3,
+  "modules": 29,
+  "errorCorrection": "Q (±25%)",
+  "quietZoneModules": 4,
+  "colors": "#0e1533 di atas #ffffff",
+  "exports": [
+    {
+      "file": "public/qr/SI-MAUNG-QR.png",
+      "width": 1184,
+      "height": 1184,
+      "decoded": "https://si-maung.vercel.app/"
+    },
+    {
+      "file": "public/qr/si-maung-qr-video.png",
+      "width": 481,
+      "height": 481,
+      "decoded": "https://si-maung.vercel.app/"
+    }
+  ],
+  "decodeCheck": "jsQR — lolos, hasil persis sama dengan URL"
+}

@@ -84,3 +84,18 @@ supabase secrets set ALLOWED_ORIGINS=https://syamaydev.github.io,https://si-maun
 Lalu build frontend dengan `VITE_ENABLE_AI_PARSER=true`.
 
 Perilaku: memeriksa pengguna (`auth.getUser()`), batas body 2 KB dan kalimat 300 karakter, rate limit 20/menit per pengguna (per instance, *best effort*), timeout 10 detik, `response_format: json_object`, validasi skema ketat; isi kalimat tidak di-log. Output selalu berupa draf yang divalidasi lagi di browser dan harus dikonfirmasi pengguna. **Nominal dari model tidak pernah dipakai begitu saja:** `reconcileAIAmount()` membaca ulang kalimat yang sama dengan parser deterministik; bila parser yakin, angkanya yang dipakai (ketidaksesuaian ditandai), bila parser ragu pengguna memilih, dan angka yang hanya ditemukan AI wajib ditinjau. **Belum di-deploy maupun diuji** karena tidak ada akses ke project.
+
+## Detak (keep-alive) agar proyek tidak dijeda
+
+Supabase free tier menjeda proyek setelah ~7 hari tanpa aktivitas database. Untuk mencegahnya,
+Vercel Cron memanggil `GET /api/heartbeat` setiap hari pukul 03:00 UTC (lihat `crons` di
+`vercel.json`). Endpoint itu menjalankan satu kueri ringan `profiles?select=id&limit=1` lewat REST
+dengan kunci publishable — RLS membuat hasilnya `[]`, tapi kuerinya tetap dihitung sebagai aktivitas.
+
+- Kode: `api/heartbeat.js` + `api/_lib/heartbeat.js` (tes: `api/_lib/heartbeat.test.js`).
+- Env Vercel yang dipakai: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, dan `CRON_SECRET`
+  (wajib; tanpa itu endpoint menjawab 401). Vercel mengirim `Authorization: Bearer <CRON_SECRET>` otomatis.
+- Cek hasil: Vercel → Project → Settings → Cron Jobs (tombol *Run*), atau log fungsi. Respons 200
+  berarti database tersentuh; 502 berarti Supabase tidak terjangkau.
+- Detak hanya **menjaga** proyek tetap aktif. Bila proyek sudah terlanjur dijeda (status `INACTIVE`),
+  pulihkan dulu lewat dashboard Supabase → proyek → **Restore project**.

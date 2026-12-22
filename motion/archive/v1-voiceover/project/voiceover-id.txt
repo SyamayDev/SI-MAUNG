@@ -1,0 +1,40 @@
+SI-MAUNG — Naskah narasi (Bahasa Indonesia)
+Waktu = posisi sebenarnya di video (hasil pengukuran durasi ucapan).
+
+[00:00.6–00:02.4] S01 · Hook
+Catat uang nggak harus ribet.
+
+[00:05.1–00:10.0] S02 · Kenalan dengan SI-MAUNG
+Kenalan dengan SI-MAUNG, teman pencatat keuangan yang cukup kamu ajak bicara.
+
+[00:10.4–00:19.7] S03 · Catat dengan suara
+Sebutkan transaksimu dengan bahasa sehari-hari, misalnya “gajian tiga juta setengah”. SI-MAUNG menyusunnya jadi catatan pemasukan atau pengeluaran.
+
+[00:21.3–00:28.1] S04 · Periksa & simpan
+Periksa hasilnya, koreksi bila perlu, lalu simpan. Kalau nominalnya ambigu, kamu tinggal pilih yang benar.
+
+[00:29.4–00:37.4] S05 · Dasbor
+Di dasbor, kamu langsung melihat kondisi keuanganmu, bisa mulai mencatat, dan menjelajahi enam ringkasan tentang ke mana uangmu bergerak.
+
+[00:40.3–00:47.8] S06 · Arus bulanan & kategori
+Lihat pemasukan dan pengeluaran bulanan, kenali kategori yang paling banyak menyerap uang, dan temukan wawasan dari catatanmu.
+
+[00:48.3–00:56.1] S07 · Riwayat
+Riwayat transaksi bisa dicari, disaring, diurutkan, dan diubah, jadi kamu nggak perlu menelusuri catatan satu per satu.
+
+[00:57.3–01:04.2] S08 · Analitik
+Analitik membantumu membaca tren tiga, enam, atau dua belas bulan, lengkap dengan grafik dan rincian kategori.
+
+[01:05.3–01:11.1] S09 · Tujuan tabungan
+Buat tujuan tabungan, pantau progresnya, dan lihat berapa yang perlu disisihkan tiap bulan.
+
+[01:13.2–01:19.5] S10 · Asisten
+Tanya asisten soal saldo, pengeluaran, atau tabungan. Jawabannya dihitung dari catatanmu.
+
+[01:20.2–01:22.5] S11 · Tampilan
+Atur tema terang atau gelap sesukamu.
+
+[01:24.0–01:28.4] S12 · Ajakan
+Yuk, kenalan sama SI-MAUNG. Catat uangmu, pahami kebiasaanmu.
+
+Catatan pelafalan untuk TTS: “SI-MAUNG” ditulis “Si Maung”; “dasbor” = dashboard (ejaan KBBI).

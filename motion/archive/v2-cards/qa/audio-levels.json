@@ -1,0 +1,30 @@
+{
+  "score": {
+    "measuredBeforeGain": {
+      "integrated": -10.7,
+      "lra": 1.4,
+      "truePeak": 2.5
+    },
+    "target": "-15 LUFS (stem)"
+  },
+  "sfx": {
+    "measuredBeforeGain": {
+      "integrated": -21.9,
+      "lra": 13,
+      "truePeak": -2.1
+    },
+    "target": "-27 LUFS (stem, aksen jarang)"
+  },
+  "loudnormPass1": {
+    "input_i": "-15.70",
+    "input_tp": "-2.52",
+    "input_lra": "1.70",
+    "normalization_type": "dynamic"
+  },
+  "final": {
+    "integrated": -14,
+    "lra": 1.1,
+    "truePeak": -1.2
+  },
+  "target": "-14 LUFS terintegrasi, true peak <= -1 dBTP"
+}

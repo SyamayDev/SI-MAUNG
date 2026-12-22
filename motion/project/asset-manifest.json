@@ -1,0 +1,1844 @@
+{
+  "ui": {
+    "source": "Aplikasi SI-MAUNG asli (src/, tidak diubah) dibangun dengan backend demo in-memory (motion/capture/fakeSupabase.js). Data sintetis, pengguna fiktif.",
+    "viewport": "390×844 CSS px @3x = 1170×2532 px",
+    "clock": "Rabu, 28 Oktober 2026 10:00 WIB (Asia/Jakarta)",
+    "shots": [
+      {
+        "name": "dash-1-ringkasan",
+        "file": "assets/ui/dash-1-ringkasan.png",
+        "description": "Beranda babak 1 — saldo & tombol Catat dengan suara",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "panel": [
+            48,
+            1037,
+            1074,
+            1231
+          ],
+          "balance": [
+            48,
+            1355,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-2-suara",
+        "file": "assets/ui/dash-2-suara.png",
+        "description": "Babak 2 — Suara: ucapkan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            1511,
+            1074,
+            757
+          ],
+          "panel": [
+            48,
+            1058,
+            1074,
+            1210
+          ],
+          "balance": [
+            48,
+            -1801,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-2-suara-periksa",
+        "file": "assets/ui/dash-2-suara-periksa.png",
+        "description": "Babak 2 — Suara: periksa",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            1511,
+            1074,
+            757
+          ],
+          "panel": [
+            48,
+            1058,
+            1074,
+            1210
+          ],
+          "balance": [
+            48,
+            -3220,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-3-arus",
+        "file": "assets/ui/dash-3-arus.png",
+        "description": "Babak 3 — Arus bulan ini: masuk & keluar",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            1519,
+            1074,
+            749
+          ],
+          "panel": [
+            48,
+            1067,
+            1074,
+            1201
+          ],
+          "balance": [
+            48,
+            -9652,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-3-arus-terbaru",
+        "file": "assets/ui/dash-3-arus-terbaru.png",
+        "description": "Babak 3 — transaksi terbaru",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            1519,
+            1074,
+            749
+          ],
+          "panel": [
+            48,
+            1067,
+            1074,
+            1201
+          ],
+          "balance": [
+            48,
+            -11068,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-4-kategori",
+        "file": "assets/ui/dash-4-kategori.png",
+        "description": "Babak 4 — pola kategori",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            1481,
+            1074,
+            787
+          ],
+          "panel": [
+            48,
+            1028,
+            1074,
+            1240
+          ],
+          "balance": [
+            48,
+            -15727,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-4-wawasan",
+        "file": "assets/ui/dash-4-wawasan.png",
+        "description": "Babak 4 — wawasan dari catatan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            1481,
+            1074,
+            787
+          ],
+          "panel": [
+            48,
+            1028,
+            1074,
+            1240
+          ],
+          "balance": [
+            48,
+            -17146,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-5-tabungan",
+        "file": "assets/ui/dash-5-tabungan.png",
+        "description": "Babak 5 — tujuan tabungan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "panel": [
+            48,
+            1370,
+            1074,
+            898
+          ],
+          "balance": [
+            48,
+            -21805,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-6-menu",
+        "file": "assets/ui/dash-6-menu.png",
+        "description": "Babak 6 — aksi cepat / menu",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "panel": [
+            48,
+            1203,
+            1074,
+            1065
+          ],
+          "balance": [
+            48,
+            -25753,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "dash-1-ringkasan-dark",
+        "file": "assets/ui/dash-1-ringkasan-dark.png",
+        "description": "Beranda babak 1 — tema gelap",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {}
+      },
+      {
+        "name": "dash-1-pre-voice",
+        "file": "assets/ui/dash-1-pre-voice.png",
+        "description": "Beranda sebelum gaji Oktober dicatat",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "record": [
+            48,
+            1920,
+            1074,
+            162
+          ],
+          "balance": [
+            48,
+            1355,
+            1074,
+            118
+          ]
+        }
+      },
+      {
+        "name": "voice-1-idle",
+        "file": "assets/ui/voice-1-idle.png",
+        "description": "Lembar Catat dengan suara — siap",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "mic": [
+            441,
+            674,
+            288,
+            288
+          ],
+          "sheet": [
+            0,
+            253,
+            1170,
+            2279
+          ]
+        }
+      },
+      {
+        "name": "voice-2-listening",
+        "file": "assets/ui/voice-2-listening.png",
+        "description": "Mendengarkan — transkrip berjalan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "mic": [
+            435,
+            618,
+            300,
+            300
+          ],
+          "transcript": [
+            343,
+            1051,
+            484,
+            187
+          ],
+          "sheet": [
+            0,
+            203,
+            1170,
+            2329
+          ]
+        }
+      },
+      {
+        "name": "voice-3-heard",
+        "file": "assets/ui/voice-3-heard.png",
+        "description": "Mendengarkan — kalimat lengkap",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "mic": [
+            435,
+            618,
+            300,
+            300
+          ],
+          "transcript": [
+            204,
+            1051,
+            761,
+            187
+          ],
+          "sheet": [
+            0,
+            203,
+            1170,
+            2329
+          ]
+        }
+      },
+      {
+        "name": "voice-4-review",
+        "file": "assets/ui/voice-4-review.png",
+        "description": "Periksa hasil MAUNG — Pemasukan Rp 3.500.000",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "amount": [
+            60,
+            1157,
+            1050,
+            161
+          ],
+          "type": [
+            591,
+            883,
+            504,
+            120
+          ],
+          "category": [
+            60,
+            1747,
+            1050,
+            150
+          ],
+          "date": [
+            60,
+            2024,
+            1050,
+            156
+          ],
+          "description": [
+            60,
+            1458,
+            1050,
+            150
+          ],
+          "heard": [
+            60,
+            485,
+            1050,
+            336
+          ],
+          "save": [
+            597,
+            2340,
+            513,
+            132
+          ],
+          "sheet": [
+            0,
+            203,
+            1170,
+            2329
+          ]
+        }
+      },
+      {
+        "name": "voice-5-saved",
+        "file": "assets/ui/voice-5-saved.png",
+        "description": "Tercatat! +Rp 3.500.000",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "amount": [
+            270,
+            1896,
+            630,
+            149
+          ],
+          "sheet": [
+            0,
+            1440,
+            1170,
+            1092
+          ]
+        }
+      },
+      {
+        "name": "dash-1-after-voice",
+        "file": "assets/ui/dash-1-after-voice.png",
+        "description": "Beranda setelah gaji tersimpan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "balance": [
+            48,
+            1355,
+            1074,
+            118
+          ],
+          "month": [
+            48,
+            1603,
+            1074,
+            269
+          ],
+          "record": [
+            48,
+            1920,
+            1074,
+            162
+          ]
+        }
+      },
+      {
+        "name": "ambig-1-choices",
+        "file": "assets/ui/ambig-1-choices.png",
+        "description": "Nominal ambigu — dua pilihan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "choices": [
+            60,
+            1350,
+            1050,
+            277
+          ],
+          "first": [
+            99,
+            1480,
+            361,
+            108
+          ],
+          "heard": [
+            60,
+            485,
+            1050,
+            409
+          ]
+        }
+      },
+      {
+        "name": "ambig-2-picked",
+        "file": "assets/ui/ambig-2-picked.png",
+        "description": "Nominal dipilih: Rp 2.500.000",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "choices": [
+            60,
+            1350,
+            1050,
+            277
+          ],
+          "amount": [
+            60,
+            1767,
+            1050,
+            161
+          ]
+        }
+      },
+      {
+        "name": "history-1-list",
+        "file": "assets/ui/history-1-list.png",
+        "description": "Riwayat transaksi",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "search": [
+            99,
+            920,
+            972,
+            150
+          ],
+          "list": [
+            48,
+            1753,
+            1074,
+            447
+          ]
+        }
+      },
+      {
+        "name": "history-6-rows",
+        "file": "assets/ui/history-6-rows.png",
+        "description": "Riwayat — pemasukan & pengeluaran",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "income": [
+            99,
+            494,
+            972,
+            287
+          ],
+          "expense": [
+            99,
+            989,
+            972,
+            287
+          ],
+          "rows": [
+            [
+              99,
+              494,
+              972,
+              287
+            ],
+            [
+              99,
+              989,
+              972,
+              287
+            ],
+            [
+              99,
+              1484,
+              972,
+              287
+            ],
+            [
+              99,
+              1979,
+              972,
+              287
+            ],
+            [
+              99,
+              2474,
+              972,
+              287
+            ],
+            [
+              99,
+              2969,
+              972,
+              287
+            ],
+            [
+              99,
+              3464,
+              972,
+              287
+            ],
+            [
+              99,
+              3959,
+              972,
+              287
+            ],
+            [
+              99,
+              4454,
+              972,
+              287
+            ],
+            [
+              99,
+              4949,
+              972,
+              287
+            ],
+            [
+              99,
+              5444,
+              972,
+              287
+            ],
+            [
+              99,
+              5939,
+              972,
+              287
+            ],
+            [
+              99,
+              6434,
+              972,
+              287
+            ],
+            [
+              99,
+              6929,
+              972,
+              287
+            ],
+            [
+              99,
+              7424,
+              972,
+              287
+            ],
+            [
+              99,
+              7919,
+              972,
+              287
+            ],
+            [
+              99,
+              8414,
+              972,
+              287
+            ],
+            [
+              99,
+              8909,
+              972,
+              287
+            ],
+            [
+              99,
+              9403,
+              972,
+              287
+            ],
+            [
+              99,
+              9898,
+              972,
+              287
+            ],
+            [
+              99,
+              10393,
+              972,
+              287
+            ],
+            [
+              99,
+              10888,
+              972,
+              287
+            ],
+            [
+              99,
+              11383,
+              972,
+              287
+            ],
+            [
+              99,
+              11878,
+              972,
+              287
+            ],
+            [
+              99,
+              12373,
+              972,
+              287
+            ],
+            [
+              99,
+              12868,
+              972,
+              287
+            ],
+            [
+              99,
+              13363,
+              972,
+              287
+            ],
+            [
+              99,
+              13858,
+              972,
+              290
+            ],
+            [
+              99,
+              14148,
+              972,
+              287
+            ],
+            [
+              99,
+              14643,
+              972,
+              287
+            ],
+            [
+              99,
+              15138,
+              972,
+              287
+            ],
+            [
+              99,
+              15633,
+              972,
+              290
+            ],
+            [
+              99,
+              15922,
+              972,
+              287
+            ],
+            [
+              99,
+              16417,
+              972,
+              287
+            ],
+            [
+              99,
+              16912,
+              972,
+              290
+            ],
+            [
+              99,
+              17202,
+              972,
+              287
+            ],
+            [
+              99,
+              17697,
+              972,
+              290
+            ],
+            [
+              99,
+              17987,
+              972,
+              287
+            ],
+            [
+              99,
+              18482,
+              972,
+              287
+            ],
+            [
+              99,
+              18977,
+              972,
+              287
+            ],
+            [
+              99,
+              19472,
+              972,
+              287
+            ],
+            [
+              99,
+              19967,
+              972,
+              287
+            ],
+            [
+              99,
+              20462,
+              972,
+              287
+            ],
+            [
+              99,
+              20957,
+              972,
+              287
+            ],
+            [
+              99,
+              21452,
+              972,
+              287
+            ],
+            [
+              99,
+              21947,
+              972,
+              287
+            ],
+            [
+              99,
+              22441,
+              972,
+              290
+            ],
+            [
+              99,
+              22731,
+              972,
+              287
+            ],
+            [
+              99,
+              23226,
+              972,
+              287
+            ],
+            [
+              99,
+              23721,
+              972,
+              290
+            ],
+            [
+              99,
+              24011,
+              972,
+              287
+            ],
+            [
+              99,
+              24506,
+              972,
+              287
+            ],
+            [
+              99,
+              25001,
+              972,
+              287
+            ],
+            [
+              99,
+              25496,
+              972,
+              287
+            ],
+            [
+              99,
+              25991,
+              972,
+              287
+            ],
+            [
+              99,
+              26486,
+              972,
+              287
+            ],
+            [
+              99,
+              26981,
+              972,
+              287
+            ],
+            [
+              99,
+              27476,
+              972,
+              287
+            ],
+            [
+              99,
+              27971,
+              972,
+              287
+            ],
+            [
+              99,
+              28466,
+              972,
+              287
+            ]
+          ],
+          "groups": [
+            [
+              48,
+              361,
+              1074,
+              447
+            ],
+            [
+              48,
+              856,
+              1074,
+              447
+            ],
+            [
+              48,
+              1351,
+              1074,
+              447
+            ],
+            [
+              48,
+              1846,
+              1074,
+              447
+            ],
+            [
+              48,
+              2341,
+              1074,
+              447
+            ],
+            [
+              48,
+              2836,
+              1074,
+              447
+            ],
+            [
+              48,
+              3331,
+              1074,
+              447
+            ],
+            [
+              48,
+              3826,
+              1074,
+              447
+            ],
+            [
+              48,
+              4321,
+              1074,
+              447
+            ],
+            [
+              48,
+              4816,
+              1074,
+              447
+            ],
+            [
+              48,
+              5311,
+              1074,
+              447
+            ],
+            [
+              48,
+              5806,
+              1074,
+              447
+            ],
+            [
+              48,
+              6301,
+              1074,
+              447
+            ],
+            [
+              48,
+              6796,
+              1074,
+              447
+            ],
+            [
+              48,
+              7290,
+              1074,
+              447
+            ],
+            [
+              48,
+              7785,
+              1074,
+              447
+            ],
+            [
+              48,
+              8280,
+              1074,
+              447
+            ],
+            [
+              48,
+              8775,
+              1074,
+              447
+            ],
+            [
+              48,
+              9270,
+              1074,
+              447
+            ],
+            [
+              48,
+              9765,
+              1074,
+              447
+            ],
+            [
+              48,
+              10260,
+              1074,
+              447
+            ],
+            [
+              48,
+              10755,
+              1074,
+              447
+            ],
+            [
+              48,
+              11250,
+              1074,
+              447
+            ],
+            [
+              48,
+              11745,
+              1074,
+              447
+            ],
+            [
+              48,
+              12240,
+              1074,
+              447
+            ],
+            [
+              48,
+              12735,
+              1074,
+              447
+            ],
+            [
+              48,
+              13230,
+              1074,
+              447
+            ],
+            [
+              48,
+              13725,
+              1074,
+              737
+            ],
+            [
+              48,
+              14510,
+              1074,
+              447
+            ],
+            [
+              48,
+              15005,
+              1074,
+              447
+            ],
+            [
+              48,
+              15500,
+              1074,
+              737
+            ],
+            [
+              48,
+              16284,
+              1074,
+              447
+            ],
+            [
+              48,
+              16779,
+              1074,
+              737
+            ],
+            [
+              48,
+              17564,
+              1074,
+              737
+            ],
+            [
+              48,
+              18349,
+              1074,
+              447
+            ],
+            [
+              48,
+              18844,
+              1074,
+              447
+            ],
+            [
+              48,
+              19339,
+              1074,
+              447
+            ],
+            [
+              48,
+              19834,
+              1074,
+              447
+            ],
+            [
+              48,
+              20328,
+              1074,
+              447
+            ],
+            [
+              48,
+              20823,
+              1074,
+              447
+            ],
+            [
+              48,
+              21318,
+              1074,
+              447
+            ],
+            [
+              48,
+              21813,
+              1074,
+              447
+            ],
+            [
+              48,
+              22308,
+              1074,
+              737
+            ],
+            [
+              48,
+              23093,
+              1074,
+              447
+            ],
+            [
+              48,
+              23588,
+              1074,
+              737
+            ],
+            [
+              48,
+              24373,
+              1074,
+              447
+            ],
+            [
+              48,
+              24868,
+              1074,
+              447
+            ],
+            [
+              48,
+              25363,
+              1074,
+              447
+            ],
+            [
+              48,
+              25858,
+              1074,
+              447
+            ],
+            [
+              48,
+              26353,
+              1074,
+              447
+            ],
+            [
+              48,
+              26847,
+              1074,
+              447
+            ],
+            [
+              48,
+              27342,
+              1074,
+              447
+            ],
+            [
+              48,
+              27837,
+              1074,
+              447
+            ],
+            [
+              48,
+              28332,
+              1074,
+              447
+            ]
+          ]
+        }
+      },
+      {
+        "name": "history-2-search",
+        "file": "assets/ui/history-2-search.png",
+        "description": "Cari: kopi",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "search": [
+            99,
+            920,
+            972,
+            150
+          ]
+        }
+      },
+      {
+        "name": "history-3-filter",
+        "file": "assets/ui/history-3-filter.png",
+        "description": "Saring: Makanan & Minuman, bulan ini",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "cat": [
+            99,
+            798,
+            972,
+            150
+          ],
+          "period": [
+            99,
+            1075,
+            972,
+            150
+          ]
+        }
+      },
+      {
+        "name": "history-4-edit",
+        "file": "assets/ui/history-4-edit.png",
+        "description": "Ubah transaksi",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {}
+      },
+      {
+        "name": "history-5-delete",
+        "file": "assets/ui/history-5-delete.png",
+        "description": "Hapus dengan konfirmasi",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {}
+      },
+      {
+        "name": "analytics-3",
+        "file": "assets/ui/analytics-3.png",
+        "description": "Analitik — 3 bln",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "chart": [
+            99,
+            2373,
+            830,
+            75
+          ],
+          "range": [
+            48,
+            650,
+            693,
+            150
+          ]
+        }
+      },
+      {
+        "name": "analytics-6",
+        "file": "assets/ui/analytics-6.png",
+        "description": "Analitik — 6 bln",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "chart": [
+            99,
+            2373,
+            830,
+            75
+          ],
+          "range": [
+            48,
+            650,
+            693,
+            150
+          ]
+        }
+      },
+      {
+        "name": "analytics-12",
+        "file": "assets/ui/analytics-12.png",
+        "description": "Analitik — 12 bln",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "chart": [
+            99,
+            2373,
+            830,
+            75
+          ],
+          "range": [
+            48,
+            650,
+            693,
+            150
+          ]
+        }
+      },
+      {
+        "name": "analytics-chart-12",
+        "file": "assets/ui/analytics-chart-12.png",
+        "description": "Analitik — grafik 12 bulan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "panel": [
+            48,
+            579,
+            1074,
+            1376
+          ],
+          "plot": [
+            99,
+            826,
+            972,
+            840
+          ],
+          "bars": [
+            [
+              274,
+              1152,
+              24,
+              424
+            ],
+            [
+              340,
+              1152,
+              24,
+              424
+            ],
+            [
+              406,
+              1152,
+              24,
+              424
+            ],
+            [
+              472,
+              1031,
+              24,
+              545
+            ],
+            [
+              538,
+              1104,
+              24,
+              472
+            ],
+            [
+              604,
+              1152,
+              24,
+              424
+            ],
+            [
+              670,
+              1062,
+              24,
+              514
+            ],
+            [
+              736,
+              1152,
+              24,
+              424
+            ],
+            [
+              802,
+              1152,
+              24,
+              424
+            ],
+            [
+              868,
+              971,
+              24,
+              605
+            ],
+            [
+              934,
+              1152,
+              24,
+              424
+            ],
+            [
+              1000,
+              1001,
+              24,
+              575
+            ],
+            [
+              304,
+              1377,
+              24,
+              199
+            ],
+            [
+              370,
+              1308,
+              24,
+              268
+            ],
+            [
+              436,
+              1357,
+              24,
+              219
+            ],
+            [
+              502,
+              1381,
+              24,
+              195
+            ],
+            [
+              568,
+              1401,
+              24,
+              174
+            ],
+            [
+              634,
+              1356,
+              24,
+              220
+            ],
+            [
+              700,
+              1368,
+              24,
+              208
+            ],
+            [
+              766,
+              1308,
+              24,
+              268
+            ],
+            [
+              832,
+              1334,
+              24,
+              242
+            ],
+            [
+              898,
+              1381,
+              24,
+              195
+            ],
+            [
+              964,
+              1365,
+              24,
+              210
+            ],
+            [
+              1030,
+              1346,
+              24,
+              230
+            ]
+          ]
+        }
+      },
+      {
+        "name": "analytics-cats",
+        "file": "assets/ui/analytics-cats.png",
+        "description": "Analitik — rincian kategori",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {}
+      },
+      {
+        "name": "analytics-insights",
+        "file": "assets/ui/analytics-insights.png",
+        "description": "Analitik — wawasan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {}
+      },
+      {
+        "name": "savings-1-list",
+        "file": "assets/ui/savings-1-list.png",
+        "description": "Tujuan tabungan",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            854,
+            1074,
+            631
+          ],
+          "ring": [
+            99,
+            905,
+            192,
+            192
+          ],
+          "amount": [
+            339,
+            1002,
+            732,
+            77
+          ],
+          "cards": [
+            [
+              48,
+              854,
+              1074,
+              631
+            ],
+            [
+              48,
+              1534,
+              1074,
+              631
+            ],
+            [
+              48,
+              2213,
+              1074,
+              631
+            ]
+          ],
+          "rings": [
+            [
+              99,
+              905,
+              192,
+              192
+            ],
+            [
+              99,
+              1585,
+              192,
+              192
+            ],
+            [
+              99,
+              2264,
+              192,
+              192
+            ]
+          ]
+        }
+      },
+      {
+        "name": "savings-2-deposit",
+        "file": "assets/ui/savings-2-deposit.png",
+        "description": "Setor ke Laptop baru",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "amount": [
+            60,
+            1811,
+            1050,
+            161
+          ],
+          "submit": [
+            597,
+            2340,
+            513,
+            132
+          ],
+          "sheet": [
+            0,
+            1270,
+            1170,
+            1262
+          ]
+        }
+      },
+      {
+        "name": "savings-3-after",
+        "file": "assets/ui/savings-3-after.png",
+        "description": "Tujuan tabungan setelah setor Rp 400.000",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "card": [
+            48,
+            854,
+            1074,
+            631
+          ],
+          "ring": [
+            99,
+            905,
+            192,
+            192
+          ],
+          "amount": [
+            339,
+            1002,
+            732,
+            77
+          ]
+        }
+      },
+      {
+        "name": "assistant-1-answer",
+        "file": "assets/ui/assistant-1-answer.png",
+        "description": "Asisten — pengeluaran makan minggu ini",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "question": [
+            48,
+            1645,
+            1074,
+            155
+          ],
+          "answer": [
+            192,
+            1848,
+            930,
+            313
+          ],
+          "composer": [
+            48,
+            2094,
+            1074,
+            198
+          ]
+        }
+      },
+      {
+        "name": "assistant-2-balance",
+        "file": "assets/ui/assistant-2-balance.png",
+        "description": "Asisten — saldo",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {}
+      },
+      {
+        "name": "settings-1-top",
+        "file": "assets/ui/settings-1-top.png",
+        "description": "Pengaturan — profil & suara",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {}
+      },
+      {
+        "name": "settings-2-light",
+        "file": "assets/ui/settings-2-light.png",
+        "description": "Tampilan — tema terang",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "theme": [
+            99,
+            189,
+            660,
+            150
+          ]
+        }
+      },
+      {
+        "name": "settings-3-dark",
+        "file": "assets/ui/settings-3-dark.png",
+        "description": "Tampilan — tema gelap",
+        "size": [
+          1170,
+          2532
+        ],
+        "rects": {
+          "theme": [
+            99,
+            1191,
+            660,
+            150
+          ]
+        }
+      }
+    ]
+  },
+  "qr": {
+    "url": "https://si-maung.vercel.app/",
+    "version": 3,
+    "modules": 29,
+    "errorCorrection": "Q (±25%)",
+    "quietZoneModules": 4,
+    "colors": "#0e1533 di atas #ffffff",
+    "exports": [
+      {
+        "file": "public/qr/SI-MAUNG-QR.png",
+        "width": 1184,
+        "height": 1184,
+        "decoded": "https://si-maung.vercel.app/"
+      },
+      {
+        "file": "public/qr/si-maung-qr-video.png",
+        "width": 481,
+        "height": 481,
+        "decoded": "https://si-maung.vercel.app/"
+      }
+    ],
+    "decodeCheck": "jsQR — lolos, hasil persis sama dengan URL"
+  },
+  "visual": {
+    "mascot": "MAUNG asli: model prosedural & animator aplikasi (../src/three/maung), dirender three.js di halaman komposisi.",
+    "logo": "Logo resmi aplikasi ../public/images/logo-simang.webp + wordmark SI MAUNG (Fraunces), tidak didesain ulang.",
+    "fonts": "Fraunces & Manrope via @fontsource-variable (SIL OFL 1.1), sama dengan aplikasi, lokal.",
+    "palette": "Token warna aplikasi (../src/styles/tokens.css).",
+    "data": "Data sintetis (src/data/demoData.js), pengguna fiktif Rani Pratiwi.",
+    "external": "Tidak ada gambar, video, musik, suara, atau narasi dari luar."
+  },
+  "audio": {
+    "voice": "TIDAK ADA - video ini tanpa narasi/voice-over",
+    "music": {
+      "file": "public/audio/SI-MAUNG-Score.wav",
+      "source": "Komposisi orisinal 'Uang Bergerak' v3 (src/audio/score.js): not ditulis untuk film ini, dimainkan instrumen sampel GeneralUser GS (S. Christian Collins, bebas untuk produksi musik komersial) lewat spessasynth_core (Apache-2.0), plus kick/clap/sub/riser sintesis (dsp.js). Tanpa vokal, tanpa loop/rekaman lagu pihak ketiga.",
+      "licence": "Komposisi milik proyek SI-MAUNG; bank suara GeneralUser GS (lisensi pemakaian bebas)"
+    },
+    "sfx": {
+      "file": "public/audio/SI-MAUNG-SFX.wav",
+      "source": "Disintesis di kode (src/audio/sfx.js), nada sesuai kunci lagu.",
+      "licence": "Milik proyek SI-MAUNG"
+    },
+    "mix": {
+      "file": "public/audio/SI-MAUNG-Mix.wav",
+      "loudness": {
+        "integrated": -14,
+        "lra": 1.2,
+        "truePeak": -1.3
+      }
+    }
+  },
+  "version": "v2 (tanpa narasi)"
+}

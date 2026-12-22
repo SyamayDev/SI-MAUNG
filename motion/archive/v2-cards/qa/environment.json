@@ -1,0 +1,19 @@
+{
+  "node": "v22.19.0",
+  "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics         ×32",
+  "memoryGB": 31.2,
+  "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev Copyright (c) 2000-2023 the FFmpeg developers",
+  "ffprobe": "ffprobe version 4.0.2 Copyright (c) 2007-2018 the FFmpeg developers",
+  "libx264": true,
+  "aac": true,
+  "filters": [
+    "ebur128",
+    "loudnorm",
+    "blackdetect",
+    "silencedetect",
+    "xstack"
+  ],
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "fonts": "Fraunces + Manrope (@fontsource-variable, dibundel lokal oleh aplikasi; OFL 1.1)",
+  "voice": "Tidak dipakai. Pipeline ini tidak memiliki langkah suara/TTS."
+}

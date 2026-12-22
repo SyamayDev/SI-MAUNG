@@ -1,0 +1,114 @@
+{
+  "voice": "Piper TTS (MIT) · suara id_ID-news_tts-medium (rhasspy/piper-voices)",
+  "sampleRate": 48000,
+  "lines": [
+    {
+      "id": "S01",
+      "start": 0.55,
+      "end": 2.431,
+      "duration": 1.881,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Catat uang nggak harus ribet."
+    },
+    {
+      "id": "S02",
+      "start": 5.1,
+      "end": 9.97,
+      "duration": 4.87,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Kenalan dengan SI-MAUNG, teman pencatat keuangan yang cukup kamu ajak bicara."
+    },
+    {
+      "id": "S03",
+      "start": 10.45,
+      "end": 19.71,
+      "duration": 9.26,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Sebutkan transaksimu dengan bahasa sehari-hari, misalnya “gajian tiga juta setengah”. SI-MAUNG menyusunnya jadi catatan pemasukan atau pengeluaran."
+    },
+    {
+      "id": "S04",
+      "start": 21.3,
+      "end": 28.119,
+      "duration": 6.819,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Periksa hasilnya, koreksi bila perlu, lalu simpan. Kalau nominalnya ambigu, kamu tinggal pilih yang benar."
+    },
+    {
+      "id": "S05",
+      "start": 29.35,
+      "end": 37.435,
+      "duration": 8.085,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Di dasbor, kamu langsung melihat kondisi keuanganmu, bisa mulai mencatat, dan menjelajahi enam ringkasan tentang ke mana uangmu bergerak."
+    },
+    {
+      "id": "S06",
+      "start": 40.3,
+      "end": 47.827,
+      "duration": 7.527,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Lihat pemasukan dan pengeluaran bulanan, kenali kategori yang paling banyak menyerap uang, dan temukan wawasan dari catatanmu."
+    },
+    {
+      "id": "S07",
+      "start": 48.3,
+      "end": 56.113,
+      "duration": 7.813,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Riwayat transaksi bisa dicari, disaring, diurutkan, dan diubah, jadi kamu nggak perlu menelusuri catatan satu per satu."
+    },
+    {
+      "id": "S08",
+      "start": 57.3,
+      "end": 64.223,
+      "duration": 6.923,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Analitik membantumu membaca tren tiga, enam, atau dua belas bulan, lengkap dengan grafik dan rincian kategori."
+    },
+    {
+      "id": "S09",
+      "start": 65.3,
+      "end": 71.12,
+      "duration": 5.82,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Buat tujuan tabungan, pantau progresnya, dan lihat berapa yang perlu disisihkan tiap bulan."
+    },
+    {
+      "id": "S10",
+      "start": 73.2,
+      "end": 79.511,
+      "duration": 6.311,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Tanya asisten soal saldo, pengeluaran, atau tabungan. Jawabannya dihitung dari catatanmu."
+    },
+    {
+      "id": "S11",
+      "start": 80.2,
+      "end": 82.511,
+      "duration": 2.311,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Atur tema terang atau gelap sesukamu."
+    },
+    {
+      "id": "S12",
+      "start": 84,
+      "end": 88.382,
+      "duration": 4.382,
+      "lengthScale": 0.9,
+      "source": "Piper id_ID-news_tts-medium",
+      "text": "Yuk, kenalan sama SI-MAUNG. Catat uangmu, pahami kebiasaanmu."
+    }
+  ]
+}

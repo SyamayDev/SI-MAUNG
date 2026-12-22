@@ -1,0 +1,1151 @@
+{
+  "music": {
+    "title": "SI-MAUNG — Money in Motion (orisinal)",
+    "bpm": 120,
+    "key": "G mayor",
+    "bars": 45,
+    "structure": [
+      {
+        "bar": 1,
+        "time": 0,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "bassBusy",
+          "ep"
+        ]
+      },
+      {
+        "bar": 2,
+        "time": 2,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "bassBusy",
+          "ep"
+        ]
+      },
+      {
+        "bar": 3,
+        "time": 4,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "bassBusy",
+          "ep",
+          "bell"
+        ]
+      },
+      {
+        "bar": 4,
+        "time": 6,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "bassBusy",
+          "ep",
+          "bell"
+        ]
+      },
+      {
+        "bar": 5,
+        "time": 8,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "bassBusy",
+          "ep"
+        ]
+      },
+      {
+        "bar": 6,
+        "time": 10,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 7,
+        "time": 12,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 8,
+        "time": 14,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 9,
+        "time": 16,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 10,
+        "time": 18,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 11,
+        "time": 20,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 12,
+        "time": 22,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 13,
+        "time": 24,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 14,
+        "time": 26,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "ep",
+          "pad"
+        ]
+      },
+      {
+        "bar": 15,
+        "time": 28,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 16,
+        "time": 30,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 17,
+        "time": 32,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 18,
+        "time": 34,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 19,
+        "time": 36,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 20,
+        "time": 38,
+        "chord": "Em",
+        "lead": "hook",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 21,
+        "time": 40,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 22,
+        "time": 42,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 23,
+        "time": 44,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 24,
+        "time": 46,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 25,
+        "time": 48,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 26,
+        "time": 50,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 27,
+        "time": 52,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 28,
+        "time": 54,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 29,
+        "time": 56,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 30,
+        "time": 58,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 31,
+        "time": 60,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 32,
+        "time": 62,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "shaker",
+          "bassBusy",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 33,
+        "time": 64,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 34,
+        "time": 66,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 35,
+        "time": 68,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 36,
+        "time": 70,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 37,
+        "time": 72,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 38,
+        "time": 74,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 39,
+        "time": 76,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 40,
+        "time": 78,
+        "chord": "Em",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "open",
+          "shaker",
+          "ep",
+          "pad",
+          "arp"
+        ]
+      },
+      {
+        "bar": 41,
+        "time": 80,
+        "chord": "C",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "bassBusy",
+          "ep",
+          "pad",
+          "bell"
+        ]
+      },
+      {
+        "bar": 42,
+        "time": 82,
+        "chord": "D",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "bassBusy",
+          "ep",
+          "pad",
+          "bell"
+        ]
+      },
+      {
+        "bar": 43,
+        "time": 84,
+        "chord": "Bm",
+        "lead": "lembut (narasi)",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "bassBusy",
+          "ep",
+          "pad",
+          "bell"
+        ]
+      },
+      {
+        "bar": 44,
+        "time": 86,
+        "chord": "C/D",
+        "lead": "akhir",
+        "layers": [
+          "kick",
+          "clap",
+          "hats",
+          "ghost",
+          "open",
+          "bassBusy",
+          "ep",
+          "pad",
+          "bell"
+        ]
+      },
+      {
+        "bar": 45,
+        "time": 88,
+        "chord": "G",
+        "lead": "akhir",
+        "layers": [
+          "pad",
+          "bell"
+        ]
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "time": 0,
+      "scene": "S01",
+      "sfx": "open",
+      "gain": 0.55,
+      "description": "Aksen pembuka: nominal mulai bergerak",
+      "duration": 1.4
+    },
+    {
+      "time": 2.15,
+      "scene": "S01",
+      "sfx": "whoosh",
+      "gain": 0.35,
+      "description": "Nominal berputar menjadi cincin",
+      "duration": 0.7
+    },
+    {
+      "time": 3.05,
+      "scene": "S01",
+      "sfx": "logo",
+      "gain": 0.6,
+      "description": "Lambang harimau muncul",
+      "duration": 2.2
+    },
+    {
+      "time": 4.65,
+      "scene": "S01→S02",
+      "sfx": "whoosh",
+      "gain": 0.3,
+      "description": "Cincin pecah menjadi medan partikel",
+      "duration": 0.7
+    },
+    {
+      "time": 5.35,
+      "scene": "S02",
+      "sfx": "hop",
+      "gain": 0.55,
+      "description": "MAUNG muncul & melambai",
+      "duration": 0.6
+    },
+    {
+      "time": 6.9,
+      "scene": "S02",
+      "sfx": "panel",
+      "gain": 0.45,
+      "description": "Ponsel meluncur masuk",
+      "duration": 0.45
+    },
+    {
+      "time": 9.25,
+      "scene": "S02→S03",
+      "sfx": "tap",
+      "gain": 0.5,
+      "description": "Mikrofon keluar dari tombol Catat dengan suara",
+      "duration": 0.12
+    },
+    {
+      "time": 10,
+      "scene": "S03",
+      "sfx": "card",
+      "gain": 0.5,
+      "description": "Lembar Catat dengan suara terbuka",
+      "duration": 0.8
+    },
+    {
+      "time": 11,
+      "scene": "S03",
+      "sfx": "micOn",
+      "gain": 0.7,
+      "description": "Mikrofon aktif",
+      "duration": 1.2
+    },
+    {
+      "time": 11.5,
+      "scene": "S03",
+      "sfx": "listen",
+      "gain": 0.5,
+      "description": "Tekstur saat mendengarkan",
+      "duration": 2.4
+    },
+    {
+      "time": 16,
+      "scene": "S03",
+      "sfx": "digits",
+      "gain": 0.8,
+      "description": "Kata berubah menjadi Rp3.500.000",
+      "duration": 1.4
+    },
+    {
+      "time": 20.2,
+      "scene": "S03→S04",
+      "sfx": "card",
+      "gain": 0.55,
+      "description": "Nominal mendarat di kartu tinjauan",
+      "duration": 0.8
+    },
+    {
+      "time": 21.5,
+      "scene": "S04",
+      "sfx": "tap",
+      "gain": 0.35,
+      "description": "Sorot nominal",
+      "duration": 0.12
+    },
+    {
+      "time": 23,
+      "scene": "S04",
+      "sfx": "tap",
+      "gain": 0.3,
+      "description": "Sorot kategori",
+      "duration": 0.12
+    },
+    {
+      "time": 24.5,
+      "scene": "S04",
+      "sfx": "panel",
+      "gain": 0.4,
+      "description": "Kartu nominal ambigu",
+      "duration": 0.45
+    },
+    {
+      "time": 26,
+      "scene": "S04",
+      "sfx": "tap",
+      "gain": 0.55,
+      "description": "Memilih Rp 2.500.000",
+      "duration": 0.12
+    },
+    {
+      "time": 27,
+      "scene": "S04",
+      "sfx": "tap",
+      "gain": 0.5,
+      "description": "Tekan Simpan transaksi",
+      "duration": 0.12
+    },
+    {
+      "time": 27.25,
+      "scene": "S04",
+      "sfx": "saved",
+      "gain": 0.8,
+      "description": "Tercatat!",
+      "duration": 1.8
+    },
+    {
+      "time": 28.15,
+      "scene": "S04→S05",
+      "sfx": "whoosh",
+      "gain": 0.3,
+      "description": "Kartu membesar menjadi dasbor",
+      "duration": 0.7
+    },
+    {
+      "time": 30.9,
+      "scene": "S05",
+      "sfx": "panel",
+      "gain": 0.32,
+      "description": "Babak 2",
+      "duration": 0.45
+    },
+    {
+      "time": 32.4,
+      "scene": "S05",
+      "sfx": "panel",
+      "gain": 0.32,
+      "description": "Babak 3",
+      "duration": 0.45
+    },
+    {
+      "time": 33.9,
+      "scene": "S05",
+      "sfx": "panel",
+      "gain": 0.32,
+      "description": "Babak 4",
+      "duration": 0.45
+    },
+    {
+      "time": 35.4,
+      "scene": "S05",
+      "sfx": "panel",
+      "gain": 0.32,
+      "description": "Babak 5",
+      "duration": 0.45
+    },
+    {
+      "time": 36.9,
+      "scene": "S05",
+      "sfx": "panel",
+      "gain": 0.32,
+      "description": "Babak 6",
+      "duration": 0.45
+    },
+    {
+      "time": 38.75,
+      "scene": "S05→S06",
+      "sfx": "whoosh",
+      "gain": 0.28,
+      "description": "Panel Arus membesar",
+      "duration": 0.7
+    },
+    {
+      "time": 40,
+      "scene": "S06",
+      "sfx": "chart",
+      "gain": 0.55,
+      "description": "Batang pemasukan & pengeluaran tumbuh",
+      "duration": 1.3
+    },
+    {
+      "time": 43,
+      "scene": "S06",
+      "sfx": "chart",
+      "gain": 0.42,
+      "description": "Batang menjadi kategori",
+      "duration": 1.3
+    },
+    {
+      "time": 44.75,
+      "scene": "S06",
+      "sfx": "panel",
+      "gain": 0.3,
+      "description": "Kategori melengkung menjadi cincin",
+      "duration": 0.45
+    },
+    {
+      "time": 45.75,
+      "scene": "S06",
+      "sfx": "card",
+      "gain": 0.35,
+      "description": "Kartu wawasan",
+      "duration": 0.8
+    },
+    {
+      "time": 47.25,
+      "scene": "S06→S07",
+      "sfx": "whoosh",
+      "gain": 0.28,
+      "description": "Cincin menjadi kolom pencarian",
+      "duration": 0.7
+    },
+    {
+      "time": 49.25,
+      "scene": "S07",
+      "sfx": "typing",
+      "gain": 0.6,
+      "description": "Mengetik ‘kopi’",
+      "duration": 0.8
+    },
+    {
+      "time": 51,
+      "scene": "S07",
+      "sfx": "chip",
+      "gain": 0.55,
+      "description": "Saringan terpasang",
+      "duration": 0.5
+    },
+    {
+      "time": 53.25,
+      "scene": "S07",
+      "sfx": "panel",
+      "gain": 0.35,
+      "description": "Lembar ubah transaksi",
+      "duration": 0.45
+    },
+    {
+      "time": 54.75,
+      "scene": "S07",
+      "sfx": "tap",
+      "gain": 0.4,
+      "description": "Konfirmasi hapus",
+      "duration": 0.12
+    },
+    {
+      "time": 56.25,
+      "scene": "S07→S08",
+      "sfx": "whoosh",
+      "gain": 0.28,
+      "description": "Baris menjadi grafik",
+      "duration": 0.7
+    },
+    {
+      "time": 57.25,
+      "scene": "S08",
+      "sfx": "chart",
+      "gain": 0.45,
+      "description": "Rentang 3 bulan",
+      "duration": 1.3
+    },
+    {
+      "time": 59.25,
+      "scene": "S08",
+      "sfx": "tap",
+      "gain": 0.45,
+      "description": "Rentang 6 bulan",
+      "duration": 0.12
+    },
+    {
+      "time": 61.25,
+      "scene": "S08",
+      "sfx": "tap",
+      "gain": 0.45,
+      "description": "Rentang 12 bulan",
+      "duration": 0.12
+    },
+    {
+      "time": 59.3,
+      "scene": "S08",
+      "sfx": "chart",
+      "gain": 0.32,
+      "description": "Grafik 6 bulan",
+      "duration": 1.3
+    },
+    {
+      "time": 61.3,
+      "scene": "S08",
+      "sfx": "chart",
+      "gain": 0.32,
+      "description": "Grafik 12 bulan",
+      "duration": 1.3
+    },
+    {
+      "time": 62.75,
+      "scene": "S08",
+      "sfx": "panel",
+      "gain": 0.3,
+      "description": "Rincian kategori",
+      "duration": 0.45
+    },
+    {
+      "time": 64.25,
+      "scene": "S08→S09",
+      "sfx": "whoosh",
+      "gain": 0.26,
+      "description": "Segmen grafik menjadi cincin tabungan",
+      "duration": 0.7
+    },
+    {
+      "time": 65,
+      "scene": "S09",
+      "sfx": "progress",
+      "gain": 0.55,
+      "description": "Cincin progres terisi 40%",
+      "duration": 2
+    },
+    {
+      "time": 68.5,
+      "scene": "S09",
+      "sfx": "tap",
+      "gain": 0.45,
+      "description": "Setor Rp400.000",
+      "duration": 0.12
+    },
+    {
+      "time": 69.75,
+      "scene": "S09",
+      "sfx": "progress",
+      "gain": 0.45,
+      "description": "Progres naik ke 45%",
+      "duration": 2
+    },
+    {
+      "time": 70.5,
+      "scene": "S09",
+      "sfx": "hop",
+      "gain": 0.5,
+      "description": "MAUNG bersorak",
+      "duration": 0.6
+    },
+    {
+      "time": 72.25,
+      "scene": "S09→S10",
+      "sfx": "whoosh",
+      "gain": 0.26,
+      "description": "Cincin menjadi gelembung obrolan",
+      "duration": 0.7
+    },
+    {
+      "time": 73.5,
+      "scene": "S10",
+      "sfx": "tap",
+      "gain": 0.4,
+      "description": "Pertanyaan terkirim",
+      "duration": 0.12
+    },
+    {
+      "time": 75.5,
+      "scene": "S10",
+      "sfx": "answer",
+      "gain": 0.7,
+      "description": "Jawaban asisten",
+      "duration": 0.9
+    },
+    {
+      "time": 77.75,
+      "scene": "S10",
+      "sfx": "answer",
+      "gain": 0.45,
+      "description": "Jawaban saldo",
+      "duration": 0.9
+    },
+    {
+      "time": 81.25,
+      "scene": "S11",
+      "sfx": "theme",
+      "gain": 0.6,
+      "description": "Tema terang ↔ gelap",
+      "duration": 0.9
+    },
+    {
+      "time": 82.6,
+      "scene": "S11→S12",
+      "sfx": "whoosh",
+      "gain": 0.3,
+      "description": "Kartu melipat menjadi cincin merek",
+      "duration": 0.7
+    },
+    {
+      "time": 83.4,
+      "scene": "S12",
+      "sfx": "qr",
+      "gain": 0.7,
+      "description": "Kartu QR muncul",
+      "duration": 2.4
+    },
+    {
+      "time": 84.5,
+      "scene": "S12",
+      "sfx": "hop",
+      "gain": 0.4,
+      "description": "MAUNG melambai",
+      "duration": 0.6
+    }
+  ],
+  "ducking": "Musik turun hingga −6,5 dB saat narasi (attack 30 ms, release 450 ms, dihaluskan 120 ms)."
+}

@@ -1,0 +1,236 @@
+{
+  "title": "SI-MAUNG — Uang Bergerak, Hidup Lebih Terarah",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "seconds": 90,
+    "frames": 2700
+  },
+  "concept": "Suara → gelombang → nominal → kartu transaksi → dasbor → arus uang → wawasan → tujuan tabungan → SI-MAUNG.",
+  "url": "https://si-maung.vercel.app/",
+  "music": {
+    "bpm": 120,
+    "key": "G mayor",
+    "bars": 45,
+    "barSeconds": 2
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "name": "Hook",
+      "start": 0,
+      "end": 5,
+      "purpose": "Menangkap perhatian: uang selalu bergerak.",
+      "visual": "Panggung malam SI-MAUNG. Nominal rupiah melayang mengikuti ketukan, berkumpul menjadi cincin, lambang harimau muncul; simbol Rp terurai menjadi gelombang suara.",
+      "text": [
+        "CATAT UANG",
+        "NGGAK HARUS",
+        "RIBET."
+      ],
+      "vo": {
+        "text": "Catat uang nggak harus ribet.",
+        "tts": "Catat uang, nggak harus ribet.",
+        "at": 0.55
+      },
+      "transition": "Cincin nominal → lambang → gelombang suara"
+    },
+    {
+      "id": "S02",
+      "name": "Kenalan dengan SI-MAUNG",
+      "start": 5,
+      "end": 10,
+      "purpose": "Memperkenalkan produk dan janjinya.",
+      "visual": "MAUNG 3D asli muncul dari medan partikel dan melambai; wordmark SI MAUNG; ponsel dengan beranda asli meluncur masuk; ikon mikrofon lahir dari komposisi merek.",
+      "text": [
+        "SI-MAUNG",
+        "Catat uang, cukup ngomong."
+      ],
+      "vo": {
+        "text": "Kenalan dengan SI-MAUNG, teman pencatat keuangan yang cukup kamu ajak bicara.",
+        "tts": "Kenalan dengan Si Maung, teman pencatat keuangan yang cukup kamu ajak bicara.",
+        "at": 5.1
+      },
+      "transition": "Mikrofon keluar dari tombol “Catat dengan suara” di ponsel dan mendarat tepat di mikrofon lembar suara"
+    },
+    {
+      "id": "S03",
+      "name": "Catat dengan suara",
+      "start": 10,
+      "end": 21,
+      "purpose": "Fitur utama: pencatatan suara.",
+      "visual": "Lembar Catat dengan suara asli: siap → mendengarkan. Gelombang mengikuti narasi; kata-kata ‘gajian tiga juta setengah’ terurai menjadi digit Rp3.500.000 (hasil parser yang sebenarnya).",
+      "text": [
+        "CUKUP BICARA",
+        "“gajian tiga juta setengah”",
+        "Rp3.500.000"
+      ],
+      "vo": {
+        "text": "Sebutkan transaksimu dengan bahasa sehari-hari, misalnya “gajian tiga juta setengah”. SI-MAUNG menyusunnya jadi catatan pemasukan atau pengeluaran.",
+        "tts": "Sebutkan transaksimu dengan bahasa sehari-hari, misalnya, gajian tiga juta setengah. Si Maung menyusunnya jadi catatan pemasukan atau pengeluaran.",
+        "at": 10.45
+      },
+      "transition": "Digit Rp3.500.000 dan chip hasil parser terbang ke kolom Nominal/Jenis/Kategori/Tanggal kartu tinjauan asli"
+    },
+    {
+      "id": "S04",
+      "name": "Periksa & simpan",
+      "start": 21,
+      "end": 29,
+      "purpose": "Pengguna tetap memegang kendali.",
+      "visual": "Kartu ‘Periksa hasil MAUNG’ asli: Pemasukan, Rp 3.500.000, Gaji & Honor, 28 Okt. Sisipan nominal ambigu ‘dua juta lima ratus’ dengan dua pilihan. Tersimpan → ‘Tercatat! +Rp 3.500.000’.",
+      "text": [
+        "PERIKSA",
+        "Ambigu? Pilih dulu."
+      ],
+      "vo": {
+        "text": "Periksa hasilnya, koreksi bila perlu, lalu simpan. Kalau nominalnya ambigu, kamu tinggal pilih yang benar.",
+        "tts": "Periksa hasilnya, koreksi bila perlu, lalu simpan. Kalau nominalnya ambigu, kamu tinggal pilih yang benar.",
+        "at": 21.3
+      },
+      "transition": "Match cut uang: zoom ke “+Rp 3.500.000” yang tersimpan → potong ke saldo Rp 25.181.000 di beranda → zoom keluar"
+    },
+    {
+      "id": "S05",
+      "name": "Dasbor",
+      "start": 29,
+      "end": 40,
+      "purpose": "Memahami dasbor dalam sekejap: enam babak.",
+      "visual": "Beranda asli: saldo Rp 25.181.000 + tombol catat, lalu enam babak (Ringkasan, Suara, Arus, Analitik, Tabungan, Menu) berpindah dengan rel babak.",
+      "text": [
+        "PAHAMI",
+        "6 babak, satu beranda"
+      ],
+      "vo": {
+        "text": "Di dasbor, kamu langsung melihat kondisi keuanganmu, bisa mulai mencatat, dan menjelajahi enam ringkasan tentang ke mana uangmu bergerak.",
+        "tts": "Di dasbor, kamu langsung melihat kondisi keuanganmu, bisa mulai mencatat, dan menjelajahi enam ringkasan tentang ke mana uangmu bergerak.",
+        "at": 29.35
+      },
+      "transition": "Ponsel menyusut ke tengah; dua batang arus (pemasukan/pengeluaran) tumbuh"
+    },
+    {
+      "id": "S06",
+      "name": "Arus bulanan & kategori",
+      "start": 40,
+      "end": 48,
+      "purpose": "Melihat pola pengeluaran.",
+      "visual": "Batang pemasukan Rp4.750.000 vs pengeluaran Rp1.898.000 (Oktober 2026) bergerak berlawanan arah, lalu berubah menjadi batang kategori dan cincin kategori; kartu wawasan asli.",
+      "text": [
+        "ARUS OKTOBER",
+        "Ke mana uangmu pergi?"
+      ],
+      "vo": {
+        "text": "Lihat pemasukan dan pengeluaran bulanan, kenali kategori yang paling banyak menyerap uang, dan temukan wawasan dari catatanmu.",
+        "tts": "Lihat pemasukan dan pengeluaran bulanan, kenali kategori yang paling banyak menyerap uang, dan temukan wawasan dari catatanmu.",
+        "at": 40.3
+      },
+      "transition": "Batang pengeluaran → segmen kategori → baris peringkat → donat → menyusut menjadi kolom pencarian Riwayat"
+    },
+    {
+      "id": "S07",
+      "name": "Riwayat",
+      "start": 48,
+      "end": 57,
+      "purpose": "Kendali atas transaksi lama.",
+      "visual": "Riwayat asli: cari ‘kopi’, saringan Makanan & Minuman · Bulan ini, ubah transaksi, hapus dengan konfirmasi.",
+      "text": [
+        "CARI · SARING · UBAH"
+      ],
+      "vo": {
+        "text": "Riwayat transaksi bisa dicari, disaring, diurutkan, dan diubah, jadi kamu nggak perlu menelusuri catatan satu per satu.",
+        "tts": "Riwayat transaksi bisa dicari, disaring, diurutkan, dan diubah, jadi kamu nggak perlu menelusuri catatan satu per satu.",
+        "at": 48.3
+      },
+      "transition": "Ponsel naik dan mengecil; grafik bulanan (3/6/12 bln) muncul di bawahnya"
+    },
+    {
+      "id": "S08",
+      "name": "Analitik",
+      "start": 57,
+      "end": 65,
+      "purpose": "Tren 3, 6, 12 bulan.",
+      "visual": "Analitik asli dengan rentang 3/6/12 bln; grafik bulanan berubah sesuai rentang (data sintetis yang sama), rincian kategori.",
+      "text": [
+        "3 · 6 · 12 BULAN"
+      ],
+      "vo": {
+        "text": "Analitik membantumu membaca tren tiga, enam, atau dua belas bulan, lengkap dengan grafik dan rincian kategori.",
+        "tts": "Analitik membantumu membaca tren tiga, enam, atau dua belas bulan, lengkap dengan grafik dan rincian kategori.",
+        "at": 57.3
+      },
+      "transition": "Batang Oktober melengkung menjadi cincin progres tabungan, lalu mendarat di cincin kartu ‘Laptop baru’"
+    },
+    {
+      "id": "S09",
+      "name": "Tujuan tabungan",
+      "start": 65,
+      "end": 73,
+      "purpose": "Lebih dari mencatat: menabung dengan target.",
+      "visual": "Cincin progres Laptop baru 40% (Rp3.200.000 / Rp8.000.000), Rp600.000/bulan hingga 30 Jun 2027; setor Rp400.000; MAUNG bersorak.",
+      "text": [
+        "TABUNG",
+        "Sedikit demi sedikit."
+      ],
+      "vo": {
+        "text": "Buat tujuan tabungan, pantau progresnya, dan lihat berapa yang perlu disisihkan tiap bulan.",
+        "tts": "Buat tujuan tabungan, pantau progresnya, dan lihat berapa yang perlu disisihkan tiap bulan.",
+        "at": 65.3
+      },
+      "transition": "Ponsel tabungan menyusut; gelembung pertanyaan muncul"
+    },
+    {
+      "id": "S10",
+      "name": "Asisten",
+      "start": 73,
+      "end": 80,
+      "purpose": "Bertanya tentang catatan sendiri.",
+      "visual": "Halaman Asisten asli: ‘Berapa pengeluaran makan minggu ini?’ → ‘Pengeluaran untuk Makanan & Minuman minggu ini: Rp 40.000.’ (dihitung dari data demo, tanpa model AI).",
+      "text": [
+        "TANYA"
+      ],
+      "vo": {
+        "text": "Tanya asisten soal saldo, pengeluaran, atau tabungan. Jawabannya dihitung dari catatanmu.",
+        "tts": "Tanya asisten soal saldo, pengeluaran, atau tabungan. Jawabannya dihitung dari catatanmu.",
+        "at": 73.2
+      },
+      "transition": "Gelembung pertanyaan mendarat di obrolan asli; jawaban dihitung tampil besar"
+    },
+    {
+      "id": "S11",
+      "name": "Tampilan",
+      "start": 80,
+      "end": 83.4,
+      "purpose": "Melengkapi pengenalan.",
+      "visual": "Pengaturan asli: tema Terang ↔ Gelap; beranda terang dan gelap berdampingan, lalu melipat menjadi komposisi merek.",
+      "text": [
+        "TERANG / GELAP"
+      ],
+      "vo": {
+        "text": "Atur tema terang atau gelap sesukamu.",
+        "tts": "Atur tema terang atau gelap sesukamu.",
+        "at": 80.2
+      },
+      "transition": "Malam menyebar melingkar dari tombol “Gelap”; ponsel melipat menjadi cincin merek"
+    },
+    {
+      "id": "S12",
+      "name": "Ajakan",
+      "start": 83.4,
+      "end": 90,
+      "purpose": "Mengarahkan penonton ke aplikasi.",
+      "visual": "Panggung malam, MAUNG melambai, ‘YUK, KENALAN SAMA SI-MAUNG’, ‘Catat uangmu. Pahami kebiasaanmu.’, kode QR statis (teruji) dan si-maung.vercel.app.",
+      "text": [
+        "YUK, KENALAN SAMA SI-MAUNG",
+        "Catat uangmu. Pahami kebiasaanmu.",
+        "si-maung.vercel.app"
+      ],
+      "vo": {
+        "text": "Yuk, kenalan sama SI-MAUNG. Catat uangmu, pahami kebiasaanmu.",
+        "tts": "Yuk, kenalan sama Si Maung. Catat uangmu, pahami kebiasaanmu.",
+        "at": 84
+      },
+      "transition": "Musik berakhir pada akor tonik dan memudar"
+    }
+  ],
+  "notes": "Transisi di atas sesuai implementasi (src/composition/scenes.js); waktu event di src/timeline.js."
+}

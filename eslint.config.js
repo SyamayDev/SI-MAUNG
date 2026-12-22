@@ -9,7 +9,8 @@ export default defineConfig([
   // neither is part of the SI-MAUNG app. supabase/functions is Deno TypeScript.
   // src/components/auth/RetroFutureAuth.* is an earlier, unused auth theme kept
   // as-is (it was uncommitted work in progress); the app uses AuthLayout.
-  globalIgnores(['dist', 'SI-RAJU', 'retro-future', 'supabase', 'src/components/auth/RetroFutureAuth.jsx']),
+  // motion/ is the separate video-production workspace (Node scripts, own package.json).
+  globalIgnores(['dist', 'SI-RAJU', 'retro-future', 'supabase', 'motion', 'src/components/auth/RetroFutureAuth.jsx']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -26,7 +27,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['vite.config.js', '**/*.test.js', 'scripts/**/*.{js,mjs}'],
+    files: ['vite.config.js', '**/*.test.js', 'scripts/**/*.{js,mjs}', 'api/**/*.js'],
     languageOptions: { globals: { ...globals.node } },
   },
 ])

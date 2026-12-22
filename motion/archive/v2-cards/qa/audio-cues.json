@@ -1,0 +1,510 @@
+{
+  "music": {
+    "title": "Uang Bergerak (orisinal)",
+    "bpm": 128,
+    "meter": "4/4",
+    "key": "G mayor, naik ke A mayor di bar 28",
+    "bars": 48,
+    "structure": [
+      {
+        "bar": 0,
+        "time": 0,
+        "section": "hook",
+        "chords": "Em",
+        "lead": "hook"
+      },
+      {
+        "bar": 1,
+        "time": 1.875,
+        "section": "hook",
+        "chords": "C",
+        "lead": "hook"
+      },
+      {
+        "bar": 2,
+        "time": 3.75,
+        "section": "hook",
+        "chords": "G",
+        "lead": "hook"
+      },
+      {
+        "bar": 3,
+        "time": 5.625,
+        "section": "hook",
+        "chords": "D",
+        "lead": "hook"
+      },
+      {
+        "bar": 4,
+        "time": 7.5,
+        "section": "verse",
+        "chords": "Em",
+        "lead": "—"
+      },
+      {
+        "bar": 5,
+        "time": 9.375,
+        "section": "verse",
+        "chords": "C",
+        "lead": "—"
+      },
+      {
+        "bar": 6,
+        "time": 11.25,
+        "section": "verse",
+        "chords": "G",
+        "lead": "—"
+      },
+      {
+        "bar": 7,
+        "time": 13.125,
+        "section": "verse",
+        "chords": "D",
+        "lead": "—"
+      },
+      {
+        "bar": 8,
+        "time": 15,
+        "section": "verse",
+        "chords": "Em",
+        "lead": "—"
+      },
+      {
+        "bar": 9,
+        "time": 16.875,
+        "section": "verse",
+        "chords": "C",
+        "lead": "—"
+      },
+      {
+        "bar": 10,
+        "time": 18.75,
+        "section": "breakdown",
+        "chords": "G",
+        "lead": "—"
+      },
+      {
+        "bar": 11,
+        "time": 20.625,
+        "section": "breakdown",
+        "chords": "D",
+        "lead": "—"
+      },
+      {
+        "bar": 12,
+        "time": 22.5,
+        "section": "dropA",
+        "chords": "Em",
+        "lead": "hook"
+      },
+      {
+        "bar": 13,
+        "time": 24.375,
+        "section": "dropA",
+        "chords": "C",
+        "lead": "hook"
+      },
+      {
+        "bar": 14,
+        "time": 26.25,
+        "section": "dropA",
+        "chords": "G",
+        "lead": "hook"
+      },
+      {
+        "bar": 15,
+        "time": 28.125,
+        "section": "dropA",
+        "chords": "D",
+        "lead": "hook"
+      },
+      {
+        "bar": 16,
+        "time": 30,
+        "section": "dropA",
+        "chords": "Em",
+        "lead": "hook"
+      },
+      {
+        "bar": 17,
+        "time": 31.875,
+        "section": "dropA",
+        "chords": "C",
+        "lead": "hook"
+      },
+      {
+        "bar": 18,
+        "time": 33.75,
+        "section": "build",
+        "chords": "G",
+        "lead": "—"
+      },
+      {
+        "bar": 19,
+        "time": 35.625,
+        "section": "chorus",
+        "chords": "D",
+        "lead": "hook"
+      },
+      {
+        "bar": 20,
+        "time": 37.5,
+        "section": "chorus",
+        "chords": "Em",
+        "lead": "hook"
+      },
+      {
+        "bar": 21,
+        "time": 39.375,
+        "section": "chorus",
+        "chords": "C",
+        "lead": "hook"
+      },
+      {
+        "bar": 22,
+        "time": 41.25,
+        "section": "chorus",
+        "chords": "G",
+        "lead": "hook"
+      },
+      {
+        "bar": 23,
+        "time": 43.125,
+        "section": "chorus",
+        "chords": "D",
+        "lead": "hook"
+      },
+      {
+        "bar": 24,
+        "time": 45,
+        "section": "chorus",
+        "chords": "Em",
+        "lead": "hook"
+      },
+      {
+        "bar": 25,
+        "time": 46.875,
+        "section": "chorus",
+        "chords": "C",
+        "lead": "hook"
+      },
+      {
+        "bar": 26,
+        "time": 48.75,
+        "section": "chorus",
+        "chords": "G",
+        "lead": "hook"
+      },
+      {
+        "bar": 27,
+        "time": 50.625,
+        "section": "break",
+        "chords": "D",
+        "lead": "—"
+      },
+      {
+        "bar": 28,
+        "time": 52.5,
+        "section": "lift",
+        "chords": "Em (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 29,
+        "time": 54.375,
+        "section": "lift",
+        "chords": "C (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 30,
+        "time": 56.25,
+        "section": "lift",
+        "chords": "G (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 31,
+        "time": 58.125,
+        "section": "lift",
+        "chords": "D (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 32,
+        "time": 60,
+        "section": "lift",
+        "chords": "Em (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 33,
+        "time": 61.875,
+        "section": "lift",
+        "chords": "C (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 34,
+        "time": 63.75,
+        "section": "lift",
+        "chords": "G (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 35,
+        "time": 65.625,
+        "section": "lift",
+        "chords": "D (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 36,
+        "time": 67.5,
+        "section": "recap",
+        "chords": "Em (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 37,
+        "time": 69.375,
+        "section": "recap",
+        "chords": "C (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 38,
+        "time": 71.25,
+        "section": "recap",
+        "chords": "G (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 39,
+        "time": 73.125,
+        "section": "recap",
+        "chords": "D (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 40,
+        "time": 75,
+        "section": "recap",
+        "chords": "Em (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 41,
+        "time": 76.875,
+        "section": "recap",
+        "chords": "C (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 42,
+        "time": 78.75,
+        "section": "outro",
+        "chords": "G (+2)",
+        "lead": "—"
+      },
+      {
+        "bar": 43,
+        "time": 80.625,
+        "section": "outro",
+        "chords": "D (+2)",
+        "lead": "—"
+      },
+      {
+        "bar": 44,
+        "time": 82.5,
+        "section": "outro",
+        "chords": "Em (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 45,
+        "time": 84.375,
+        "section": "outro",
+        "chords": "C (+2)",
+        "lead": "hook"
+      },
+      {
+        "bar": 46,
+        "time": 86.25,
+        "section": "cadence",
+        "chords": "C/D (+2)",
+        "lead": "kadens"
+      },
+      {
+        "bar": 47,
+        "time": 88.125,
+        "section": "final",
+        "chords": "G (+2)",
+        "lead": "kadens"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "time": 1.875,
+      "scene": "A1",
+      "sfx": "blip",
+      "gain": 0.7,
+      "description": "uang keluar dari koin (1)",
+      "duration": 0.5
+    },
+    {
+      "time": 2.344,
+      "scene": "A1",
+      "sfx": "blip",
+      "gain": 0.7,
+      "description": "uang keluar dari koin (2)",
+      "duration": 0.5
+    },
+    {
+      "time": 2.813,
+      "scene": "A1",
+      "sfx": "blip",
+      "gain": 0.7,
+      "description": "uang keluar dari koin (3)",
+      "duration": 0.5
+    },
+    {
+      "time": 3.67,
+      "scene": "A1",
+      "sfx": "whoosh",
+      "gain": 0.55,
+      "description": "koin membuka dunia SI-MAUNG",
+      "duration": 0.62
+    },
+    {
+      "time": 7.45,
+      "scene": "A2",
+      "sfx": "card",
+      "gain": 0.6,
+      "description": "koin menjadi tombol mic, aplikasi tumbuh",
+      "duration": 0.8
+    },
+    {
+      "time": 16.406,
+      "scene": "A3",
+      "sfx": "tap",
+      "gain": 0.8,
+      "description": "ketuk Catat dengan suara",
+      "duration": 0.12
+    },
+    {
+      "time": 18.75,
+      "scene": "A3",
+      "sfx": "micOn",
+      "gain": 0.75,
+      "description": "mic aktif",
+      "duration": 1.2
+    },
+    {
+      "time": 22.031,
+      "scene": "A3",
+      "sfx": "tap",
+      "gain": 0.55,
+      "description": "selesai bicara",
+      "duration": 0.12
+    },
+    {
+      "time": 24.375,
+      "scene": "A3",
+      "sfx": "digits",
+      "gain": 0.55,
+      "description": "nominal Rp3.500.000",
+      "duration": 1.4
+    },
+    {
+      "time": 27.188,
+      "scene": "A3",
+      "sfx": "tap",
+      "gain": 0.8,
+      "description": "ketuk Simpan transaksi",
+      "duration": 0.12
+    },
+    {
+      "time": 27.656,
+      "scene": "A3",
+      "sfx": "saved",
+      "gain": 0.8,
+      "description": "Tercatat!",
+      "duration": 1.8
+    },
+    {
+      "time": 30.938,
+      "scene": "A3",
+      "sfx": "tap",
+      "gain": 0.65,
+      "description": "buka Riwayat",
+      "duration": 0.12
+    },
+    {
+      "time": 43.075,
+      "scene": "A4",
+      "sfx": "whoosh",
+      "gain": 0.4,
+      "description": "geser ke grafik 12 bulan",
+      "duration": 0.6
+    },
+    {
+      "time": 52.7,
+      "scene": "A5",
+      "sfx": "progressA",
+      "gain": 0.6,
+      "description": "cincin progres tabungan",
+      "duration": 2
+    },
+    {
+      "time": 57.188,
+      "scene": "A5",
+      "sfx": "tap",
+      "gain": 0.7,
+      "description": "ketuk Setor / tarik",
+      "duration": 0.12
+    },
+    {
+      "time": 59.531,
+      "scene": "A5",
+      "sfx": "tap",
+      "gain": 0.7,
+      "description": "ketuk Setor",
+      "duration": 0.12
+    },
+    {
+      "time": 60.481,
+      "scene": "A5",
+      "sfx": "savedA",
+      "gain": 0.6,
+      "description": "progres 40% → 45%",
+      "duration": 1.8
+    },
+    {
+      "time": 66.162,
+      "scene": "A5",
+      "sfx": "whoosh",
+      "gain": 0.45,
+      "description": "ponsel keluar ke rekap",
+      "duration": 0.55
+    },
+    {
+      "time": 78.7,
+      "scene": "A7",
+      "sfx": "whoosh",
+      "gain": 0.5,
+      "description": "lingkaran membuka layar akhir",
+      "duration": 0.65
+    },
+    {
+      "time": 79.688,
+      "scene": "A7",
+      "sfx": "qrA",
+      "gain": 0.7,
+      "description": "kode QR muncul",
+      "duration": 2.4
+    }
+  ],
+  "voice": "Tidak ada. Tidak ada narasi, TTS, rekaman suara, atau sampel vokal di dalam pipeline."
+}

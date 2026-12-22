@@ -1,0 +1,272 @@
+{
+  "file": "renders/final/SI-MAUNG-Product-Reel-Final.mp4",
+  "sizeMB": 175,
+  "generated": "2026-10-29T12:26:26.281Z",
+  "passed": 32,
+  "total": 32,
+  "failed": 0,
+  "loudness": {
+    "I": -14,
+    "TP": -1.4,
+    "LRA": 1.2
+  },
+  "audioCorrelation": [
+    {
+      "from": 5,
+      "c": 0.9987690233044325,
+      "lag": 0,
+      "res": -26.073683353284302
+    },
+    {
+      "from": 22,
+      "c": 0.9988318210743684,
+      "lag": 0,
+      "res": -26.277952877387378
+    },
+    {
+      "from": 45,
+      "c": 0.9993057768759487,
+      "lag": 0,
+      "res": -28.52870987412256
+    },
+    {
+      "from": 60,
+      "c": 0.9989876490948066,
+      "lag": 0,
+      "res": -26.9141488811744
+    },
+    {
+      "from": 80,
+      "c": 0.9992592803527077,
+      "lag": 0,
+      "res": -28.26367270377056
+    }
+  ],
+  "freezes": [],
+  "checks": [
+    {
+      "group": "Berkas",
+      "name": "Video final ada dan tidak terlalu kecil (> 40 MB)",
+      "ok": true,
+      "critical": true,
+      "detail": "175.0 MB"
+    },
+    {
+      "group": "Video",
+      "name": "Kontainer MP4",
+      "ok": true,
+      "critical": true,
+      "detail": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    {
+      "group": "Video",
+      "name": "Codec H.264 (High)",
+      "ok": true,
+      "critical": true,
+      "detail": "h264 High L42"
+    },
+    {
+      "group": "Video",
+      "name": "Resolusi 1080×1920 (9:16, Reels)",
+      "ok": true,
+      "critical": true,
+      "detail": "1080×1920, SAR 1:1"
+    },
+    {
+      "group": "Video",
+      "name": "Tanpa metadata rotasi",
+      "ok": true,
+      "critical": true,
+      "detail": "tidak ada"
+    },
+    {
+      "group": "Video",
+      "name": "Piksel yuv420p, BT.709",
+      "ok": true,
+      "critical": true,
+      "detail": "yuv420p, bt709/bt709/bt709"
+    },
+    {
+      "group": "Video",
+      "name": "Frame rate konstan 30 fps",
+      "ok": true,
+      "critical": true,
+      "detail": "r=30/1 avg=30/1"
+    },
+    {
+      "group": "Video",
+      "name": "Jumlah frame 2700",
+      "ok": true,
+      "critical": true,
+      "detail": "2700"
+    },
+    {
+      "group": "Video",
+      "name": "Durasi 90 dtk (±1 frame)",
+      "ok": true,
+      "critical": true,
+      "detail": "video 90.000 dtk, kontainer 90.000 dtk"
+    },
+    {
+      "group": "Video",
+      "name": "Bitrate tinggi (12–20 Mbps)",
+      "ok": true,
+      "critical": true,
+      "detail": "16.3 Mbps"
+    },
+    {
+      "group": "Audio",
+      "name": "Tepat satu stream audio (tidak ada trek narasi terpisah)",
+      "ok": true,
+      "critical": true,
+      "detail": "1 stream audio"
+    },
+    {
+      "group": "Audio",
+      "name": "AAC stereo 48 kHz",
+      "ok": true,
+      "critical": true,
+      "detail": "aac LC 48000 Hz 2 ch 270 kb/s"
+    },
+    {
+      "group": "Audio",
+      "name": "Audio sinkron sejak 0 dtk",
+      "ok": true,
+      "critical": true,
+      "detail": "video 0.000000, audio 0.000000"
+    },
+    {
+      "group": "Gambar",
+      "name": "Tidak ada frame hitam/kosong",
+      "ok": true,
+      "critical": true,
+      "detail": "tidak ada"
+    },
+    {
+      "group": "Gambar",
+      "name": "Tidak ada bagian yang tak sengaja membeku (≥ 1,2 dtk) sebelum layar akhir",
+      "ok": true,
+      "critical": true,
+      "detail": "tidak ada"
+    },
+    {
+      "group": "Gambar",
+      "name": "Layout: 0 tabrakan, semua teks/QR di area aman (validate-layout)",
+      "ok": true,
+      "critical": true,
+      "detail": "2700 frame diperiksa, 0 temuan"
+    },
+    {
+      "group": "Audio",
+      "name": "Loudness media sosial −14 LUFS (±1)",
+      "ok": true,
+      "critical": true,
+      "detail": "-14 LUFS, LRA 1.2 LU"
+    },
+    {
+      "group": "Audio",
+      "name": "True peak ≤ −1 dBTP (tanpa clipping)",
+      "ok": true,
+      "critical": true,
+      "detail": "-1.4 dBTP"
+    },
+    {
+      "group": "Audio",
+      "name": "Tidak hening / tidak ada jeda mati (> 0,8 dtk)",
+      "ok": true,
+      "critical": true,
+      "detail": "tidak ada (hanya ekor akhir setelah 89,3 dtk)"
+    },
+    {
+      "group": "Tanpa suara manusia",
+      "name": "Audio MP4 identik dengan mix sintesis (korelasi ≥ 0,99)",
+      "ok": true,
+      "critical": true,
+      "detail": "5s: r=0.9988, residu -26.1 dB; 22s: r=0.9988, residu -26.3 dB; 45s: r=0.9993, residu -28.5 dB; 60s: r=0.9990, residu -26.9 dB; 80s: r=0.9993, residu -28.3 dB"
+    },
+    {
+      "group": "Tanpa suara manusia",
+      "name": "Pipeline audio tidak membaca rekaman/WAV apa pun & tidak memanggil TTS",
+      "ok": true,
+      "critical": true,
+      "detail": "musik = not dari score.js dimainkan instrumen GeneralUser GS + sintesis; efek = sfx.js; tidak ada TTS/Piper di scripts/"
+    },
+    {
+      "group": "Tanpa suara manusia",
+      "name": "Tidak ada instrumen vokal/paduan suara di aransemen",
+      "ok": true,
+      "critical": true,
+      "detail": "program GM dipakai: 4, 11, 27, 28, 36, 45, 47, 48, 55, 61, 62, 81, 89; vokal (52, 53, 54, 85, 91): tidak ada"
+    },
+    {
+      "group": "QR",
+      "name": "QR di video terbaca → URL persis (4 titik waktu)",
+      "ok": true,
+      "critical": true,
+      "detail": "80.30s: https://si-maung.vercel.app/; 84.00s: https://si-maung.vercel.app/; 86.50s: https://si-maung.vercel.app/; 89.95s: https://si-maung.vercel.app/"
+    },
+    {
+      "group": "QR",
+      "name": "QR tetap terbaca di ukuran layar ponsel (frame diperkecil 50%)",
+      "ok": true,
+      "critical": true,
+      "detail": "https://si-maung.vercel.app/"
+    },
+    {
+      "group": "QR",
+      "name": "QR diam & tak tertutup 10.0 dtk (≥ 8 dtk)",
+      "ok": true,
+      "critical": true,
+      "detail": "selisih piksel maks 16/255 antara 80.30s dan 89.95s"
+    },
+    {
+      "group": "QR",
+      "name": "URL si-maung.vercel.app kontras tinggi (≥ 4,5 : 1)",
+      "ok": true,
+      "critical": true,
+      "detail": "rasio kontras ≈ 7.8 : 1 (teks 70 px)"
+    },
+    {
+      "group": "QR",
+      "name": "Berkas QR asli terbaca → URL persis",
+      "ok": true,
+      "critical": true,
+      "detail": "https://si-maung.vercel.app/"
+    },
+    {
+      "group": "Deliverable",
+      "name": "Preview 720×1280, 30 fps, 2700 frame, ada audio",
+      "ok": true,
+      "critical": true,
+      "detail": "720×1280, 2700 frame, 12.2 MB"
+    },
+    {
+      "group": "Deliverable",
+      "name": "Sampul 1080×1920",
+      "ok": true,
+      "critical": true,
+      "detail": "1080×1920"
+    },
+    {
+      "group": "Deliverable",
+      "name": "Dokumen produksi lengkap",
+      "ok": true,
+      "critical": true,
+      "detail": "PRODUCTION_AUDIT.md, ASSET_LICENSES.md, README.md, qa/storyboard.md, qa/scene-checklist.md, qa/layout-report.md"
+    },
+    {
+      "group": "Kebersihan",
+      "name": "Tidak ada secret/kredensial di motion/",
+      "ok": true,
+      "critical": true,
+      "detail": "bersih"
+    },
+    {
+      "group": "Kebersihan",
+      "name": "Tidak ada label debug/placeholder di komposisi",
+      "ok": true,
+      "critical": true,
+      "detail": "tidak ada"
+    }
+  ]
+}

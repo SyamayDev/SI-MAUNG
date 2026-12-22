@@ -1,0 +1,20 @@
+# Local tools and caches (reproducible)
+node_modules/
+.tools/
+.cache/
+
+# Heavy media (regenerate with `npm run build:all`; the final MP4 exceeds GitHub's 100 MB limit)
+renders/final/*.mp4
+renders/archive/
+renders/samples/
+public/audio/*.wav
+logs/
+
+# Previous (voice-over) version kept locally for reference only
+archive/v1-voiceover/out/
+
+# Captured app screens (regenerate with `npm run capture`)
+assets/ui/*.png
+
+# Earlier renders kept locally
+archive/**/*.mp4
