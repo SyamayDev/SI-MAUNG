@@ -17,6 +17,17 @@ test("an expired session still asks the user to sign in again", () => {
 });
 
 test("network failures and raw database errors get safe messages", () => {
-  assert.match(toUserMessage(new TypeError("Failed to fetch")), /Tidak dapat terhubung/);
+  assert.match(toUserMessage(new TypeError("Failed to fetch")), /Server SI-MAUNG sedang tidak bisa dihubungi/);
   assert.equal(toUserMessage({ message: 'relation "public.secret_table" does not exist', code: "42P01" }), "Terjadi kesalahan. Silakan coba lagi.");
+});
+
+test("a network failure only blames the internet when the browser is offline", () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", { value: { onLine: false }, configurable: true });
+  try {
+    assert.match(toUserMessage(new TypeError("Failed to fetch")), /Tidak ada koneksi internet/);
+  } finally {
+    if (original) Object.defineProperty(globalThis, "navigator", original);
+    else delete globalThis.navigator;
+  }
 });

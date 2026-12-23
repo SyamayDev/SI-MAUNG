@@ -24,7 +24,14 @@ export function isNetworkError(error) {
 
 export function toUserMessage(error, fallback = "Terjadi kesalahan. Silakan coba lagi.") {
   if (!error) return "";
-  if (isNetworkError(error)) return "Tidak dapat terhubung ke server. Periksa koneksi internet Anda.";
+  if (isNetworkError(error)) {
+    // Only blame the user's connection when the browser itself says it is offline; otherwise the
+    // server is unreachable (e.g. the Supabase project is paused or down).
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return "Tidak ada koneksi internet. Periksa jaringan Anda lalu coba lagi.";
+    }
+    return "Server SI-MAUNG sedang tidak bisa dihubungi. Coba lagi beberapa saat lagi.";
+  }
   const msg = String(error.message || "");
   for (const [re, text] of AUTH_MESSAGES) if (re.test(msg)) return text;
   if (error.code === "42501" || /row-level security/i.test(msg)) return "Akses ditolak oleh server.";
