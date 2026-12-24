@@ -15,6 +15,7 @@
     "render:preview": "node scripts/render-video.mjs --preview-only",
     "render": "node scripts/render-video.mjs",
     "cover": "node scripts/create-cover.mjs",
+    "banner:android": "node scripts/create-android-banner.mjs",
     "contact-sheet": "node scripts/create-contact-sheet.mjs",
     "validate": "node scripts/validate-output.mjs",
     "build:all": "node scripts/build-all.mjs"

@@ -15,6 +15,7 @@ import { setMood } from "../../lib/sceneStore";
 import { isAIParserEnabled, parseWithAI } from "../../services/aiService";
 import { useToast } from "../../context/ToastContext";
 import { asset } from "../../lib/assets";
+import { isNativeApp } from "../../lib/native";
 import { EXAMPLE_PHRASES } from "../../lib/finance/examples";
 
 const COUNTERPARTY_LABEL = { merchant: "Tempat", recipient: "Penerima", source: "Dari" };
@@ -26,7 +27,7 @@ const LISTEN_LABEL = {
   done: "Selesai",
   error: "Coba bicara lagi",
   denied: "Mikrofon tidak diizinkan",
-  unsupported: "Suara tidak didukung di browser ini",
+  unsupported: isNativeApp ? "Suara tidak didukung di HP ini" : "Suara tidak didukung di browser ini",
 };
 
 /**
@@ -295,7 +296,11 @@ export default function CaptureSheet({ open, request, onClose }) {
             <p className="capture__privacy">
               <ShieldCheck size={15} aria-hidden="true" />
               <span>
-                Audio tidak direkam atau disimpan SI-MAUNG. Pengenalan suara dijalankan oleh browser (di Chrome diproses layanan Google); teksnya dibaca di perangkatmu
+                Audio tidak direkam atau disimpan SI-MAUNG.{" "}
+                {isNativeApp
+                  ? "Pengenalan suara dijalankan layanan suara HP-mu (biasanya Google)"
+                  : "Pengenalan suara dijalankan oleh browser (di Chrome diproses layanan Google)"}
+                ; teksnya dibaca di perangkatmu
                 {isAIParserEnabled ? ", dan hanya kalimat yang tak terbaca dikirim ke fungsi AI kami" : ""}.
               </span>
             </p>

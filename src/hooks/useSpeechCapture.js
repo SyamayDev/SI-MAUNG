@@ -20,7 +20,12 @@ const ERRORS = {
   "audio-capture": ["error", "Mikrofon tidak ditemukan. Periksa perangkat Anda atau ketik transaksinya."],
   network: ["error", "Pengenalan suara butuh koneksi internet. Periksa koneksi lalu coba lagi."],
   "no-speech": ["error", "Tidak ada suara yang terdengar. Coba lagi dan bicara lebih dekat ke mikrofon."],
-  "language-not-supported": ["error", "Bahasa Indonesia belum didukung pengenalan suara di browser ini."],
+  "language-not-supported": [
+    "error",
+    isNativeApp
+      ? "Bahasa Indonesia belum didukung layanan suara HP ini. Coba perbarui aplikasi Google, atau ketik transaksinya."
+      : "Bahasa Indonesia belum didukung pengenalan suara di browser ini.",
+  ],
   // Android app only
   unavailable: ["error", "HP ini tidak punya layanan pengenalan suara. Pasang/aktifkan aplikasi Google, atau ketik transaksinya."],
   busy: ["error", "Mikrofon sedang dipakai. Tunggu sebentar lalu coba lagi."],

@@ -178,9 +178,13 @@ npm run android:debug                      # APK debug untuk pengujian
 
 `scripts/android-build.mjs`: build web dengan `CAP_BUILD=1` (base `/`, tanpa `viewport-fit=cover`) → `dist-native/` → `cap sync` → Gradle → verifikasi tanda tangan dengan `apksigner` → tulis `public/download/si-maung.apk` dan `public/download/android.json`. Commit kedua berkas itu lalu push; Vercel & GitHub Pages ikut menyajikannya. `versionName`/`versionCode` mengikuti `package.json` (1.2.3 → 10203).
 
+> **Gradle tetap 8.14.3** (`android/gradle/wrapper/gradle-wrapper.properties`). Capacitor 8 memakai Android Gradle Plugin 8.13, yang tidak jalan di Gradle 9.6+. Tolak tawaran "upgrade Gradle" dari Android Studio.
+
 > **Cadangkan folder `~/.simaung/android/`** (kunci `.jks` + kata sandinya). Folder ini sengaja di luar repo. Tanpa kunci yang sama, versi baru tidak bisa dipasang di atas versi lama: pengguna harus menghapus aplikasi dulu.
 
-**Diuji (24 Des 2026, emulator Android 14):** APK rilis terpasang & terbuka; halaman Masuk menghubungi Supabase dan menampilkan "Email atau kata sandi salah." untuk akun uji yang salah (bukti server terjangkau); tombol kembali; warna bar di kedua tema; dialog izin mikrofon (tolak → pesan izin, izinkan → plugin berjalan). Emulator tidak punya layanan pengenal suara, jadi pengenalan suara sungguhan belum diuji di sini; jalur "tidak tersedia" sudah diuji. `npm test` mencakup `nativeSpeech.test.js` (urutan event, token sesi, batal sebelum mulai).
+**Diuji (24 Des 2026, emulator Android 14):** APK rilis terpasang & terbuka; halaman Masuk menghubungi Supabase dan menampilkan "Email atau kata sandi salah." untuk akun uji yang salah (bukti server terjangkau); tombol kembali; warna bar di kedua tema; dialog izin mikrofon (tolak → pesan izin, izinkan → plugin berjalan). Emulator tidak punya layanan pengenal suara, jadi pengenalan suara sungguhan belum diuji di sini; jalur "tidak tersedia" sudah diuji. `npm test` mencakup `nativeSpeech.test.js` (urutan event, token sesi, batal sebelum mulai). 25 Des 2026: 1.0.1 terpasang di atas 1.0.0 (pembaruan dengan kunci yang sama berhasil) dan login uji kembali dijawab Supabase.
+
+**Poster Instagram:** `cd motion && npm run banner:android` → `motion/renders/social/SI-MAUNG-Android-IG.png` (1080×1350, layar aplikasi asli dari `npm run capture`, QR ke https://si-maung.vercel.app/ yang dibaca ulang dari PNG jadi).
 
 **Batasan:** APK dipasang di luar Play Store (Android meminta izin "instal aplikasi tidak dikenal"; Play Protect bisa memberi peringatan). Belum ada aplikasi iPhone.
 
