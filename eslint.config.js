@@ -10,7 +10,8 @@ export default defineConfig([
   // src/components/auth/RetroFutureAuth.* is an earlier, unused auth theme kept
   // as-is (it was uncommitted work in progress); the app uses AuthLayout.
   // motion/ is the separate video-production workspace (Node scripts, own package.json).
-  globalIgnores(['dist', 'SI-RAJU', 'retro-future', 'supabase', 'motion', 'src/components/auth/RetroFutureAuth.jsx']),
+  // android/ is the Capacitor project (it holds a copy of the built app).
+  globalIgnores(['dist', 'dist-native', 'dist-native-full', 'android', 'SI-RAJU', 'retro-future', 'supabase', 'motion', 'src/components/auth/RetroFutureAuth.jsx']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

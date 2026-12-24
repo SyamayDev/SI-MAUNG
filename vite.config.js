@@ -155,18 +155,36 @@ function paintBeforeScripts() {
   };
 }
 
+/** Production web address; the Android app links here for auth e-mails and updates. */
+const PUBLIC_WEB_URL = "https://si-maung.vercel.app/";
+
+/**
+ * Android app only: without viewport-fit=cover, Capacitor keeps the WebView
+ * between the status bar and the navigation bar (the app only pads the bottom
+ * safe area, so an edge-to-edge page would slide under the status bar).
+ */
+function nativeViewport() {
+  return {
+    name: "simaung-native-viewport",
+    transformIndexHtml: (html) => html.replace(", viewport-fit=cover", ""),
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode, isPreview }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   // GitHub Pages (and `vite preview` of it) serves the app from /SI-MAUNG/; Vercel
   // (process.env.VERCEL is set on its builders) serves it from the domain root.
   // VITE_BASE_PATH overrides both. `npm run dev` uses "/".
+  // CAP_BUILD=1 (scripts/android-build.mjs): the Android app serves the files itself from "/".
+  const native = process.env.CAP_BUILD === "1";
   const hostBase = process.env.VERCEL ? "/" : "/SI-MAUNG/";
-  const base = command === "build" || isPreview ? env.VITE_BASE_PATH || hostBase : "/";
+  const base = native ? "/" : command === "build" || isPreview ? env.VITE_BASE_PATH || hostBase : "/";
   // Public address of this build (canonical, link previews, sitemap).
   const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   const siteUrl = (
     env.VITE_SITE_URL ||
+    (native ? PUBLIC_WEB_URL : null) ||
     (command !== "build" && !isPreview ? "http://localhost:5173/" : vercelDomain ? `https://${vercelDomain}/` : `https://syamaydev.github.io${base}`)
   ).replace(/\/?$/, "/");
 
@@ -184,8 +202,11 @@ export default defineConfig(({ command, mode, isPreview }) => {
     define: {
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl || ""),
       "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(supabaseKey || ""),
+      // Public web address of the app. Auth e-mails (sign-up confirmation, password reset) must
+      // link here: the Android app's own origin (https://localhost) only exists inside the app.
+      "import.meta.env.VITE_PUBLIC_WEB_URL": JSON.stringify(native ? PUBLIC_WEB_URL : ""),
     },
-    plugins: [react(), siteMeta(siteUrl), threeChunkManifest(), nonBlockingCss(), paintBeforeScripts(), spaFallback()],
+    plugins: [react(), siteMeta(siteUrl), native && nativeViewport(), threeChunkManifest(), nonBlockingCss(), paintBeforeScripts(), spaFallback()],
     build: {
       // three.js lives in its own lazy chunk (the 3D stage); keep the warning
       // meaningful for the entry bundle.

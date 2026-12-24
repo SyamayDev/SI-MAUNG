@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Maximize, Minimize } from "lucide-react";
+import { isNativeApp } from "../../lib/native";
 
 const doc = typeof document !== "undefined" ? document : null;
 const fsElement = () => doc?.fullscreenElement || doc?.webkitFullscreenElement || null;
-const supported = () => Boolean(doc && (doc.fullscreenEnabled || doc.webkitFullscreenEnabled));
+// The Android app already runs full screen as an app: no toggle there.
+const supported = () => !isNativeApp && Boolean(doc && (doc.fullscreenEnabled || doc.webkitFullscreenEnabled));
 
 /**
  * Full-screen on/off (Fullscreen API). Hidden where the browser can't do it —

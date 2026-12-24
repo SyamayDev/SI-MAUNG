@@ -10,6 +10,7 @@ import LoadingScreen from "./components/scene/LoadingScreen";
 import { useAuth } from "./context/AuthContext";
 import { ModalProvider } from "./context/ModalContext";
 import { bootStore } from "./lib/bootLoader";
+import { isNativeApp } from "./lib/native";
 // The landing is the first page most visitors see: bundled with the app shell
 // (no extra round-trip before the first heading can paint).
 import Landing from "./pages/Landing";
@@ -34,6 +35,8 @@ function Home() {
   const { status } = useAuth();
   if (status === "loading") return <LoadingSpinner message="Memuat SI-MAUNG…" />;
   if (status === "signedIn") return <Navigate to="/dashboard" replace />;
+  // The Android app is already installed: skip the website's story and go straight to sign-in.
+  if (isNativeApp) return <Navigate to="/login" replace />;
   return <Landing />;
 }
 

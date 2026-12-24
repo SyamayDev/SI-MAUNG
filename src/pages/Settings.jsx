@@ -10,6 +10,8 @@ import { setPreference, usePreferences } from "../lib/preferences";
 import { speechSupported } from "../hooks/useSpeechCapture";
 import { canRender3D, prefersReducedMotion } from "../lib/device";
 import { followDevice, setTheme, useTheme } from "../lib/theme";
+import { isNativeApp } from "../lib/native";
+import { AndroidAppPanel } from "../components/ui/AndroidApp";
 
 const REASONS = {
   off: "Scene 3D dimatikan, tampilan memakai ilustrasi 2D.",
@@ -121,7 +123,11 @@ export default function Settings() {
           </h2>
           <p className={`chip ${speechSupported ? "chip--income" : "chip--expense"}`} style={{ margin: "var(--sp-3) 0" }}>
             {speechSupported ? <Mic size={14} aria-hidden="true" /> : <MicOff size={14} aria-hidden="true" />}
-            {speechSupported ? "Pengenalan suara didukung browser ini" : "Browser ini belum mendukung pengenalan suara, pakai ketik"}
+            {isNativeApp
+              ? "Memakai pengenal suara bawaan HP"
+              : speechSupported
+                ? "Pengenalan suara didukung browser ini"
+                : "Browser ini belum mendukung pengenalan suara, pakai ketik"}
           </p>
           <Switch
             checked={prefs.voiceAutoSave}
@@ -130,7 +136,9 @@ export default function Settings() {
             description="Hanya untuk kalimat dengan nominal bersatuan, jenis transaksi yang jelas, dan tanpa tanda ragu. Kamu tetap bisa membatalkan sesudahnya. Bawaan: mati."
           />
           <p className="field__hint" style={{ marginTop: "var(--sp-3)" }}>
-            Audio tidak direkam SI-MAUNG. Di Chrome, suara diubah menjadi teks oleh layanan Google; teks itu lalu dibaca di perangkatmu. Preferensi ini tersimpan di perangkat ini saja.
+            {isNativeApp
+              ? "Audio tidak direkam SI-MAUNG. Suara diubah menjadi teks oleh layanan pengenal suara HP (biasanya Google); teks itu lalu dibaca di perangkatmu. Preferensi ini tersimpan di perangkat ini saja."
+              : "Audio tidak direkam SI-MAUNG. Di Chrome, suara diubah menjadi teks oleh layanan Google; teks itu lalu dibaca di perangkatmu. Preferensi ini tersimpan di perangkat ini saja."}
           </p>
         </section>
 
@@ -184,6 +192,13 @@ export default function Settings() {
               REASONS[scene.reason] || "Ilustrasi 2D dipakai."
             )}
           </p>
+        </section>
+
+        <section className="panel" aria-labelledby="set-android">
+          <h2 className="panel__title" id="set-android">
+            Aplikasi Android
+          </h2>
+          <AndroidAppPanel />
         </section>
 
         <section className="panel" aria-labelledby="set-security">

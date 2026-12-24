@@ -45,8 +45,10 @@ npm run dev                   # http://localhost:5173
 | `npm run build:ghpages` | Build khusus GitHub Pages (mode `ghpages`: base `/SI-MAUNG/` selalu, apa pun isi `.env.local`). |
 | `npm run preview` | Menyajikan build di `http://localhost:4173/SI-MAUNG/`. |
 | `npm run lint` | ESLint. |
-| `npm test` | Unit test (Node test runner, 54 test): parser nominal Indonesia (tabel regresi wajib + slang, pecahan, ambiguitas, koreksi, kalkulasi), tanggal, kategori, refund, validasi, ringkasan/wawasan, jawaban asisten. |
+| `npm test` | Unit test (Node test runner, 66 test): detak Supabase, adaptor suara Android, parser nominal Indonesia (tabel regresi wajib + slang, pecahan, ambiguitas, koreksi, kalkulasi), tanggal, kategori, refund, validasi, ringkasan/wawasan, jawaban asisten. |
 | `npm run deploy` | `build:ghpages` lalu publikasikan `dist/` ke branch `gh-pages` di `origin` (lihat *Deployment*). |
+| `npm run android:build` | APK Android rilis bertanda tangan → `public/download/si-maung.apk` + `android.json` (lihat *Aplikasi Android*). |
+| `npm run android:debug` | APK debug untuk pengujian (WebView bisa diperiksa lewat `chrome://inspect`). |
 
 ### Variabel lingkungan
 
@@ -151,6 +153,36 @@ Mobile-first: di bawah 1024 px sidebar menjadi top bar + bottom navigation denga
 Project `si-maung` dibangun dari branch `main` (setiap push ke `main` = deploy baru). `vite.config.js` mendeteksi builder Vercel (`VERCEL=1`) dan memakai base `/`; `vercel.json` berisi rewrite SPA, cache panjang untuk `assets/`, dan **mematikan build otomatis branch `gh-pages`** (branch itu hasil build GitHub Pages; dulu setiap deploy Pages memicu build Vercel yang gagal).
 
 **Penyebab daftar/masuk gagal di Vercel:** project Vercel tidak punya environment variable sama sekali, sehingga build-nya tidak berisi URL & key Supabase dan menampilkan “Konfigurasi Supabase belum diisi”. Pada 28 Okt 2026 `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` (dua nilai publik) sudah ditambahkan untuk Production, Preview, dan Development. Env dibaca saat build, jadi **perlu satu deploy baru** (push ke `main` atau *Redeploy* di dashboard) agar si-maung.vercel.app memakainya. Build juga membaca nama bawaan integrasi Vercel ↔ Supabase untuk dua nilai publik itu saja; service-role key tidak pernah dibaca.
+
+## Aplikasi Android (APK)
+
+Aplikasi Android asli (Capacitor 8, `io.github.syamaydev.simaung`, Android 7.0+) dari kode web yang sama, dengan akun & data Supabase yang sama. Diunduh dari situs: tautan **Unduh aplikasi Android (APK)** di beranda dan panel **Aplikasi Android** di Pengaturan (`/download/si-maung.apk`).
+
+Bedanya dengan versi web:
+- **Pencatatan suara native.** WebView Android tidak punya Web Speech API, jadi aplikasi memakai `SpeechRecognizer` bawaan HP lewat plugin lokal `android/app/src/main/java/io/github/syamaydev/simaung/SpeechPlugin.java`; `src/lib/nativeSpeech.js` meniru antarmuka `SpeechRecognition`, sehingga `useSpeechCapture` tidak berubah. Izin mikrofon diminta saat tombol mikrofon pertama kali ditekan. Butuh layanan pengenal suara di HP (biasanya aplikasi Google).
+- Dibuka langsung ke **Masuk** (atau dashboard bila sudah masuk), tanpa halaman cerita web.
+- Tombol **kembali** Android menutup sheet/dialog yang terbuka, lalu mundur satu halaman; di Masuk/Dashboard aplikasi diminimalkan (sesi tetap).
+- Warna status bar & navigation bar mengikuti tema terang/gelap (`SystemColorsPlugin.java` + `src/lib/nativeApp.js`). Tombol layar penuh disembunyikan.
+- Tautan di email (konfirmasi daftar, reset kata sandi) mengarah ke situs `https://si-maung.vercel.app/` (`VITE_PUBLIC_WEB_URL`), karena alamat aplikasi (`https://localhost`) hanya ada di dalam aplikasi. Setelah konfirmasi/reset di browser, masuk lagi di aplikasi.
+- Pengaturan menampilkan versi terpasang dan memeriksa `https://si-maung.vercel.app/download/android.json`; bila ada versi baru, tombol **Perbarui** mengunduh APK baru.
+
+### Membuat & merilis APK
+
+Prasyarat: Android Studio (JBR/JDK 21 + SDK `platforms;android-36`).
+
+```bash
+npm run android:build -- --new-keystore   # rilis pertama saja: membuat kunci tanda tangan
+npm run android:build                      # rilis berikutnya (naikkan "version" di package.json dulu)
+npm run android:debug                      # APK debug untuk pengujian
+```
+
+`scripts/android-build.mjs`: build web dengan `CAP_BUILD=1` (base `/`, tanpa `viewport-fit=cover`) → `dist-native/` → `cap sync` → Gradle → verifikasi tanda tangan dengan `apksigner` → tulis `public/download/si-maung.apk` dan `public/download/android.json`. Commit kedua berkas itu lalu push; Vercel & GitHub Pages ikut menyajikannya. `versionName`/`versionCode` mengikuti `package.json` (1.2.3 → 10203).
+
+> **Cadangkan folder `~/.simaung/android/`** (kunci `.jks` + kata sandinya). Folder ini sengaja di luar repo. Tanpa kunci yang sama, versi baru tidak bisa dipasang di atas versi lama: pengguna harus menghapus aplikasi dulu.
+
+**Diuji (24 Des 2026, emulator Android 14):** APK rilis terpasang & terbuka; halaman Masuk menghubungi Supabase dan menampilkan "Email atau kata sandi salah." untuk akun uji yang salah (bukti server terjangkau); tombol kembali; warna bar di kedua tema; dialog izin mikrofon (tolak → pesan izin, izinkan → plugin berjalan). Emulator tidak punya layanan pengenal suara, jadi pengenalan suara sungguhan belum diuji di sini; jalur "tidak tersedia" sudah diuji. `npm test` mencakup `nativeSpeech.test.js` (urutan event, token sesi, batal sebelum mulai).
+
+**Batasan:** APK dipasang di luar Play Store (Android meminta izin "instal aplikasi tidak dikenal"; Play Protect bisa memberi peringatan). Belum ada aplikasi iPhone.
 
 ## Struktur
 

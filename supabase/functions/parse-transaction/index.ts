@@ -17,7 +17,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const CATEGORIES = ["food", "transportation", "shopping", "bills", "entertainment", "health", "education", "family", "salary", "gift", "other"];
-const ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ?? "https://syamaydev.github.io,https://si-maung.vercel.app,http://localhost:5173,http://localhost:4173")
+const ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ?? "https://syamaydev.github.io,https://si-maung.vercel.app,https://localhost,http://localhost:5173,http://localhost:4173")
   .split(",")
   .map((o) => o.trim())
   .filter(Boolean);

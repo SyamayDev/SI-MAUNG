@@ -1,7 +1,7 @@
 {
   "name": "si-maung",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "homepage": "https://syamaydev.github.io/SI-MAUNG/",
   "scripts": {
@@ -11,9 +11,14 @@
     "test": "node --test \"src/**/*.test.js\" \"api/**/*.test.js\"",
     "preview": "vite preview",
     "build:ghpages": "vite build --mode ghpages",
-    "deploy": "npm run build:ghpages && gh-pages-clean && gh-pages -d dist --dotfiles --nojekyll --remove \"{**/*,.*}\" -m \"Deploy SI-MAUNG\""
+    "deploy": "npm run build:ghpages && gh-pages-clean && gh-pages -d dist --dotfiles --nojekyll --remove \"{**/*,.*}\" -m \"Deploy SI-MAUNG\"",
+    "android:build": "node scripts/android-build.mjs",
+    "android:debug": "node scripts/android-build.mjs --debug"
   },
   "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.3",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
     "@supabase/supabase-js": "^2.110.8",
@@ -25,6 +30,7 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.5.3",
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

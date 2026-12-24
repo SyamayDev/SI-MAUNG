@@ -16,6 +16,10 @@ import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { FinanceProvider } from "./context/FinanceContext.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";
+import { isNativeApp } from "./lib/native.js";
+
+// Android app only: back button and system bars (never downloaded by the website).
+if (isNativeApp) import("./lib/nativeApp.js");
 
 const root = createRoot(document.getElementById("root"));
 

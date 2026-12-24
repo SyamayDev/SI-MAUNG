@@ -12,6 +12,7 @@ import LandingMenu from "../components/layouts/LandingMenu";
 import ChapterRail, { Chapter, Deck, Kicker, Step, StepDots } from "../components/story/ChapterRail";
 import ParsePreview from "../components/story/ParsePreview";
 import Logo from "../components/ui/Logo";
+import { ApkDownloadLink } from "../components/ui/AndroidApp";
 import { startStory } from "../lib/scrollStory";
 import { setScene } from "../lib/sceneStore";
 
@@ -76,6 +77,9 @@ export default function Landing() {
               <LogIn size={19} aria-hidden="true" /> Sudah punya akun
             </Link>
           </div>
+          <p className="hero__note reveal" style={{ "--i": 4 }}>
+            <ApkDownloadLink />
+          </p>
         </Chapter>
 
         <Chapter index={1} steps={2} labelledBy="l-voice" className="on-stage">

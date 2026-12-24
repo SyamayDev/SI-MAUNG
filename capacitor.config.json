@@ -1,0 +1,18 @@
+{
+  "appId": "io.github.syamaydev.simaung",
+  "appName": "SI-MAUNG",
+  "webDir": "dist-native",
+  "backgroundColor": "#0d1436",
+  "appendUserAgent": "SI-MAUNG-Android",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "auto",
+      "style": "DARK"
+    }
+  }
+}

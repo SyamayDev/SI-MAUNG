@@ -889,3 +889,12 @@
     font-size: 1.42rem;
   }
 }
+
+/* Landing: APK download under the hero buttons (comfortable tap target). */
+.apk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  font-size: var(--fs-sm);
+}

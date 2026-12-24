@@ -1,3 +1,5 @@
+import { publicWebUrl } from "./native";
+
 // Public client configuration (bundled into the browser by design).
 // Data access is protected by Row Level Security, not by hiding this key.
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -34,8 +36,13 @@ export function getSupabase() {
   return clientPromise;
 }
 
-/** Absolute URL of an app route, respecting the deployment base path (/SI-MAUNG/). */
+/**
+ * Absolute URL of an app route, respecting the deployment base path (/SI-MAUNG/).
+ * In the Android app it points at the public website instead: e-mail links are
+ * opened by the phone's browser, which cannot reach the app's https://localhost.
+ */
 export function appUrl(path = "") {
+  if (publicWebUrl) return `${publicWebUrl}${path.replace(/^\//, "")}`;
   const base = import.meta.env.BASE_URL || "/";
   return `${window.location.origin}${base}${path.replace(/^\//, "")}`;
 }
