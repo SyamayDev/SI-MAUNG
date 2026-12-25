@@ -1,7 +1,7 @@
 {
   "name": "si-maung",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "homepage": "https://syamaydev.github.io/SI-MAUNG/",
   "scripts": {
@@ -19,6 +19,7 @@
     "@capacitor/android": "8.5.3",
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.5.3",
+    "@capacitor/local-notifications": "8.3.2",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
     "@supabase/supabase-js": "^2.110.8",

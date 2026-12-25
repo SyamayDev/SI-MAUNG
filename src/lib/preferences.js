@@ -3,11 +3,14 @@
  *   scene3d       "auto" | "off"  — whether the 3D MAUNG scene may load
  *   voiceAutoSave boolean         — save voice/text drafts without review when
  *                                   the parser reports no issues (default off)
+ *   hideBalance   boolean         — mask the amounts on the dashboard's first screen
+ *   reminder      boolean         — Android app: daily "sudah catat hari ini?" reminder
+ *   reminderTime  "HH:MM"         — when that reminder comes (default 20:00)
  */
 import { useSyncExternalStore } from "react";
 
 const KEY = "simaung:prefs";
-const DEFAULTS = { scene3d: "auto", voiceAutoSave: false };
+const DEFAULTS = { scene3d: "auto", voiceAutoSave: false, hideBalance: false, reminder: false, reminderTime: "20:00" };
 const listeners = new Set();
 
 function read() {
@@ -34,11 +37,11 @@ export function setPreference(key, value) {
   listeners.forEach((l) => l());
 }
 
-function subscribe(listener) {
+export function subscribePreferences(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
 export function usePreferences() {
-  return useSyncExternalStore(subscribe, getPreferences, () => DEFAULTS);
+  return useSyncExternalStore(subscribePreferences, getPreferences, () => DEFAULTS);
 }

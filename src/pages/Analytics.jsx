@@ -7,6 +7,8 @@ import Segmented from "../components/ui/Segmented";
 import Button from "../components/ui/Button";
 import EmptyState from "../components/ui/EmptyState";
 import CategoryIcon from "../components/ui/CategoryIcon";
+import BudgetPanel from "../components/budget/BudgetPanel";
+import { useHashScroll } from "../hooks/useHashScroll";
 import { addMonths, startOfMonth, toLocalISODate } from "../lib/finance/dates";
 import { buildInsights, categoryBreakdown, inRange, monthlySeries, totals } from "../lib/finance/summary";
 import { categoryColor } from "../lib/finance/categories";
@@ -59,6 +61,7 @@ export default function Analytics() {
   const monthsWithData = series.filter((r) => r.income || r.expense).length;
   const loading = txStatus === "loading" || txStatus === "idle";
   const periodLabel = `${formatDate(from)} – ${formatDate(to)}`;
+  useHashScroll(txStatus === "ready"); // "/analytics#anggaran" from a budget notice or the assistant
 
   return (
     <div className="page">
@@ -70,6 +73,8 @@ export default function Analytics() {
         </div>
         <Segmented label="Rentang waktu" value={range} onChange={setRange} options={RANGES} />
       </header>
+
+      {txStatus === "ready" && <BudgetPanel transactions={transactions} />}
 
       {txStatus === "error" ? (
         <div className="callout callout--error" role="alert">

@@ -1,0 +1,255 @@
+{
+  "music": {
+    "title": "Uang Bergerak — Android (orisinal, 30 dtk)",
+    "bpm": 120,
+    "meter": "4/4",
+    "key": "G mayor, naik ke A mayor di bar 9",
+    "bars": 15,
+    "structure": [
+      {
+        "bar": 0,
+        "time": 0,
+        "section": "drop0",
+        "chords": "C",
+        "hook": "brass"
+      },
+      {
+        "bar": 1,
+        "time": 2,
+        "section": "drop0",
+        "chords": "D",
+        "hook": "brass"
+      },
+      {
+        "bar": 2,
+        "time": 4,
+        "section": "verse",
+        "chords": "Bm",
+        "hook": "—"
+      },
+      {
+        "bar": 3,
+        "time": 6,
+        "section": "verse",
+        "chords": "Em",
+        "hook": "—"
+      },
+      {
+        "bar": 4,
+        "time": 8,
+        "section": "breakdown",
+        "chords": "C D",
+        "hook": "—"
+      },
+      {
+        "bar": 5,
+        "time": 10,
+        "section": "build",
+        "chords": "Bm Em",
+        "hook": "—"
+      },
+      {
+        "bar": 6,
+        "time": 12,
+        "section": "dropA",
+        "chords": "C",
+        "hook": "brass"
+      },
+      {
+        "bar": 7,
+        "time": 14,
+        "section": "dropA",
+        "chords": "D",
+        "hook": "brass"
+      },
+      {
+        "bar": 8,
+        "time": 16,
+        "section": "dropA",
+        "chords": "Bm",
+        "hook": "brass"
+      },
+      {
+        "bar": 9,
+        "time": 18,
+        "section": "lift",
+        "chords": "C (+2)",
+        "hook": "brass"
+      },
+      {
+        "bar": 10,
+        "time": 20,
+        "section": "lift",
+        "chords": "D (+2)",
+        "hook": "brass"
+      },
+      {
+        "bar": 11,
+        "time": 22,
+        "section": "recap",
+        "chords": "Bm (+2)",
+        "hook": "—"
+      },
+      {
+        "bar": 12,
+        "time": 24,
+        "section": "outro",
+        "chords": "C (+2)",
+        "hook": "brass"
+      },
+      {
+        "bar": 13,
+        "time": 26,
+        "section": "outro",
+        "chords": "C D (+2)",
+        "hook": "brass"
+      },
+      {
+        "bar": 14,
+        "time": 28,
+        "section": "final",
+        "chords": "G (+2)",
+        "hook": "—"
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "time": 0.45,
+      "scene": "H",
+      "sfx": "hop",
+      "gain": 0.55,
+      "description": "MAUNG mendarat",
+      "duration": 0.6
+    },
+    {
+      "time": 1.95,
+      "scene": "H",
+      "sfx": "whoosh",
+      "gain": 0.45,
+      "description": "ponsel naik",
+      "duration": 0.6
+    },
+    {
+      "time": 5,
+      "scene": "I",
+      "sfx": "panel",
+      "gain": 0.45,
+      "description": "popup terangkat",
+      "duration": 0.45
+    },
+    {
+      "time": 6,
+      "scene": "I",
+      "sfx": "tap",
+      "gain": 0.8,
+      "description": "ketuk Unduh APK",
+      "duration": 0.12
+    },
+    {
+      "time": 7.2,
+      "scene": "I",
+      "sfx": "saved",
+      "gain": 0.6,
+      "description": "aplikasi terbuka",
+      "duration": 1.8
+    },
+    {
+      "time": 9,
+      "scene": "V",
+      "sfx": "micOn",
+      "gain": 0.7,
+      "description": "mikrofon aktif",
+      "duration": 1.2
+    },
+    {
+      "time": 10,
+      "scene": "V",
+      "sfx": "digits",
+      "gain": 0.45,
+      "description": "kalimat terbaca",
+      "duration": 1.4
+    },
+    {
+      "time": 11.75,
+      "scene": "V",
+      "sfx": "tap",
+      "gain": 0.75,
+      "description": "ketuk Simpan",
+      "duration": 0.12
+    },
+    {
+      "time": 12.05,
+      "scene": "A",
+      "sfx": "saved",
+      "gain": 0.75,
+      "description": "Tercatat!",
+      "duration": 1.8
+    },
+    {
+      "time": 13,
+      "scene": "A",
+      "sfx": "progress",
+      "gain": 0.5,
+      "description": "peringatan anggaran",
+      "duration": 2
+    },
+    {
+      "time": 14.6,
+      "scene": "A",
+      "sfx": "panel",
+      "gain": 0.4,
+      "description": "anggaran terangkat",
+      "duration": 0.45
+    },
+    {
+      "time": 19,
+      "scene": "R",
+      "sfx": "qrA",
+      "gain": 0.55,
+      "description": "notifikasi pengingat",
+      "duration": 2.4
+    },
+    {
+      "time": 20,
+      "scene": "R",
+      "sfx": "tap",
+      "gain": 0.75,
+      "description": "ketuk notifikasi",
+      "duration": 0.12
+    },
+    {
+      "time": 22.44,
+      "scene": "X",
+      "sfx": "whoosh",
+      "gain": 0.3,
+      "description": "rekap 2",
+      "duration": 0.35
+    },
+    {
+      "time": 22.94,
+      "scene": "X",
+      "sfx": "whoosh",
+      "gain": 0.3,
+      "description": "rekap 3",
+      "duration": 0.35
+    },
+    {
+      "time": 23.95,
+      "scene": "C",
+      "sfx": "whoosh",
+      "gain": 0.45,
+      "description": "layar akhir",
+      "duration": 0.65
+    },
+    {
+      "time": 24.5,
+      "scene": "C",
+      "sfx": "qrA",
+      "gain": 0.6,
+      "description": "kode QR muncul",
+      "duration": 2.4
+    }
+  ],
+  "voice": "Tidak ada. Tidak ada narasi, TTS, rekaman suara, atau sampel vokal di dalam pipeline."
+}

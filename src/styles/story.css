@@ -360,6 +360,25 @@
   container-type: inline-size;
 }
 
+/* "Saldo tercatat" + the eye that hides the amounts (shoulder-surfing on the first screen) */
+.hero__balance-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-6);
+}
+.hero__balance-row .hero__balance-label {
+  margin-top: 0;
+}
+.hero__privacy {
+  margin-block: -8px;
+  color: var(--c-on-stage-mute);
+}
+.hero__balance.is-hidden {
+  letter-spacing: -0.06em;
+  color: var(--c-on-stage-mute);
+}
+
 .hero__balance {
   margin-top: var(--sp-1);
   font-size: clamp(2rem, 1.6rem + 4vw, 4.4rem);
@@ -805,7 +824,8 @@
 }
 
 @media (max-width: 1023px) {
-  .hero__balance-label {
+  .hero__balance-label,
+  .hero__balance-row {
     margin-top: var(--sp-4);
   }
 

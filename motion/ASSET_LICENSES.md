@@ -17,3 +17,10 @@ No stock footage, stock music or third-party song recordings are used.
 | Tooling | FFmpeg (`ffmpeg-static`), ffprobe, puppeteer-core, Vite, pngjs, spessasynth_core | npm packages (see `package.json`) | Respective open-source licences; used to build the video, not distributed in it |
 
 The sound bank (`GeneralUser-GS.sf2`, about 31 MB) is downloaded to `.tools/soundfonts/`, which is git-ignored, from the author's repository: https://github.com/mrbumpy409/GeneralUser-GS. The README has the exact command.
+
+## Film 30 detik “SI-MAUNG kini hadir di Android”
+
+- **Musik**: “Uang Bergerak — Android”, aransemen orisinal 30 dtk (`src/audio/score-android.js`) dari komposisi proyek sendiri, dimainkan bank suara GeneralUser GS lewat spessasynth_core — sama dengan reel di atas. Tanpa vokal, tanpa loop/rekaman pihak ketiga.
+- **Efek suara**: disintesis di kode (`src/audio/sfx.js`), cue di `src/audio/cues-android.js`.
+- **Layar UI**: tangkapan aplikasi Android SI-MAUNG asli di emulator (`scripts/capture-android.mjs`) dengan data demo fiktif (“Rani”); notifikasi pengingat adalah notifikasi Android asli dari aplikasi. Popup situs dari build produksi SI-MAUNG.
+- **Narasi/voice-over**: tidak ada.

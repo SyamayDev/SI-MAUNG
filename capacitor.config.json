@@ -13,6 +13,10 @@
       "insetsHandling": "native",
       "initialViewportFitValueHint": "auto",
       "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_simaung",
+      "iconColor": "#F2A516"
     }
   }
 }

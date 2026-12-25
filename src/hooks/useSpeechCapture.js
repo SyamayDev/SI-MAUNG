@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { isNativeApp } from "../lib/native";
-import { NativeRecognition } from "../lib/nativeSpeech";
+import { micPermission, NativeRecognition, openAppSettings, requestMicPermission } from "../lib/nativeSpeech";
 
 // The Android app's WebView has no Web Speech API; it uses the native recognizer instead.
 const Recognition =
@@ -13,7 +13,7 @@ const ERRORS = {
   "not-allowed": [
     "denied",
     isNativeApp
-      ? "Izin mikrofon ditolak. Aktifkan di Pengaturan HP → Aplikasi → SI-MAUNG → Izin → Mikrofon, atau ketik transaksinya."
+      ? "SI-MAUNG belum diizinkan memakai mikrofon. Ketuk “Izinkan mikrofon” di bawah, atau ketik transaksinya."
       : "Izin mikrofon ditolak. Aktifkan izin mikrofon untuk situs ini di pengaturan browser, atau ketik transaksinya.",
   ],
   "service-not-allowed": ["denied", "Browser tidak mengizinkan layanan pengenalan suara di halaman ini. Silakan ketik transaksinya."],
@@ -136,6 +136,43 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
     }
   }, [lang]);
 
+  /**
+   * Android app: get the microphone permission without sending the user through settings
+   * menus — the permission dialog again when Android still allows it, otherwise SI-MAUNG's
+   * own permission page. Starts listening as soon as the permission is there.
+   */
+  const fixPermission = useCallback(async () => {
+    if (!isNativeApp) return;
+    try {
+      let mic = await micPermission();
+      if (mic !== "granted" && mic !== "denied") mic = await requestMicPermission();
+      if (mic === "granted") {
+        start();
+        return;
+      }
+      await openAppSettings();
+    } catch {
+      setError("Buka Pengaturan HP → Aplikasi → SI-MAUNG → Izin, lalu nyalakan Mikrofon.");
+    }
+  }, [start]);
+
+  // Back from Android settings with the permission switched on: ready to listen again.
+  useEffect(() => {
+    if (!isNativeApp || state !== "denied") return;
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      micPermission()
+        .then((mic) => {
+          if (mic !== "granted") return;
+          setError("");
+          setState("idle");
+        })
+        .catch(() => {});
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [state]);
+
   const reset = useCallback(() => {
     abort();
     setTranscript("");
@@ -156,5 +193,5 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
     []
   );
 
-  return { state, transcript, error, start, stop, abort, reset, supported: speechSupported };
+  return { state, transcript, error, start, stop, abort, reset, fixPermission, canFixPermission: isNativeApp, supported: speechSupported };
 }

@@ -16,7 +16,11 @@ import { join } from "node:path";
 import { writeFileSync } from "node:fs";
 import { MOTION, ensureDir, log, writeJson } from "./lib/common.mjs";
 import { openComposition } from "./lib/composition.mjs";
-import { FRAMES, FPS } from "../src/timeline.js";
+import * as REEL from "../src/timeline.js";
+import * as ANDROID from "../src/timeline-android.js";
+
+const android = process.argv.includes("--android");
+const { FRAMES, FPS } = android ? ANDROID : REEL;
 
 const step = Number(process.argv[process.argv.indexOf("--step") + 1]) || 2;
 const SAFE = { x0: 56, x1: 1024, y0: 210, y1: 1560 };
@@ -39,7 +43,7 @@ function allowed(a, b) {
   return false;
 }
 
-const comp = await openComposition();
+const comp = await openComposition({ page: android ? "android.html" : "" });
 const issues = new Map(); // key → { kind, a, b, frames: [] }
 const add = (kind, a, b, f, detail) => {
   const key = `${kind}|${a}|${b ?? ""}`;
@@ -99,7 +103,7 @@ const ranges = (frames) => {
 };
 const list = [...issues.values()].map((x) => ({ ...x, count: x.frames.length, when: ranges(x.frames), frames: undefined }));
 const QA = ensureDir(join(MOTION, "qa"));
-writeJson(join(QA, "layout-report.json"), { generated: new Date().toISOString(), framesChecked: checked, step, safeArea: SAFE, issues: list });
+writeJson(join(QA, android ? "android-layout-report.json" : "layout-report.json"), { generated: new Date().toISOString(), framesChecked: checked, step, safeArea: SAFE, issues: list });
 const md = [
   "# Layout QA — tabrakan, area aman, terpotong",
   "",
@@ -109,7 +113,7 @@ const md = [
   ...list.map((x) => `| ${x.kind} | ${x.a} | ${x.b ?? "—"} | ${x.when.join(", ")} | ${x.detail} |`),
   "",
 ];
-writeFileSync(join(QA, "layout-report.md"), md.join("\n"), "utf8");
+writeFileSync(join(QA, android ? "android-layout-report.md" : "layout-report.md"), md.join("\n"), "utf8");
 for (const x of list) console.log(`✘ ${x.kind}: ${x.a}${x.b ? ` × ${x.b}` : ""} @ ${x.when.join(", ")} — ${x.detail}`);
 log("layout", `${checked} frame, ${list.length} temuan`);
 if (list.length) process.exitCode = 1;

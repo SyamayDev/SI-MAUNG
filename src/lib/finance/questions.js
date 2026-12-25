@@ -11,6 +11,7 @@ import { formatDate, formatPercent, formatRupiah, formatSigned } from "./format.
 import { normalizeText } from "./text.js";
 import { detectCategory } from "./classify.js";
 import { categoryLabel } from "./categories.js";
+import { budgetStatus, hasBudget, normalizeBudget } from "./budget.js";
 
 export const SUPPORTED_QUESTIONS = [
   "Berapa saldo saya?",
@@ -22,6 +23,7 @@ export const SUPPORTED_QUESTIONS = [
   "Rata-rata pengeluaran per hari bulan ini?",
   "Bulan ini lebih boros dari bulan lalu?",
   "Bagaimana progres tabungan saya?",
+  "Sisa anggaran bulan ini berapa?",
 ];
 
 /* ------------------------------------------------------------ text helpers */
@@ -45,6 +47,8 @@ const GREETING_RE = /^(?:(?:halo+|hallo+|helo+|hai+|hi+|hey+|hei+|pagi|siang|sor
 const THANKS_RE = /\b(terima ?kasih|makasih|makasi|thanks|thank you|thx|tengkyu|nuhun|matur nuwun)\b/;
 const HELP_RE = /\b(bisa apa|bisa ngapain|bantuan|help|cara pakai|cara pake|caranya|kamu siapa|siapa kamu|apa itu maung|fitur|contoh pertanyaan)\b/;
 const ADVICE_RE = /\b(saran|tips|nasihat|nasehat|rekomendasi|investasi|saham|kripto|crypto|reksadana|pinjol|utang|hutang)\b/;
+const BUDGET_RE = /\b(anggaran|budget|bujet|budjet|jatah|batas belanja|batas pengeluaran|limit)\b/;
+const BUDGET_LINK = { to: "/analytics#anggaran", label: "Lihat anggaran" };
 
 /* ----------------------------------------------------------------- periods */
 
@@ -159,10 +163,10 @@ const HELP_ANSWER = {
 
 /**
  * @param {string} input
- * @param {{ transactions?: object[], goals?: object[], now?: Date }} options
- * @returns {{ handled: boolean, answer: string, basis?: string, items?: string[], kind?: string }}
+ * @param {{ transactions?: object[], goals?: object[], budget?: object, now?: Date }} options
+ * @returns {{ handled: boolean, answer: string, basis?: string, items?: string[], kind?: string, link?: object }}
  */
-export function answerQuestion(input, { transactions = [], goals = [], now = new Date() } = {}) {
+export function answerQuestion(input, { transactions = [], goals = [], budget = null, now = new Date() } = {}) {
   const raw = stripSuffixes(normalizeText(input));
   const greeting = GREETING_RE.exec(raw);
   const text = raw.slice(greeting ? greeting[0].length : 0).trim();
@@ -173,6 +177,41 @@ export function answerQuestion(input, { transactions = [], goals = [], now = new
   if (HELP_RE.test(text)) return { ...HELP_ANSWER, answer: hello + HELP_ANSWER.answer };
 
   const answer = (a) => ({ handled: true, ...a, answer: hello + a.answer });
+
+  // Monthly budget (lib/finance/budget.js)
+  if (BUDGET_RE.test(text)) {
+    const b = normalizeBudget(budget);
+    if (!hasBudget(b)) {
+      return answer({
+        answer: "Kamu belum mengatur anggaran bulanan. Atur di Analitik → Anggaran: batas total per bulan, per kategori, atau keduanya.",
+        kind: "budget",
+        link: { to: "/analytics#anggaran", label: "Atur anggaran" },
+      });
+    }
+    const status = budgetStatus(transactions, b, now);
+    const describe = (label, l) =>
+      l.state === "over"
+        ? `${label} ${status.label}: terpakai ${formatRupiah(l.spent)} dari ${formatRupiah(l.limit)}, terlampaui ${formatRupiah(-l.remaining)}.`
+        : `${label} ${status.label}: terpakai ${formatRupiah(l.spent)} dari ${formatRupiah(l.limit)} (${formatPercent(l.ratio)}). Sisa ${formatRupiah(l.remaining)}${l.perDay > 0 ? `, sekitar ${formatRupiah(l.perDay)} per hari untuk ${status.daysLeft} hari lagi` : ""}.`;
+    const basis = `${status.expenseCount} pengeluaran ${status.label}`;
+    const topic = detectTopic(text.replace(BUDGET_RE, " ").replace(/\s+/g, " ").trim(), "expense");
+    if (topic?.kind === "category") {
+      const line = status.categories.find((c) => c.category === topic.value);
+      if (!line) {
+        const spent = totals(inRange(transactions, status.from, status.to).filter((t) => t.category === topic.value)).expense;
+        return answer({ answer: `Belum ada anggaran khusus untuk ${topic.label}. Pengeluarannya ${status.label} sejauh ini ${formatRupiah(spent)}.`, kind: "budget", link: BUDGET_LINK });
+      }
+      return answer({ answer: describe(`Anggaran ${line.label}`, line), basis, kind: "budget", link: BUDGET_LINK });
+    }
+    const listed = status.total ? status.categories.filter((c) => c.state !== "ok") : status.categories;
+    return answer({
+      answer: status.total ? describe("Anggaran", status.total) : `Anggaran per kategori ${status.label}:`,
+      items: listed.slice(0, 5).map((c) => `${c.label}: ${formatPercent(c.ratio)} terpakai (${c.state === "over" ? `lewat ${formatRupiah(-c.remaining)}` : `sisa ${formatRupiah(c.remaining)}`})`),
+      basis,
+      kind: "budget",
+      link: BUDGET_LINK,
+    });
+  }
 
   // Savings goals
   if (/\b(tabungan|nabung|menabung|celengan|target|tujuan)\b/.test(text)) {

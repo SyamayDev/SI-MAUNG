@@ -359,6 +359,11 @@
   font-weight: 750;
 }
 
+.result-summary__export {
+  margin-left: auto;
+  font-size: var(--fs-sm);
+}
+
 .tx-group {
   padding-top: var(--sp-3);
   padding-bottom: var(--sp-2);

@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         // Plugin lokal harus didaftarkan sebelum bridge dibuat.
         registerPlugin(SpeechPlugin.class);
         registerPlugin(SystemColorsPlugin.class);
+        registerPlugin(FilesPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

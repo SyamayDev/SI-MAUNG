@@ -52,3 +52,9 @@ export async function deleteTransaction(userId, id) {
   if (!result.error && !result.data?.length) return { data: null, error: { message: "not-found", code: "NOT_FOUND" } };
   return result;
 }
+
+/** Deletes every transaction of this user (RLS allows only their own rows). */
+export async function deleteAllTransactions(userId) {
+  const supabase = await getSupabase();
+  return supabase.from(TABLE).delete().eq("user_id", userId).select("id");
+}

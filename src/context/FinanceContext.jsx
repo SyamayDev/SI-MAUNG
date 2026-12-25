@@ -3,6 +3,7 @@ import { useAuth } from "./AuthContext";
 import {
   addGoal,
   addTransaction,
+  adjustBalance,
   bindUser,
   contributeGoal,
   editGoal,
@@ -10,6 +11,7 @@ import {
   financeStore,
   loadGoals,
   loadTransactions,
+  removeAllTransactions,
   removeGoal,
   removeTransaction,
 } from "../lib/financeStore";
@@ -27,6 +29,8 @@ const actions = {
   addTransaction,
   editTransaction,
   removeTransaction,
+  removeAllTransactions,
+  adjustBalance,
   refreshTransactions: loadTransactions,
   addGoal,
   editGoal,

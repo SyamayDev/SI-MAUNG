@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Keyboard, Mic, MicOff, PencilLine, RotateCcw, Send, ShieldCheck, Sparkles } from "lucide-react";
+import { CheckCircle2, Keyboard, Mic, MicOff, PencilLine, Repeat2, RotateCcw, Send, ShieldCheck, Sparkles } from "lucide-react";
 import Dialog from "../ui/Dialog";
 import Button from "../ui/Button";
 import TransactionEditor from "../transactions/TransactionEditor";
@@ -13,6 +13,10 @@ import { formatDate, formatSigned } from "../../lib/finance/format";
 import { usePreferences } from "../../lib/preferences";
 import { setMood } from "../../lib/sceneStore";
 import { isAIParserEnabled, parseWithAI } from "../../services/aiService";
+import { answerGuide, GUIDE_OVER_TRANSACTION } from "../../lib/finance/guide";
+import { frequentTemplates } from "../../lib/finance/frequent";
+import { formatCompactRupiah } from "../../lib/finance/format";
+import { useFinance } from "../../context/FinanceContext";
 import { useToast } from "../../context/ToastContext";
 import { asset } from "../../lib/assets";
 import { isNativeApp } from "../../lib/native";
@@ -49,6 +53,8 @@ export default function CaptureSheet({ open, request, onClose }) {
   const [processing, setProcessing] = useState(false);
   const [undoing, setUndoing] = useState(false);
   const textRef = useRef(null);
+  const { transactions } = useFinance();
+  const templates = useMemo(() => (isEdit ? [] : frequentTemplates(transactions)), [transactions, isEdit]);
 
   const handleSentence = useCallback(
     async (sentence, channel) => {
@@ -76,6 +82,13 @@ export default function CaptureSheet({ open, request, onClose }) {
       }
       setProcessing(false);
 
+      // "cara mengosongkan saldo", "hapus semua transaksi": a how-to, answered here with a link.
+      const guide = answerGuide(text, { native: isNativeApp });
+      if (guide && (result.intent !== "transaction" || GUIDE_OVER_TRANSACTION.has(guide.kind))) {
+        setMood("idle");
+        setNotice({ kind: "info", text: [guide.answer, ...(guide.items || [])].join(" "), link: guide.link || { to: "/ai", state: { question: text }, label: "Tanya Asisten" } });
+        return;
+      }
       if (result.intent === "question") {
         setMood("idle");
         setNotice({ kind: "info", text: "Itu terdengar seperti pertanyaan. Asisten MAUNG bisa menjawab pertanyaan tentang catatanmu.", link: { to: "/ai", state: { question: text }, label: "Tanya Asisten" } });
@@ -230,6 +243,11 @@ export default function CaptureSheet({ open, request, onClose }) {
                   {speech.error}
                 </p>
               )}
+              {speech.state === "denied" && speech.canFixPermission && (
+                <Button variant="amber" onClick={speech.fixPermission}>
+                  <Mic size={16} aria-hidden="true" /> Izinkan mikrofon
+                </Button>
+              )}
             </div>
           ) : (
             <p className="callout callout--warn">
@@ -266,6 +284,31 @@ export default function CaptureSheet({ open, request, onClose }) {
               </Button>
             </div>
           </form>
+
+          {templates.length > 0 && (
+            <div className="capture__frequent">
+              <p className="field__label">
+                <Repeat2 size={15} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /> Sering kamu catat
+              </p>
+              <div className="capture__examples">
+                {templates.map((t) => (
+                  <button
+                    key={`${t.type}|${t.category}|${t.description}|${t.amount}`}
+                    type="button"
+                    className="chip chip--template"
+                    onClick={() => {
+                      // Fills the form for today; the user still reviews and saves it.
+                      setParsed({ draft: { ...emptyDraft(t.type), amount: t.amount, category: t.category, description: t.description }, review: {}, choices: [], source: "manual", heard: "", channel: "manual" });
+                      setStage("review");
+                    }}
+                    aria-label={`Catat lagi: ${t.description}, ${formatCompactRupiah(t.amount)}, hari ini`}
+                  >
+                    {t.description} · {formatCompactRupiah(t.amount)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="capture__examples" aria-label="Contoh kalimat">
             {EXAMPLE_PHRASES.map((p) => (

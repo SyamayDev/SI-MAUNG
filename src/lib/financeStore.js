@@ -8,6 +8,8 @@ import * as tx from "../services/transactionService";
 import * as savings from "../services/savingsService";
 import { toUserMessage } from "./errors";
 import { cue } from "./sceneStore";
+import { balanceAdjustment } from "./finance/adjust";
+import { totals } from "./finance/summary";
 
 const listeners = new Set();
 let state = {
@@ -106,6 +108,25 @@ export async function removeTransaction(id) {
   if (error && !notFound(error)) return { error: toUserMessage(error, "Transaksi gagal dihapus.") };
   set({ transactions: state.transactions.filter((t) => t.id !== id) });
   return { data: true };
+}
+
+/** "Hapus semua transaksi": the balance becomes Rp0 and the history is gone (goals stay). */
+export async function removeAllTransactions() {
+  if (!state.userId) return { error: "Anda belum masuk." };
+  const { error } = await tx.deleteAllTransactions(state.userId);
+  if (error) {
+    loadTransactions(); // some rows may be gone already
+    return { error: toUserMessage(error, "Transaksi gagal dihapus.") };
+  }
+  set({ transactions: [] });
+  return { data: true };
+}
+
+/** "Sesuaikan saldo": records the difference to `target` as one "Penyesuaian saldo" transaction. */
+export async function adjustBalance(target) {
+  const adjustment = balanceAdjustment(totals(state.transactions).net, target);
+  if (!adjustment) return { data: null };
+  return addTransaction(adjustment, "manual");
 }
 
 /* ---------- savings goals ---------- */

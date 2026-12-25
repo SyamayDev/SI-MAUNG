@@ -1,7 +1,7 @@
 ﻿import { useMemo, useState } from "react";
 import { useMediaQuery } from "../hooks/useResponsive";
 import { useSearchParams } from "react-router-dom";
-import { Mic, PenLine, RefreshCw, Search, X } from "lucide-react";
+import { Download, Mic, PenLine, RefreshCw, Search, X } from "lucide-react";
 import { useFinance } from "../context/FinanceContext";
 import { useModal } from "../context/ModalContext";
 import { useToast } from "../context/ToastContext";
@@ -16,6 +16,7 @@ import { CATEGORIES } from "../lib/finance/categories";
 import { addMonths, endOfMonth, startOfMonth, toLocalISODate } from "../lib/finance/dates";
 import { formatDate, formatRupiah, formatSigned } from "../lib/finance/format";
 import { totals } from "../lib/finance/summary";
+import { useCsvExport } from "../hooks/useCsvExport";
 
 const PERIODS = [
   { value: "this-month", label: "Bulan ini" },
@@ -61,6 +62,7 @@ export default function Transactions() {
   const wide = useMediaQuery("(min-width: 768px)");
   const [moreOpen, setMoreOpen] = useState(null); // null = follow screen size
   const [deleting, setDeleting] = useState(false);
+  const csv = useCsvExport();
 
   // The search box keeps its own state (URL updates are async; typing must never lose characters).
   const [q, setQ] = useState(() => params.get("q") || "");
@@ -229,6 +231,9 @@ export default function Transactions() {
             <span className="text-income num">{formatSigned(sum.income, "income")}</span>
             <span className="text-expense num">{formatSigned(sum.expense, "expense")}</span>
             <span className="num">Selisih {formatRupiah(sum.net)}</span>
+            <button type="button" className="link-btn result-summary__export" onClick={() => csv.exportCsv(filtered, filtersActive ? "-riwayat" : "")} disabled={csv.busy}>
+              <Download size={14} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /> Unduh CSV
+            </button>
           </p>
           <div className="stack">
             {groups.map((g) => (

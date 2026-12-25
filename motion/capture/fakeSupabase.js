@@ -17,6 +17,16 @@ const scenario = (() => {
   }
 })();
 
+// "demo:budget" = "on": Rani has a monthly budget (the Android-update film shows it).
+const withBudget = (() => {
+  try {
+    return localStorage.getItem("demo:budget") === "on";
+  } catch {
+    return false;
+  }
+})();
+export const DEMO_BUDGET = { total: 2_500_000, categories: { food: 300_000, transportation: 200_000, shopping: 200_000, bills: 1_200_000 } };
+
 const db = {
   transactions: demoTransactions({ includeVoiceDemo: scenario !== "pre-voice" }).map((r) => ({ ...r })),
   savings_goals: DEMO_GOALS.map((g) => ({ ...g })),
@@ -26,7 +36,7 @@ const db = {
 const session = {
   access_token: "demo",
   token_type: "bearer",
-  user: { id: DEMO_USER.id, email: DEMO_USER.email, user_metadata: { full_name: DEMO_USER.full_name } },
+  user: { id: DEMO_USER.id, email: DEMO_USER.email, user_metadata: { full_name: DEMO_USER.full_name, ...(withBudget ? { budget: DEMO_BUDGET } : {}) } },
 };
 
 let nextId = 1;
@@ -128,7 +138,12 @@ const client = {
       return { data: { subscription: { unsubscribe: () => listeners.delete(cb) } } };
     },
     signOut: () => delay({ error: null }),
-    updateUser: (changes) => delay({ data: { user: { ...session.user, ...changes } }, error: null }),
+    // Like Supabase: `data` merges into user_metadata and USER_UPDATED reaches every listener.
+    updateUser(changes) {
+      if (changes?.data) session.user = { ...session.user, user_metadata: { ...session.user.user_metadata, ...changes.data } };
+      setTimeout(() => listeners.forEach((cb) => cb("USER_UPDATED", session)), 0);
+      return delay({ data: { user: session.user }, error: null });
+    },
     signInWithPassword: () => delay({ error: null }),
     signUp: () => delay({ data: { session }, error: null }),
     resetPasswordForEmail: () => delay({ error: null }),

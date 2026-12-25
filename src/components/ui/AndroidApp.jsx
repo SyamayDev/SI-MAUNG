@@ -1,24 +1,7 @@
 import { useEffect, useState } from "react";
 import { Download, RefreshCw, Smartphone } from "lucide-react";
-import { androidInfoUrl, apkUrl, isNativeApp, publicWebUrl } from "../../lib/native";
-
-/** Version info written next to the APK by scripts/android-build.mjs; null while loading or when missing. */
-function useApkInfo() {
-  const [info, setInfo] = useState(null);
-  useEffect(() => {
-    let alive = true;
-    fetch(androidInfoUrl, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => alive && json?.versionCode && setInfo(json))
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return info;
-}
-
-const mb = (bytes) => `${(bytes / 1048576).toFixed(1).replace(".", ",")} MB`;
+import { apkUrl, isNativeApp, publicWebUrl } from "../../lib/native";
+import { formatMB as mb, useApkInfo } from "../../hooks/useApkInfo";
 
 /** Landing page: a plain link, so the website pays nothing for it. */
 export function ApkDownloadLink({ className = "" }) {

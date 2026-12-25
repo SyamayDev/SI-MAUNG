@@ -90,3 +90,16 @@ test("a period question without an amount is not mistaken for a transaction", ()
   }
   assert.equal(parseTransactionText("beli kopi 20 ribu hari ini", { now: NOW }).intent, "transaction");
 });
+
+test("budget questions answer from the saved budget", () => {
+  const budget = { total: 400_000, categories: { food: 50_000 } };
+  const r = ask("sisa anggaran bulan ini berapa?", { budget });
+  assert.equal(r.kind, "budget");
+  // October 2026 expenses so far: 25.000 + 20.000 + 150.000 = 195.000; 12 days left including the 20th
+  assert.match(r.answer, /^Anggaran Oktober 2026: terpakai Rp\s?195\.000 dari Rp\s?400\.000 \(49%\)\. Sisa Rp\s?205\.000, sekitar Rp\s?17\.083 per hari untuk 12 hari lagi\.$/);
+  assert.deepEqual(r.items, ["Makanan & Minuman: 90% terpakai (sisa Rp\u00a05.000)"]);
+  assert.equal(r.link.to, "/analytics#anggaran");
+  assert.match(ask("anggaran makan masih berapa", { budget }).answer, /^Anggaran Makanan & Minuman Oktober 2026: terpakai Rp\s?45\.000 dari Rp\s?50\.000/);
+  assert.match(ask("anggaran transportasi", { budget }).answer, /^Belum ada anggaran khusus untuk Transportasi/);
+  assert.match(ask("sisa anggaran", {}).answer, /belum mengatur anggaran/);
+});

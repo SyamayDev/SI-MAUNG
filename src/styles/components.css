@@ -1014,3 +1014,226 @@ details.disclosure[open] > summary::before {
 .chapter__panel {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* ================= Android app popup (website only) ================= */
+.apk-promo {
+  position: fixed;
+  z-index: var(--z-fab);
+  right: max(var(--sp-4), env(safe-area-inset-right));
+  bottom: calc(var(--sp-4) + var(--safe-bottom));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  width: min(400px, calc(100vw - 2 * var(--sp-4)));
+  padding: var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px);
+  overflow: hidden;
+  color: var(--c-ink);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px -24px rgb(14 21 51 / 0.45);
+  animation: apk-promo-in 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.apk-promo.is-leaving {
+  animation: apk-promo-out 200ms ease-in both;
+}
+@keyframes apk-promo-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes apk-promo-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.apk-promo__mascot {
+  width: 84px;
+  height: auto;
+  margin-top: 2px;
+}
+.apk-promo__body {
+  display: grid;
+  gap: var(--sp-1);
+  padding-right: var(--sp-6); /* room for × */
+}
+.apk-promo__kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--c-amber-ink);
+}
+.apk-promo__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.apk-promo__text {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-mute);
+  line-height: 1.45;
+}
+.apk-promo__cta {
+  justify-self: start;
+  margin-top: var(--sp-2);
+}
+.apk-promo__qr {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+.apk-promo__qr img {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  image-rendering: pixelated;
+  border-radius: 8px;
+}
+.apk-promo__close {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+}
+.apk-promo__timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--c-amber);
+  transform-origin: left center;
+}
+@media (max-width: 1023px) {
+  .apk-promo {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+  }
+  /* above the bottom navigation inside the app shell */
+  .apk-promo--above-nav {
+    bottom: calc(var(--bottomnav-h) + var(--sp-3) + var(--safe-bottom));
+  }
+}
+
+/* ================= Monthly budget ================= */
+.progress--ok .progress__bar {
+  background: linear-gradient(90deg, var(--c-income), var(--c-income-fill));
+}
+.progress--over .progress__bar {
+  background: linear-gradient(90deg, var(--c-expense-strong), var(--c-expense-fill));
+}
+.budget-panel {
+  margin-bottom: var(--sp-5);
+}
+.budget-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+}
+.budget-bar {
+  display: grid;
+  gap: 6px;
+}
+.budget-bar__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px var(--sp-3);
+  font-size: var(--fs-sm);
+}
+.budget-bar__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.budget-bar__title .cat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+.budget-bar--lg .budget-bar__head {
+  font-size: var(--fs-md);
+}
+.budget-bar--lg .progress {
+  height: 14px;
+}
+.budget-bar--sm .progress {
+  height: 8px;
+}
+/* small bars always stack title over amount, so long and short category names line up the same */
+.budget-bar--sm .budget-bar__head {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.budget-bar__note {
+  font-size: var(--fs-xs);
+}
+.budget-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--sp-4) var(--sp-5);
+}
+.budget-projection {
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  background: var(--c-surface-2);
+  border-radius: var(--r-md);
+}
+.budget-projection.is-watch {
+  color: var(--c-warn);
+  background: var(--c-warn-soft);
+}
+.budget-projection__basis {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  opacity: 0.85;
+}
+.budget-form__suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--fs-sm);
+  background: var(--c-amber-soft);
+  border-radius: var(--r-md);
+}
+.budget-form__cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--sp-3) var(--sp-4);
+  margin-top: var(--sp-2);
+}
+.budget-form__cat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--sp-2);
+}
+.budget-form__cat > .cat-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 7px;
+  border-radius: 10px;
+}
+/* dashboard: the month's budget under inflow/outflow */
+.budget-line {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--c-line);
+}
+.budget-line .budget-bar__head {
+  font-size: var(--fs-sm);
+}

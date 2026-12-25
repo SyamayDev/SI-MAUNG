@@ -7,6 +7,7 @@ import ScrollToTop from "./components/layouts/ScrollToTop";
 import RouteMeta from "./components/layouts/RouteMeta";
 import SceneHost from "./components/scene/SceneHost";
 import LoadingScreen from "./components/scene/LoadingScreen";
+import AndroidPromoGate from "./components/layouts/AndroidPromoGate";
 import { useAuth } from "./context/AuthContext";
 import { ModalProvider } from "./context/ModalContext";
 import { bootStore } from "./lib/bootLoader";
@@ -71,6 +72,7 @@ export default function App() {
           </Suspense>
         </div>
         <LoadingScreen />
+        {!isNativeApp && <AndroidPromoGate booting={booting} />}
       </ModalProvider>
     </BrowserRouter>
   );

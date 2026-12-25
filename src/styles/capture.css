@@ -146,6 +146,17 @@
   padding-block: 6px;
 }
 
+/* "Sering kamu catat": one tap fills the form with a repeated transaction (dated today) */
+.capture__frequent {
+  display: grid;
+  gap: var(--sp-2);
+}
+.chip--template {
+  background: var(--c-amber-soft);
+  border-color: color-mix(in srgb, var(--c-amber) 45%, transparent);
+  font-weight: 700;
+}
+
 .capture__footer {
   display: grid;
   gap: var(--sp-3);

@@ -6,7 +6,7 @@
  */
 import { useEffect, useMemo, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowDownLeft, ArrowRight, ArrowUpRight, BarChart3, Bot, History, Keyboard, LayoutGrid, Mic, PenLine, PiggyBank, RefreshCw, Settings, Wallet } from "lucide-react";
+import { ArrowDownLeft, ArrowRight, ArrowUpRight, BarChart3, Bot, Eye, EyeOff, History, Keyboard, LayoutGrid, Mic, PenLine, PiggyBank, RefreshCw, Settings, Target, Wallet } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useFinance } from "../context/FinanceContext";
 import { useModal } from "../context/ModalContext";
@@ -15,6 +15,10 @@ import TransactionRow from "../components/transactions/TransactionRow";
 import CategoryIcon from "../components/ui/CategoryIcon";
 import ProgressRing from "../components/ui/ProgressRing";
 import Button from "../components/ui/Button";
+import { BudgetBar } from "../components/budget/BudgetPanel";
+import { useBudget } from "../hooks/useBudget";
+import { budgetStatus } from "../lib/finance/budget";
+import { setPreference, usePreferences } from "../lib/preferences";
 import { startStory } from "../lib/scrollStory";
 import { setScene } from "../lib/sceneStore";
 import { buildInsights, categoryBreakdown, goalsProgress, inRange, monthSummary } from "../lib/finance/summary";
@@ -23,6 +27,7 @@ import { formatPercent, formatRupiah, formatSigned } from "../lib/finance/format
 import { EXAMPLE_PHRASES } from "../lib/finance/examples";
 
 const LABELS = ["Ringkasan", "Suara", "Arus", "Analitik", "Tabungan", "Menu"];
+const HIDDEN = "Rp ••••••";
 
 function greeting(now = new Date()) {
   const h = now.getHours();
@@ -52,6 +57,10 @@ export default function Dashboard() {
   const voiceTx = useMemo(() => transactions.filter((t) => t.source === "voice").slice(0, 3), [transactions]);
   const recent = transactions.slice(0, 5);
   const loading = txStatus === "loading" || txStatus === "idle";
+  const { budget } = useBudget();
+  const budgetNow = useMemo(() => budgetStatus(transactions, budget, now), [transactions, budget, now]);
+  const budgetLine = budgetNow?.total || budgetNow?.categories[0] || null;
+  const { hideBalance } = usePreferences();
 
   useEffect(() => startStory(storyRef.current), []);
 
@@ -85,11 +94,25 @@ export default function Dashboard() {
           Ringkasan <span className="accent-italic">uangmu.</span>
         </h1>
 
-        <p className="hero__balance-label reveal" style={{ "--i": 2 }}>
-          Saldo tercatat
-        </p>
+        <div className="hero__balance-row reveal" style={{ "--i": 2 }}>
+          <p className="hero__balance-label">Saldo tercatat</p>
+          <button
+            type="button"
+            className="icon-btn hero__privacy"
+            onClick={() => setPreference("hideBalance", !hideBalance)}
+            aria-pressed={hideBalance}
+            aria-label={hideBalance ? "Tampilkan saldo" : "Sembunyikan saldo"}
+            title={hideBalance ? "Tampilkan saldo" : "Sembunyikan saldo"}
+          >
+            {hideBalance ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+          </button>
+        </div>
         {loading ? (
           <Skeleton w="70%" h={56} style={{ background: "rgb(255 255 255 / 0.08)", marginTop: 6 }} />
+        ) : hideBalance ? (
+          <p className="hero__balance reveal is-hidden" style={{ "--i": 2 }} aria-label="Saldo disembunyikan">
+            {HIDDEN}
+          </p>
         ) : (
           <p className={`hero__balance reveal ${balance < 0 ? "is-negative" : ""}`} style={{ "--i": 2 }}>
             {formatRupiah(balance)}
@@ -104,13 +127,13 @@ export default function Dashboard() {
             <p className="stat-night__label">
               <ArrowDownLeft size={14} aria-hidden="true" /> Masuk · {month.label}
             </p>
-            <p className="stat-night__value stat-night__value--income">{loading ? "…" : formatSigned(month.income, "income")}</p>
+            <p className="stat-night__value stat-night__value--income">{loading ? "…" : hideBalance ? HIDDEN : formatSigned(month.income, "income")}</p>
           </div>
           <div className="stat-night">
             <p className="stat-night__label">
               <ArrowUpRight size={14} aria-hidden="true" /> Keluar · {month.label}
             </p>
-            <p className="stat-night__value stat-night__value--expense">{loading ? "…" : formatSigned(month.expense, "expense")}</p>
+            <p className="stat-night__value stat-night__value--expense">{loading ? "…" : hideBalance ? HIDDEN : formatSigned(month.expense, "expense")}</p>
           </div>
         </div>
 
@@ -247,6 +270,18 @@ export default function Dashboard() {
                     <span>Selisih {month.label}</span>
                     <span className={`num ${month.net >= 0 ? "text-income" : "text-expense"}`}>{formatRupiah(month.net)}</span>
                   </p>
+                  {budgetLine ? (
+                    <div className="budget-line">
+                      <BudgetBar line={budgetLine} title={budgetNow.total ? `Anggaran ${month.label}` : `Anggaran ${budgetLine.label}`} size="sm" />
+                      <Link to="/analytics#anggaran" className="link-btn" style={{ fontSize: "var(--fs-sm)", justifySelf: "start" }}>
+                        Lihat semua anggaran
+                      </Link>
+                    </div>
+                  ) : (
+                    <Link to="/analytics#anggaran" className="link-btn budget-line__set" style={{ fontSize: "var(--fs-sm)" }}>
+                      <Target size={14} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /> Atur anggaran bulanan
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

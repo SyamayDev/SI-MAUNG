@@ -8,13 +8,16 @@ import Button from "../components/ui/Button";
 import { useSpeechCapture } from "../hooks/useSpeechCapture";
 import { parseTransactionText } from "../lib/finance/parseTransaction";
 import { answerQuestion, SUPPORTED_QUESTIONS } from "../lib/finance/questions";
+import { answerGuide, GUIDE_OVER_TRANSACTION } from "../lib/finance/guide";
+import { useBudget } from "../hooks/useBudget";
+import { isNativeApp } from "../lib/native";
 import { formatSigned } from "../lib/finance/format";
 import { categoryLabel } from "../lib/finance/categories";
 import { isAIParserEnabled, parseWithAI } from "../services/aiService";
 import { asset } from "../lib/assets";
 import { EXAMPLE_PHRASES } from "../lib/finance/examples";
 
-const SUGGESTIONS = [EXAMPLE_PHRASES[3], SUPPORTED_QUESTIONS[1], SUPPORTED_QUESTIONS[3], SUPPORTED_QUESTIONS[5]];
+const SUGGESTIONS = [EXAMPLE_PHRASES[3], SUPPORTED_QUESTIONS[1], SUPPORTED_QUESTIONS[3], "Cara mengosongkan saldo?"];
 
 /**
  * "Asisten MAUNG" — honest about what it does: it turns sentences into
@@ -24,6 +27,7 @@ const SUGGESTIONS = [EXAMPLE_PHRASES[3], SUPPORTED_QUESTIONS[1], SUPPORTED_QUEST
 export default function AIChatPage() {
   const { displayName } = useAuth();
   const { transactions, goals, addTransaction } = useFinance();
+  const { budget } = useBudget();
   const location = useLocation();
   const navigate = useNavigate();
   const nextId = useRef(1);
@@ -36,7 +40,7 @@ export default function AIChatPage() {
       id: 0,
       role: "assistant",
       kind: "text",
-      text: `Halo${displayName ? ` ${displayName.split(" ")[0]}` : ""}! Aku bisa mencatat transaksi dari kalimat sehari-hari (“beli bensin goceng”, “gajian dua juta setengah”) dan menjawab pertanyaan tentang catatanmu — total per periode, kategori, transaksi terakhir, rata-rata harian, sampai perbandingan dengan bulan lalu. Pertanyaan umum di luar keuanganmu belum bisa kujawab.`,
+      text: `Halo${displayName ? ` ${displayName.split(" ")[0]}` : ""}! Aku bisa mencatat transaksi dari kalimat sehari-hari (“beli bensin goceng”, “gajian dua juta setengah”) dan menjawab pertanyaan tentang catatanmu — total per periode, kategori, transaksi terakhir, rata-rata harian, sampai perbandingan dengan bulan lalu. Tanya juga cara memakai SI-MAUNG, misalnya “cara mengosongkan saldo” atau “cara hapus transaksi”.`,
     },
   ]);
 
@@ -54,8 +58,11 @@ export default function AIChatPage() {
       push({ role: "user", kind: "text", text: input });
       setBusy(true);
       const parsed = parseTransactionText(input);
+      const guide = answerGuide(input, { native: isNativeApp });
 
-      if (parsed.intent === "transaction") {
+      if (guide && (parsed.intent !== "transaction" || GUIDE_OVER_TRANSACTION.has(guide.kind))) {
+        push({ role: "assistant", kind: "text", text: guide.answer, items: guide.items, link: guide.link });
+      } else if (parsed.intent === "transaction") {
         const review = Object.fromEntries(parsed.issues.map((i) => [i.field, i.message]));
         push({
           role: "assistant",
@@ -70,20 +77,25 @@ export default function AIChatPage() {
       } else if (parsed.intent === "savings") {
         push({ role: "assistant", kind: "text", text: "Setoran tabungan dicatat langsung di tujuan tabunganmu.", link: { to: "/savings", label: "Buka Tabungan" } });
       } else {
-        const answer = answerQuestion(input, { transactions, goals });
+        const answer = answerQuestion(input, { transactions, goals, budget });
         if (answer.handled) {
-          push({ role: "assistant", kind: "text", text: answer.answer, basis: answer.basis, items: answer.items });
+          push({ role: "assistant", kind: "text", text: answer.answer, basis: answer.basis, items: answer.items, link: answer.link });
         } else if (isAIParserEnabled) {
           const ai = await parseWithAI(input);
           if (ai.ok) push({ role: "assistant", kind: "proposal", text: "Dibaca oleh AI dan dicek ulang parser. Periksa semua isian:", draft: ai.draft, review: { amount: ai.note || "Hasil AI, mohon periksa." }, choices: ai.choices, status: "pending", source: "ai" });
           else push({ role: "assistant", kind: "text", text: "Maaf, aku belum mengerti. Coba sebutkan transaksi dengan nominalnya, atau tanyakan ringkasan catatanmu.", examples: true });
         } else {
-          push({ role: "assistant", kind: "text", text: "Maaf, aku belum mengerti itu. Aku hanya bisa mencatat transaksi dan menjawab pertanyaan tentang catatanmu, misalnya:", examples: true });
+          push({
+            role: "assistant",
+            kind: "text",
+            text: "Maaf, aku belum mengerti itu. Aku bisa mencatat transaksi, menjawab pertanyaan tentang catatanmu, dan menjelaskan cara memakai SI-MAUNG. Coba salah satu ini:",
+            examples: true,
+          });
         }
       }
       setBusy(false);
     },
-    [push, transactions, goals]
+    [push, transactions, goals, budget]
   );
 
   const send = (e) => {
@@ -208,6 +220,14 @@ export default function AIChatPage() {
         {speech.error && (
           <p className="field__error" role="alert" style={{ gridColumn: "1 / -1" }}>
             {speech.error}
+            {speech.state === "denied" && speech.canFixPermission && (
+              <>
+                {" "}
+                <button type="button" className="link-btn" onClick={speech.fixPermission}>
+                  Izinkan mikrofon
+                </button>
+              </>
+            )}
           </p>
         )}
         <label htmlFor="chat-input" className="sr-only">

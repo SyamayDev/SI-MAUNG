@@ -1,0 +1,79 @@
+{
+  "file": "renders/final/SI-MAUNG-Android-Update-30s.mp4",
+  "checks": [
+    {
+      "name": "final: resolusi",
+      "ok": true,
+      "detail": "1080×1920"
+    },
+    {
+      "name": "final: frame & fps",
+      "ok": true,
+      "detail": "900 frame @ 30/1"
+    },
+    {
+      "name": "final: durasi",
+      "ok": true,
+      "detail": "30.000 dtk"
+    },
+    {
+      "name": "final: audio",
+      "ok": true,
+      "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+      "name": "preview: resolusi",
+      "ok": true,
+      "detail": "720×1280"
+    },
+    {
+      "name": "preview: frame & fps",
+      "ok": true,
+      "detail": "900 frame @ 30/1"
+    },
+    {
+      "name": "preview: durasi",
+      "ok": true,
+      "detail": "30.000 dtk"
+    },
+    {
+      "name": "preview: audio",
+      "ok": true,
+      "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+      "name": "audio tidak senyap & keras wajar",
+      "ok": true,
+      "detail": "-14 LUFS, true peak -1.1 dBTP"
+    },
+    {
+      "name": "tanpa frame hitam",
+      "ok": true,
+      "detail": "tidak ada"
+    },
+    {
+      "name": "QR terbaca di 25.1 dtk",
+      "ok": true,
+      "detail": "https://si-maung.vercel.app/"
+    },
+    {
+      "name": "QR terbaca di 27.0 dtk",
+      "ok": true,
+      "detail": "https://si-maung.vercel.app/"
+    },
+    {
+      "name": "QR terbaca di 29.8 dtk",
+      "ok": true,
+      "detail": "https://si-maung.vercel.app/"
+    }
+  ],
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "bitrateMbps": 16.1,
+    "sizeMB": 57.7
+  },
+  "cover": "renders/final/SI-MAUNG-Android-Update-Cover.png",
+  "voice": "Tidak ada narasi/voice-over: audio = SI-MAUNG-Android-Mix.wav (musik orisinal + efek sintesis), tidak ada file suara manusia di pipeline."
+}

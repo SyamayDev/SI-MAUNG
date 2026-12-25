@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { LogOut, Mic, MoreHorizontal, PenLine } from "lucide-react";
 import Logo from "../ui/Logo";
@@ -9,6 +9,8 @@ import { NAV_ITEMS } from "./navItems";
 import { useAuth } from "../../context/AuthContext";
 import { useModal } from "../../context/ModalContext";
 import { useToast } from "../../context/ToastContext";
+import { useBudgetAlerts } from "../../hooks/useBudgetAlerts";
+import { onCaptureRequest } from "../../lib/captureRequest";
 
 const MOBILE_PRIMARY = ["/dashboard", "/transactions", "/savings"];
 
@@ -158,6 +160,10 @@ function BottomNav() {
 export default function AppShell() {
   const { pathname } = useLocation();
   const stage = pathname.startsWith("/dashboard");
+  const { openCapture } = useModal();
+  useBudgetAlerts();
+  // A tapped reminder (Android app) opens "Catat dengan suara", even when it started the app.
+  useEffect(() => onCaptureRequest(() => openCapture()), [openCapture]);
   return (
     <div className={`shell ${stage ? "shell--stage" : ""}`}>
       <a href="#main" className="skip-link">

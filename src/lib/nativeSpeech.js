@@ -4,9 +4,13 @@
 // plugin (android/app/src/main/java/.../SpeechPlugin.java, Android SpeechRecognizer).
 // Error codes are the Web Speech ones, so the hook's messages apply unchanged.
 
-/** How the plugin is obtained; tests swap `load` for a fake. */
+/**
+ * How the plugin is obtained; tests swap `load` for a fake. The plugin always travels
+ * wrapped as { speech }: a Capacitor plugin answers every property, `then` included, so a
+ * promise resolved with the bare plugin would call the native "then()" and never settle.
+ */
 export const speechPluginLoader = {
-  load: () => import("@capacitor/core").then(({ registerPlugin }) => registerPlugin("Speech")),
+  load: () => import("@capacitor/core").then(({ registerPlugin }) => ({ speech: registerPlugin("Speech") })),
   promise: null,
 };
 function plugin() {
@@ -47,19 +51,19 @@ export class NativeRecognition {
 
   stop() {
     plugin()
-      .then((p) => p.stop({ token: this.#token }))
+      .then(({ speech }) => speech.stop({ token: this.#token }))
       .catch(() => {});
   }
 
   abort() {
     this.#cleanup();
     plugin()
-      .then((p) => p.abort({ token: this.#token }))
+      .then(({ speech }) => speech.abort({ token: this.#token }))
       .catch(() => {});
   }
 
   async #run() {
-    const p = await plugin();
+    const { speech: p } = await plugin();
     const on = (name) => p.addListener(name, (data) => data?.token === this.#token && this.#deliver(name, data));
     this.#handles = await Promise.all(["start", "partial", "result", "error", "end"].map(on));
     if (this.#ended) {
@@ -87,4 +91,24 @@ export class NativeRecognition {
     this.#handles.forEach((h) => h.remove());
     this.#handles = [];
   }
+}
+
+/* ---------- microphone permission (Android app only) ---------- */
+
+/** "granted" | "denied" (permanently: Android no longer shows the dialog) | "prompt" | "prompt-with-rationale" */
+export async function micPermission() {
+  const { speech } = await plugin();
+  return (await speech.checkPermissions()).microphone;
+}
+
+/** Shows Android's permission dialog when it still can; resolves to the new state. */
+export async function requestMicPermission() {
+  const { speech } = await plugin();
+  return (await speech.requestPermissions({ permissions: ["microphone"] })).microphone;
+}
+
+/** SI-MAUNG's app-info page in Android settings (Izin → Mikrofon). */
+export async function openAppSettings() {
+  const { speech } = await plugin();
+  await speech.openSettings();
 }

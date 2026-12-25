@@ -4,7 +4,8 @@ import { createServer } from "vite";
 import { join } from "node:path";
 import { APP, MOTION, VIDEO, chromePath } from "./common.mjs";
 
-export async function openComposition() {
+/** page: the composition entry ("" = the product reel, "android.html" = the 30-s Android film). */
+export async function openComposition({ page: entry = "" } = {}) {
   const server = await createServer({
     configFile: false,
     root: join(MOTION, "src/composition"),
@@ -24,7 +25,7 @@ export async function openComposition() {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto(url, { waitUntil: "load", timeout: 120000 });
+  await page.goto(url + entry, { waitUntil: "load", timeout: 120000 });
   await page.waitForFunction(() => window.__ready || window.__error, { timeout: 180000 });
   const err = await page.evaluate(() => window.__error);
   if (err) throw new Error(`Komposisi gagal dimuat:\n${err}`);

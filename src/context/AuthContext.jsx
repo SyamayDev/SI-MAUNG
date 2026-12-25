@@ -190,6 +190,22 @@ export function AuthProvider({ children }) {
     [userId, updateProfile]
   );
 
+  /**
+   * Monthly budget (lib/finance/budget.js) — kept in the account's metadata like the name, so the
+   * web and the Android app share it without a database change. Saves the whole budget at once.
+   */
+  const updateBudget = useCallback(
+    (budget) =>
+      attempt(async (supabase) => {
+        const { data, error } = await supabase.auth.updateUser({ data: { budget } });
+        if (error) return { error: toUserMessage(error, "Anggaran gagal disimpan.") };
+        // USER_UPDATED also arrives through onAuthStateChange; this makes the new value visible at once.
+        if (data?.user) setSession((s) => (s ? { ...s, user: data.user } : s));
+        return { data: true };
+      }, "Anggaran gagal disimpan."),
+    []
+  );
+
   const retryProfile = useCallback(() => user && loadProfile(user), [user, loadProfile]);
 
   const value = useMemo(
@@ -209,9 +225,10 @@ export function AuthProvider({ children }) {
       updatePassword,
       updateProfile,
       completeOnboarding,
+      updateBudget,
       retryProfile,
     }),
-    [status, user, session, currentProfile, profileStatus, profileState, userId, recovery, register, login, logout, sendPasswordResetEmail, updatePassword, updateProfile, completeOnboarding, retryProfile]
+    [status, user, session, currentProfile, profileStatus, profileState, userId, recovery, register, login, logout, sendPasswordResetEmail, updatePassword, updateProfile, completeOnboarding, updateBudget, retryProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -2,9 +2,11 @@ package io.github.syamaydev.simaung;
 
 import android.Manifest;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -140,6 +142,22 @@ public class SpeechPlugin extends Plugin {
         main.post(() -> {
             if (active != null) active.finish("aborted");
         });
+    }
+
+    /**
+     * Halaman info aplikasi (Izin → Mikrofon). Dipakai bila izin mikrofon sudah ditolak permanen:
+     * Android tidak lagi menampilkan dialog izin, jadi pengguna dibawa langsung ke tempat menyalakannya.
+     */
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null));
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (RuntimeException e) {
+            call.reject("Pengaturan aplikasi tidak bisa dibuka");
+        }
     }
 
     @Override

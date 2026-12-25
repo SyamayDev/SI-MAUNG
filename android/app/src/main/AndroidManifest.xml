@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="true"
@@ -40,6 +41,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Pencatatan suara (SpeechPlugin); diminta saat tombol mikrofon pertama kali ditekan. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Pengingat harian (@capacitor/local-notifications); Android 13+ meminta izin saat pengingat dinyalakan. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Pengingat tidak perlu tepat sampai menit: alarm "tepat waktu" tidak dipakai, jadi izinnya dibuang
+         (tanpa ini plugin akan membuka layar "Alarm & pengingat" Android). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 
     <!-- Android 11+: agar layanan pengenalan suara (mis. Google) terlihat oleh aplikasi. -->
     <queries>

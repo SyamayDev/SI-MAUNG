@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NativeRecognition, speechPluginLoader, toResultEvent } from "./nativeSpeech.js";
+import { micPermission, NativeRecognition, openAppSettings, requestMicPermission, speechPluginLoader, toResultEvent } from "./nativeSpeech.js";
 
 /** A stand-in for the native Speech plugin: records calls and lets a test emit events. */
 function fakePlugin() {
@@ -14,8 +14,15 @@ function fakePlugin() {
     emit: (name, data) => (listeners.get(name) || []).forEach((fn) => fn(data)),
     listenerCount: () => [...listeners.values()].reduce((n, l) => n + l.length, 0),
   };
-  for (const m of ["start", "stop", "abort"]) fake[m] = async (opts) => fake.calls.push([m, opts]);
-  speechPluginLoader.load = async () => fake;
+  for (const m of ["start", "stop", "abort", "openSettings"]) fake[m] = async (opts) => fake.calls.push([m, opts]);
+  fake.checkPermissions = async () => ({ microphone: fake.mic });
+  fake.requestPermissions = async () => ({ microphone: (fake.mic = "granted") });
+  fake.mic = "prompt";
+  // Like a Capacitor plugin proxy, it answers every property — `then` too, which must never be called.
+  const proxy = new Proxy(fake, {
+    get: (target, prop) => (prop in target ? target[prop] : prop === "then" ? () => assert.fail("plugin treated as a promise") : undefined),
+  });
+  speechPluginLoader.load = async () => ({ speech: proxy });
   speechPluginLoader.promise = null;
   return fake;
 }
@@ -114,4 +121,13 @@ test("stop asks the plugin to finish this session only", async () => {
   await tick();
   const token = p.calls.find(([m]) => m === "start")[1].token;
   assert.deepEqual(p.calls.find(([m]) => m === "stop")[1], { token });
+});
+
+test("permission helpers reach the plugin without treating it as a promise", async () => {
+  const fake = fakePlugin();
+  assert.equal(await micPermission(), "prompt");
+  assert.equal(await requestMicPermission(), "granted");
+  assert.equal(await micPermission(), "granted");
+  await openAppSettings();
+  assert.deepEqual(fake.calls.at(-1)[0], "openSettings");
 });

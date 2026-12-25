@@ -70,3 +70,28 @@ Timings on this machine (RTX 5070 Ti laptop, Ryzen 9):
 ## Notes
 - `.tools/` (git-ignored) holds the sound bank. It also still holds the Piper environment from v1, which is **unused** and safe to delete.
 - These files are git-ignored because they are large and reproducible: `assets/ui/*.png`, `public/audio/*.wav`, `renders/**/*.mp4`.
+
+## Film 30 detik — “SI-MAUNG kini hadir di Android”
+
+Video pembaruan 9:16, **tanpa narasi** (musik orisinal + efek sintesis). Memakai panggung 3D, ponsel, kartu, dan MAUNG yang sama dengan reel; semua layar ponsel adalah **aplikasi Android asli** yang ditangkap di emulator.
+
+| File | Isi |
+| --- | --- |
+| `renders/final/SI-MAUNG-Android-Update-30s.mp4` | Final 1080×1920, 30 fps CFR, 900 frame = 30,000 dtk, H.264 High, ~16 Mbps, AAC 256 kb/s, −14 LUFS |
+| `renders/preview/SI-MAUNG-Android-Update-30s-Preview.mp4` | Pratinjau 720×1280 |
+| `renders/final/SI-MAUNG-Android-Update-Cover.png` | Sampul (frame 1,6 dtk) |
+| `qa/android-render-report.json` | Resolusi, frame, durasi, audio, frame hitam, QR terbaca di 25,1 / 27 / 29,8 dtk |
+| `qa/android-layout-report.md` | QA tabrakan & area aman di **900 dari 900 frame**: 0 temuan |
+
+Alur (120 BPM, 15 bar — `src/timeline-android.js`): hook “Kini hadir di Android” (0–4 dtk) → pasang dari web, popup berubah menjadi aplikasi (4–8) → catat lewat suara (8–12) → tersimpan + peringatan anggaran → anggaran bulanan (12–18) → pengingat harian, notifikasi diketuk membuka Catat (18–22) → juga baru: CSV, sembunyikan saldo, sering dicatat (22–24) → logo + QR statis 5 dtk + URL (24–30).
+
+```bash
+cd motion
+node scripts/capture-android.mjs        # emulator harus jalan (adb devices); → assets/ui-android/
+node scripts/generate-audio-android.mjs # → public/audio/SI-MAUNG-Android-*.wav
+node scripts/preview-frames.mjs --android 1 5 12 25 --sheet
+node scripts/validate-layout.mjs --android --step 1
+node scripts/render-android.mjs         # render + encode + QA (gagal bila ada pemeriksaan yang tidak lolos)
+```
+
+`capture-android.mjs` membuat APK debug sekali pakai (backend demo + tanggal demo 28 Okt 2026 + mikrofon skrip), menyetel layar emulator ke 1170×2532, memakai demo mode SystemUI untuk bilah status bersih, lalu menyalin kembali aset web asli ke proyek Android (`npx cap copy android`). Tidak menulis apa pun ke Supabase produksi.
