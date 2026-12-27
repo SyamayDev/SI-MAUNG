@@ -1,11 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { isNativeApp } from "../lib/native";
-import { micPermission, NativeRecognition, openAppSettings, requestMicPermission } from "../lib/nativeSpeech";
+import { micPermission, NativeRecognition, openAppSettings, openRecognizerSettings, requestMicPermission } from "../lib/nativeSpeech";
 
-// The Android app's WebView has no Web Speech API; it uses the native recognizer instead.
-const Recognition =
-  typeof window !== "undefined" ? window.SpeechRecognition || window.webkitSpeechRecognition || (isNativeApp ? NativeRecognition : undefined) : undefined;
+/**
+ * Which recogniser. In the Android app it is ALWAYS the native one: the WebView exposes a
+ * webkitSpeechRecognition constructor, but it is a stub that fails every time with
+ * "not-allowed" — whatever permissions the phone gives — so it must never be picked there.
+ * (window.__scriptedSpeech: the film's screen capture feeds a scripted recogniser instead.)
+ */
+function pickRecognition() {
+  if (typeof window === "undefined") return undefined;
+  if (isNativeApp && !window.__scriptedSpeech) return NativeRecognition;
+  return window.SpeechRecognition || window.webkitSpeechRecognition;
+}
+const Recognition = pickRecognition();
 
 export const speechSupported = Boolean(Recognition);
 
@@ -16,7 +25,9 @@ const ERRORS = {
       ? "SI-MAUNG belum diizinkan memakai mikrofon. Ketuk “Izinkan mikrofon” di bawah, atau ketik transaksinya."
       : "Izin mikrofon ditolak. Aktifkan izin mikrofon untuk situs ini di pengaturan browser, atau ketik transaksinya.",
   ],
-  "service-not-allowed": ["denied", "Browser tidak mengizinkan layanan pengenalan suara di halaman ini. Silakan ketik transaksinya."],
+  "service-not-allowed": isNativeApp
+    ? ["error", "Izin SI-MAUNG sudah benar, tapi layanan pengenal suara HP (biasanya aplikasi Google) belum boleh memakai mikrofon. Ketuk “Buka izin pengenal suara”, nyalakan Mikrofon, lalu coba lagi — atau ketik transaksinya."]
+    : ["denied", "Browser tidak mengizinkan layanan pengenalan suara di halaman ini. Silakan ketik transaksinya."],
   "audio-capture": ["error", "Mikrofon tidak ditemukan. Periksa perangkat Anda atau ketik transaksinya."],
   network: ["error", "Pengenalan suara butuh koneksi internet. Periksa koneksi lalu coba lagi."],
   "no-speech": ["error", "Tidak ada suara yang terdengar. Coba lagi dan bicara lebih dekat ke mikrofon."],
@@ -43,6 +54,7 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
   const [state, setState] = useState(speechSupported ? "idle" : "unsupported");
   const [transcript, setTranscript] = useState("");
   const [error, setError] = useState("");
+  const [errorCode, setErrorCode] = useState("");
   const recognition = useRef(null);
   const session = useRef(0);
   const onFinalRef = useRef(onFinal);
@@ -109,6 +121,7 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
       const [kind, message] = ERRORS[event.error] || ["error", "Pengenalan suara gagal. Coba lagi atau ketik transaksinya."];
       setState(kind);
       setError(message);
+      setErrorCode(event.error);
     };
     rec.onend = () => {
       if (!current()) return;
@@ -126,6 +139,7 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
 
     setTranscript("");
     setError("");
+    setErrorCode("");
     setState("starting");
     try {
       rec.start();
@@ -165,6 +179,7 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
         .then((mic) => {
           if (mic !== "granted") return;
           setError("");
+    setErrorCode("");
           setState("idle");
         })
         .catch(() => {});
@@ -177,6 +192,7 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
     abort();
     setTranscript("");
     setError("");
+    setErrorCode("");
     setState(speechSupported ? "idle" : "unsupported");
   }, [abort]);
 
@@ -193,5 +209,8 @@ export function useSpeechCapture({ lang = "id-ID", onFinal } = {}) {
     []
   );
 
-  return { state, transcript, error, start, stop, abort, reset, fixPermission, canFixPermission: isNativeApp, supported: speechSupported };
+  /** Android app: the speech service (not SI-MAUNG) lacks the microphone — open its permission page. */
+  const fixService = useCallback(() => openRecognizerSettings().catch(() => setError("Buka Setelan → Aplikasi → Google → Izin, lalu nyalakan Mikrofon.")), []);
+
+  return { state, transcript, error, errorCode, start, stop, abort, reset, fixPermission, fixService, canFixPermission: isNativeApp, supported: speechSupported };
 }

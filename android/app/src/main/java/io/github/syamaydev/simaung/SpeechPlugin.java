@@ -1,6 +1,8 @@
 package io.github.syamaydev.simaung;
 
 import android.Manifest;
+import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -15,6 +17,8 @@ import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
@@ -28,6 +32,12 @@ import java.util.ArrayList;
  * Kode error memakai nama Web Speech (not-allowed, no-speech, network, …) agar pesan di
  * aplikasi tetap sama. Audio tidak disimpan: hanya teks yang dikirim ke halaman.
  * Semua status hanya diubah di main thread (syarat SpeechRecognizer).
+ *
+ * Banyak HP (terutama dengan layanan suara bawaan merek) menolak SpeechRecognizer di latar
+ * walaupun izin mikrofon SI-MAUNG sudah diberikan: layanan pengenal suaranya sendiri tidak
+ * punya izin mikrofon, terputus, atau tidak pernah menjawab. Kode error itu dibedakan
+ * ("service-not-allowed", "unavailable") dan halaman lalu memakai dialog suara bawaan
+ * Android lewat dialog({lang}), yang mengurus izinnya sendiri.
  */
 @CapacitorPlugin(name = "Speech", permissions = { @Permission(strings = { Manifest.permission.RECORD_AUDIO }, alias = "microphone") })
 public class SpeechPlugin extends Plugin {
@@ -42,6 +52,8 @@ public class SpeechPlugin extends Plugin {
         final String token;
         String lastPartial = "";
         boolean ended = false;
+        boolean ready = false;
+        boolean stopping = false;
 
         Session(String token) {
             this.token = token;
@@ -112,8 +124,73 @@ public class SpeechPlugin extends Plugin {
                 recognizer.startListening(intent);
             } catch (RuntimeException e) {
                 s.finish("busy");
+                return;
             }
+            main.postDelayed(() -> {
+                if (active == s && !s.ready) s.finish("unavailable"); // layanan tidak menjawab
+            }, 5000);
         });
+    }
+
+    /**
+     * Dialog suara bawaan Android ("Bicara sekarang") — cadangan saat pengenal suara di latar
+     * ditolak/terputus. Menghasilkan {text} (kosong bila dibatalkan); ditolak bila HP tidak
+     * punya aplikasi pengenal suara sama sekali.
+     */
+    @PluginMethod
+    public void dialog(PluginCall call) {
+        String lang = call.getString("lang", "id-ID");
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Ucapkan transaksimu, misalnya “beli kopi 25 ribu”");
+        if (intent.resolveActivity(getContext().getPackageManager()) == null) {
+            call.unavailable("Tidak ada aplikasi pengenal suara");
+            return;
+        }
+        try {
+            startActivityForResult(call, intent, "dialogResult");
+        } catch (RuntimeException e) {
+            call.unavailable("Dialog suara tidak bisa dibuka");
+        }
+    }
+
+    @ActivityCallback
+    private void dialogResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        JSObject out = new JSObject();
+        String text = "";
+        if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+            ArrayList<String> list = result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            if (list != null && !list.isEmpty() && list.get(0) != null) text = list.get(0).trim();
+        }
+        out.put("text", text);
+        out.put("cancelled", result.getResultCode() != Activity.RESULT_OK);
+        call.resolve(out);
+    }
+
+    /** Halaman izin aplikasi pengenal suara HP (mis. Google), agar mikrofonnya bisa dinyalakan. */
+    @PluginMethod
+    public void openRecognizerSettings(PluginCall call) {
+        String pkg = null;
+        String service = Settings.Secure.getString(getContext().getContentResolver(), "voice_recognition_service");
+        if (service != null && !service.isEmpty()) {
+            ComponentName cn = ComponentName.unflattenFromString(service);
+            if (cn != null) pkg = cn.getPackageName();
+        }
+        if (pkg == null) pkg = "com.google.android.googlequicksearchbox";
+        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null));
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            getActivity().startActivity(intent);
+            JSObject out = new JSObject();
+            out.put("package", pkg);
+            call.resolve(out);
+        } catch (RuntimeException e) {
+            call.reject("Pengaturan pengenal suara tidak bisa dibuka");
+        }
     }
 
     /** Berhenti mendengar; yang sudah terdengar tetap dikirim sebagai hasil. */
@@ -121,7 +198,10 @@ public class SpeechPlugin extends Plugin {
     public void stop(PluginCall call) {
         String token = call.getString("token", "");
         main.post(() -> {
-            if (recognizer != null && active != null && active.token.equals(token)) recognizer.stopListening();
+            if (recognizer != null && active != null && active.token.equals(token)) {
+                active.stopping = true;
+                recognizer.stopListening();
+            }
             call.resolve();
         });
     }
@@ -185,7 +265,11 @@ public class SpeechPlugin extends Plugin {
     static String errorCode(int error) {
         switch (error) {
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
-                return "not-allowed";
+                // izin SI-MAUNG sudah dicek sebelum mulai: yang menolak adalah layanan pengenal suaranya
+                return "service-not-allowed";
+            case 10: // ERROR_TOO_MANY_REQUESTS (API 31)
+            case 11: // ERROR_SERVER_DISCONNECTED (API 31)
+                return "unavailable";
             case SpeechRecognizer.ERROR_NETWORK:
             case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
             case SpeechRecognizer.ERROR_SERVER:
@@ -221,7 +305,9 @@ public class SpeechPlugin extends Plugin {
 
         @Override
         public void onReadyForSpeech(Bundle params) {
-            if (!stale()) s.emit("start", null, null);
+            if (stale()) return;
+            s.ready = true;
+            s.emit("start", null, null);
         }
 
         @Override
@@ -255,6 +341,9 @@ public class SpeechPlugin extends Plugin {
             if (silent && !s.lastPartial.isEmpty()) {
                 s.emit("result", "text", s.lastPartial);
                 s.finish(null);
+            } else if (error == SpeechRecognizer.ERROR_CLIENT && !s.stopping) {
+                // tidak dibatalkan oleh aplikasi: layanan pengenal suaranya yang gagal
+                s.finish("unavailable");
             } else {
                 s.finish(errorCode(error));
             }

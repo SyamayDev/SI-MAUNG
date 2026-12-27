@@ -220,6 +220,14 @@ export default function AIChatPage() {
         {speech.error && (
           <p className="field__error" role="alert" style={{ gridColumn: "1 / -1" }}>
             {speech.error}
+            {speech.errorCode === "service-not-allowed" && speech.canFixPermission && (
+              <>
+                {" "}
+                <button type="button" className="link-btn" onClick={speech.fixService}>
+                  Buka izin pengenal suara
+                </button>
+              </>
+            )}
             {speech.state === "denied" && speech.canFixPermission && (
               <>
                 {" "}

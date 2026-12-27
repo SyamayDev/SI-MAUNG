@@ -37,6 +37,7 @@ const BOOT = `
     abort() {}
   }
   window.SpeechRecognition = ScriptedRecognition;
+  window.__scriptedSpeech = true; // the app would otherwise use the native recogniser
   window.webkitSpeechRecognition = ScriptedRecognition;
   window.__say = function (text, final) { var r = [{ transcript: text }]; r.isFinal = !!final; window.__rec && window.__rec.onresult && window.__rec.onresult({ results: [r] }); };
   window.__endSpeech = function () { window.__rec && window.__rec.onend && window.__rec.onend(); };

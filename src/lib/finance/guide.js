@@ -123,7 +123,7 @@ export function answerGuide(input, { native = false } = {}) {
     return guide(
       "voice",
       native
-        ? "Ketuk tombol mikrofon oranye di tengah bawah, lalu ucapkan transaksinya, misalnya “beli kopi dua puluh lima ribu”. Saat pertama kali, Android meminta izin mikrofon: pilih “Izinkan”. Kalau dulu sempat ditolak, ketuk “Izinkan mikrofon” di jendela Catat dengan suara. MAUNG akan membukakan halaman izin SI-MAUNG, cukup nyalakan Mikrofon."
+        ? "Ketuk tombol mikrofon oranye di tengah bawah, lalu ucapkan transaksinya, misalnya “beli kopi dua puluh lima ribu”. Saat pertama kali, Android meminta izin mikrofon: pilih “Izinkan”. Kalau dulu sempat ditolak, ketuk “Izinkan mikrofon” di jendela Catat dengan suara. MAUNG akan membukakan halaman izin SI-MAUNG, cukup nyalakan Mikrofon. Kalau pengenal suara di HP tidak bisa dipakai di latar, MAUNG otomatis membuka dialog suara bawaan Android (“Bicara sekarang”); bila masih gagal, ketuk “Buka izin pengenal suara” dan nyalakan Mikrofon untuk aplikasi Google."
         : "Ketuk tombol mikrofon oranye, lalu ucapkan transaksinya, misalnya “beli kopi dua puluh lima ribu”. Browser akan meminta izin mikrofon: pilih “Izinkan”. Pengenalan suara paling lancar di Chrome; di Firefox, ketik saja kalimatnya. Di HP Android, aplikasi SI-MAUNG memakai pengenal suara bawaan HP.",
       ["Kalau suara tidak tertangkap: bicara lebih dekat ke mikrofon dan pastikan internet menyala."]
     );

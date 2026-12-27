@@ -15,6 +15,12 @@ function fakePlugin() {
     listenerCount: () => [...listeners.values()].reduce((n, l) => n + l.length, 0),
   };
   for (const m of ["start", "stop", "abort", "openSettings"]) fake[m] = async (opts) => fake.calls.push([m, opts]);
+  fake.dialogResult = { text: "" };
+  fake.dialog = async (opts) => {
+    fake.calls.push(["dialog", opts]);
+    if (fake.dialogResult instanceof Error) throw fake.dialogResult;
+    return fake.dialogResult;
+  };
   fake.checkPermissions = async () => ({ microphone: fake.mic });
   fake.requestPermissions = async () => ({ microphone: (fake.mic = "granted") });
   fake.mic = "prompt";
@@ -130,4 +136,63 @@ test("permission helpers reach the plugin without treating it as a promise", asy
   assert.equal(await micPermission(), "granted");
   await openAppSettings();
   assert.deepEqual(fake.calls.at(-1)[0], "openSettings");
+});
+
+test("a refused background recogniser hands over to the system speech dialog", async () => {
+  const fake = fakePlugin();
+  fake.dialogResult = { text: "beli bensin lima puluh ribu" };
+  const rec = new NativeRecognition();
+  const log = record(rec);
+  rec.start();
+  await tick();
+  await tick();
+  const token = fake.calls.find((c) => c[0] === "start")[1].token;
+  fake.emit("error", { token, error: "service-not-allowed" });
+  fake.emit("end", { token }); // the native session's own end is ignored: the dialog owns the session now
+  await tick();
+  await tick();
+  assert.deepEqual(log, ["start", "final:beli bensin lima puluh ribu", "end"]);
+  assert.equal(fake.calls.find((c) => c[0] === "dialog")[1].lang, "id-ID");
+});
+
+test("dialog cancelled → ends quietly; no speech app at all → the original error", async () => {
+  let fake = fakePlugin();
+  let rec = new NativeRecognition();
+  let log = record(rec);
+  rec.start();
+  await tick();
+  await tick();
+  let token = fake.calls.find((c) => c[0] === "start")[1].token;
+  fake.emit("error", { token, error: "unavailable" });
+  await tick();
+  await tick();
+  assert.deepEqual(log, ["start", "end"]);
+
+  fake = fakePlugin();
+  fake.dialogResult = new Error("no activity");
+  rec = new NativeRecognition();
+  log = record(rec);
+  rec.start();
+  await tick();
+  await tick();
+  token = fake.calls.find((c) => c[0] === "start")[1].token;
+  fake.emit("error", { token, error: "unavailable" });
+  await tick();
+  await tick();
+  assert.deepEqual(log, ["error:unavailable", "end"]);
+});
+
+test("ordinary errors (no speech, network) are not sent to the dialog", async () => {
+  const fake = fakePlugin();
+  const rec = new NativeRecognition();
+  const log = record(rec);
+  rec.start();
+  await tick();
+  await tick();
+  const token = fake.calls.find((c) => c[0] === "start")[1].token;
+  fake.emit("error", { token, error: "no-speech" });
+  fake.emit("end", { token });
+  await tick();
+  assert.deepEqual(log, ["error:no-speech", "end"]);
+  assert.equal(fake.calls.some((c) => c[0] === "dialog"), false);
 });

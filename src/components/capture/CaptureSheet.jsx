@@ -248,6 +248,11 @@ export default function CaptureSheet({ open, request, onClose }) {
                   <Mic size={16} aria-hidden="true" /> Izinkan mikrofon
                 </Button>
               )}
+              {speech.errorCode === "service-not-allowed" && speech.canFixPermission && (
+                <Button variant="amber" onClick={speech.fixService}>
+                  <Mic size={16} aria-hidden="true" /> Buka izin pengenal suara
+                </Button>
+              )}
             </div>
           ) : (
             <p className="callout callout--warn">

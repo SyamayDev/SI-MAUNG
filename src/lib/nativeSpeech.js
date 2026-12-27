@@ -27,6 +27,13 @@ export function toResultEvent(text, isFinal) {
   return { results: [result], resultIndex: 0 };
 }
 
+/**
+ * Errors after which the phone's background recogniser is not usable here (its own service has
+ * no microphone access, is disconnected or never answers — common with vendor voice services):
+ * the system speech dialog ("Bicara sekarang") takes over the same session.
+ */
+const DIALOG_FALLBACK = new Set(["service-not-allowed", "unavailable", "audio-capture", "error"]);
+
 export class NativeRecognition {
   lang = "id-ID";
   interimResults = true;
@@ -41,6 +48,7 @@ export class NativeRecognition {
   #token = `s${Date.now().toString(36)}-${++counter}`;
   #handles = [];
   #ended = false;
+  #dialog = false;
 
   start() {
     this.#run().catch(() => {
@@ -64,7 +72,7 @@ export class NativeRecognition {
 
   async #run() {
     const { speech: p } = await plugin();
-    const on = (name) => p.addListener(name, (data) => data?.token === this.#token && this.#deliver(name, data));
+    const on = (name) => p.addListener(name, (data) => data?.token === this.#token && this.#native(name, data));
     this.#handles = await Promise.all(["start", "partial", "result", "error", "end"].map(on));
     if (this.#ended) {
       // aborted while the listeners were being registered
@@ -72,6 +80,31 @@ export class NativeRecognition {
       return;
     }
     await p.start({ token: this.#token, lang: this.lang, partialResults: this.interimResults });
+  }
+
+  /** events of the background session, until the dialog takes over */
+  #native(name, data) {
+    if (this.#dialog) return;
+    if (name === "error" && DIALOG_FALLBACK.has(data.error)) {
+      this.#useDialog(data.error);
+      return;
+    }
+    this.#deliver(name, data);
+  }
+
+  async #useDialog(code) {
+    this.#dialog = true;
+    try {
+      const { speech } = await plugin();
+      if (this.#ended) return;
+      const { text } = await speech.dialog({ lang: this.lang });
+      this.#deliver("start", {});
+      if (text) this.#deliver("result", { text });
+      // cancelled: ends without a result, like silence
+    } catch {
+      this.#deliver("error", { error: code }); // no speech app at all on this phone
+    }
+    this.#deliver("end", {});
   }
 
   #deliver(name, data) {
@@ -105,6 +138,12 @@ export async function micPermission() {
 export async function requestMicPermission() {
   const { speech } = await plugin();
   return (await speech.requestPermissions({ permissions: ["microphone"] })).microphone;
+}
+
+/** App-info page of the phone's speech recogniser (e.g. Google), whose own microphone permission may be off. */
+export async function openRecognizerSettings() {
+  const { speech } = await plugin();
+  await speech.openRecognizerSettings();
 }
 
 /** SI-MAUNG's app-info page in Android settings (Izin → Mikrofon). */

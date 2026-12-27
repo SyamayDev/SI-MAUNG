@@ -1,9 +1,9 @@
 {
-  "versionName": "1.1.0",
-  "versionCode": 10100,
-  "size": 5694280,
-  "sha256": "3072706954c02e37432f66e06d0c8694efc5c0db1f99ceb51b1ae401c81d0b71",
+  "versionName": "1.1.1",
+  "versionCode": 10101,
+  "size": 5695524,
+  "sha256": "f18f49e6c908a1cb2c11c9e003c837b8d18c16618788181ca8e6df5da6d3afc2",
   "minAndroid": "7.0",
   "certSha256": "4D:DF:4B:10:50:38:0F:3A:6B:26:02:7D:AA:83:2B:5F:BC:5B:7C:9A:72:99:F2:61:AC:D4:AD:64:87:A4:E6:C4",
-  "builtAt": "2026-12-25T08:48:22.578Z"
+  "builtAt": "2026-12-27T05:54:56.588Z"
 }
